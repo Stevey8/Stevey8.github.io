@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Portfolio for an aspiring data scientist focused on analytics, machine learning, and clear storytelling with data."
+    />
+    <title>Stevey | Aspiring Data Scientist</title>
+    <link rel="preconnect" href="https://images.unsplash.com" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="logo" href="#home" aria-label="Go to home">Stevey</a>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+        <span class="sr-only">Menu</span>
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#resume">Resume</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </header>
+
+    <main>
+      <section class="hero" id="home">
+        <div class="hero-content">
+          <p class="eyebrow">Aspiring Data Scientist</p>
+          <h1>Turning messy data into useful decisions.</h1>
+          <p class="hero-text">
+            I build clean analyses, practical machine learning models, and visual stories that
+            help people understand what is happening and what to do next.
+          </p>
+          <div class="hero-actions" aria-label="Primary actions">
+            <a class="button primary" href="#projects">View Projects</a>
+            <a class="button secondary" href="#contact">Get in Touch</a>
+          </div>
+        </div>
+        <div class="hero-image" aria-label="Workspace with data visualizations">
+          <img
+            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1100&q=80"
+            alt="Dashboard charts on a laptop screen"
+          />
+        </div>
+      </section>
+
+      <section class="section about-section" id="about">
+        <div class="section-heading">
+          <p class="eyebrow">About Me</p>
+          <h2>Curious, careful, and learning fast.</h2>
+        </div>
+        <div class="about-grid">
+          <p>
+            I am developing my skills across Python, SQL, statistics, machine learning, and data
+            visualization. I enjoy asking sharper questions, cleaning noisy datasets, and explaining
+            results in plain language.
+          </p>
+          <p>
+            My current focus is building portfolio-ready projects that show the full workflow:
+            framing a problem, preparing the data, modeling, evaluating results, and communicating
+            insights clearly.
+          </p>
+          <ul class="skill-list" aria-label="Skills">
+            <li>Python</li>
+            <li>SQL</li>
+            <li>Pandas</li>
+            <li>Scikit-learn</li>
+            <li>Tableau</li>
+            <li>Data storytelling</li>
+          </ul>
+        </div>
+      </section>
+
+      <section class="section projects-section" id="projects">
+        <div class="section-heading">
+          <p class="eyebrow">Projects</p>
+          <h2>Selected work in analytics and machine learning.</h2>
+        </div>
+        <div class="project-grid">
+          <article class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80"
+              alt="Analytics charts on a laptop"
+            />
+            <div class="project-body">
+              <p class="project-kicker">Exploratory Analysis</p>
+              <h3>Customer Churn Insights</h3>
+              <p>
+                Cleaned subscription data, explored churn patterns, and highlighted the customer
+                signals most closely tied to retention risk.
+              </p>
+              <a href="#" aria-label="View Customer Churn Insights project">View project</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=900&q=80"
+              alt="Code editor on a monitor"
+            />
+            <div class="project-body">
+              <p class="project-kicker">Machine Learning</p>
+              <h3>House Price Predictor</h3>
+              <p>
+                Built and compared regression models, tuned features, and summarized model
+                performance for a practical pricing workflow.
+              </p>
+              <a href="#" aria-label="View House Price Predictor project">View project</a>
+            </div>
+          </article>
+
+          <article class="project-card">
+            <img
+              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"
+              alt="Person working on a laptop"
+            />
+            <div class="project-body">
+              <p class="project-kicker">Visualization</p>
+              <h3>Public Health Dashboard</h3>
+              <p>
+                Designed an interactive dashboard that tracks regional trends, compares key
+                metrics, and keeps the main takeaways easy to scan.
+              </p>
+              <a href="#" aria-label="View Public Health Dashboard project">View project</a>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="section resume-section" id="resume">
+        <div>
+          <p class="eyebrow">Resume</p>
+          <h2>Background, coursework, and growing technical experience.</h2>
+          <p>
+            Add your latest resume as <strong>resume.pdf</strong> in this folder, then this button
+            will point visitors straight to it.
+          </p>
+        </div>
+        <a class="button primary" href="resume.pdf">Open Resume</a>
+      </section>
+
+      <section class="section contact-section" id="contact">
+        <div class="section-heading">
+          <p class="eyebrow">Contact</p>
+          <h2>Let's talk about data, projects, or opportunities.</h2>
+        </div>
+        <div class="contact-links">
+          <a href="mailto:your.email@example.com">Email</a>
+          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+          <a href="https://github.com/Stevey8" target="_blank" rel="noreferrer">GitHub</a>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <p>&copy; <span id="year"></span> Stevey. Built with HTML, CSS, and JavaScript.</p>
+    </footer>
+
+    <script>
+      const navToggle = document.querySelector(".nav-toggle");
+      const siteNav = document.querySelector(".site-nav");
+
+      navToggle.addEventListener("click", () => {
+        const isOpen = navToggle.getAttribute("aria-expanded") === "true";
+        navToggle.setAttribute("aria-expanded", String(!isOpen));
+        siteNav.classList.toggle("is-open");
+      });
+
+      siteNav.querySelectorAll("a").forEach((link) => {
+        link.addEventListener("click", () => {
+          navToggle.setAttribute("aria-expanded", "false");
+          siteNav.classList.remove("is-open");
+        });
+      });
+
+      document.querySelector("#year").textContent = new Date().getFullYear();
+    </script>
+  </body>
+</html>
