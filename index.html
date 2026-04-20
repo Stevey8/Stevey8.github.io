@@ -34,8 +34,8 @@
           <p class="eyebrow">Aspiring Data Scientist</p>
           <h1>Turning messy data into useful decisions.</h1>
           <p class="hero-text">
-            I build clean analyses, practical machine learning models, and visual stories that
-            help people understand what is happening and what to do next.
+            I build clean analyses, practical machine learning models, and visual stories for
+            questions in baseball, markets, human movement, and everyday decision-making.
           </p>
           <div class="hero-actions" aria-label="Primary actions">
             <a class="button primary" href="#projects">View Projects</a>
@@ -53,26 +53,33 @@
       <section class="section about-section" id="about">
         <div class="section-heading">
           <p class="eyebrow">About Me</p>
-          <h2>Curious, careful, and learning fast.</h2>
+          <h2>Data science with range: bodies, baseball, markets, and models.</h2>
         </div>
         <div class="about-grid">
           <p>
-            I am developing my skills across Python, SQL, statistics, machine learning, and data
-            visualization. I enjoy asking sharper questions, cleaning noisy datasets, and explaining
-            results in plain language.
+            I am a Master of Information student at the University of Toronto, specializing in data
+            science with focuses in machine learning and computer vision.
           </p>
           <p>
-            My current focus is building portfolio-ready projects that show the full workflow:
-            framing a problem, preparing the data, modeling, evaluating results, and communicating
-            insights clearly.
+            Previously, I earned my bachelor's degree in Kinesiology from UBC. Knowing both the
+            human body and technology helps me explore cross-disciplinary topics such as
+            computational applications in human motor learning and baseball analytics.
+          </p>
+          <p>
+            My work has two major focuses: baseball and finance. As a SABR member, I apply machine
+            learning to questions around swing behavior, game outcomes, and pitcher intent. In
+            finance and algo-trading, I explore market data, build trading algorithms, maintain data
+            pipelines, run backtests, and refine risk management.
           </p>
           <ul class="skill-list" aria-label="Skills">
             <li>Python</li>
             <li>SQL</li>
             <li>Pandas</li>
             <li>Scikit-learn</li>
-            <li>Tableau</li>
-            <li>Data storytelling</li>
+            <li>Computer vision</li>
+            <li>Backtesting</li>
+            <li>Baseball analytics</li>
+            <li>Risk management</li>
           </ul>
         </div>
       </section>
@@ -80,56 +87,141 @@
       <section class="section projects-section" id="projects">
         <div class="section-heading">
           <p class="eyebrow">Projects</p>
-          <h2>Selected work in analytics and machine learning.</h2>
+          <h2>Selected work across baseball, trading, and experiments.</h2>
         </div>
-        <div class="project-grid">
-          <article class="project-card">
-            <img
-              src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=900&q=80"
-              alt="Analytics charts on a laptop"
-            />
-            <div class="project-body">
-              <p class="project-kicker">Exploratory Analysis</p>
-              <h3>Customer Churn Insights</h3>
-              <p>
-                Cleaned subscription data, explored churn patterns, and highlighted the customer
-                signals most closely tied to retention risk.
-              </p>
-              <a href="#" aria-label="View Customer Churn Insights project">View project</a>
-            </div>
-          </article>
 
-          <article class="project-card">
-            <img
-              src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=900&q=80"
-              alt="Code editor on a monitor"
-            />
-            <div class="project-body">
-              <p class="project-kicker">Machine Learning</p>
-              <h3>House Price Predictor</h3>
+        <div class="project-categories">
+          <section class="project-category baseball-category" aria-labelledby="baseball-projects">
+            <div class="category-intro">
+              <p class="category-label">Baseball Projects</p>
+              <h3 id="baseball-projects">Machine learning for the diamond.</h3>
               <p>
-                Built and compared regression models, tuned features, and summarized model
-                performance for a practical pricing workflow.
+                Questions around swing decisions, pitcher intent, player behavior, and game
+                outcomes.
               </p>
-              <a href="#" aria-label="View House Price Predictor project">View project</a>
             </div>
-          </article>
+            <div class="project-grid">
+              <article class="project-card">
+                <img
+                  src="https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=900&q=80"
+                  alt="Baseball on a field"
+                />
+                <div class="project-body">
+                  <p class="project-kicker">Behavior Modeling</p>
+                  <h4>Batter Swing Decision Model</h4>
+                  <p>
+                    Models when hitters are likely to swing using pitch context, count, zone
+                    location, and player-level tendencies.
+                  </p>
+                  <a href="#" aria-label="View Batter Swing Decision Model project">View project</a>
+                </div>
+              </article>
 
-          <article class="project-card">
-            <img
-              src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"
-              alt="Person working on a laptop"
-            />
-            <div class="project-body">
-              <p class="project-kicker">Visualization</p>
-              <h3>Public Health Dashboard</h3>
-              <p>
-                Designed an interactive dashboard that tracks regional trends, compares key
-                metrics, and keeps the main takeaways easy to scan.
-              </p>
-              <a href="#" aria-label="View Public Health Dashboard project">View project</a>
+              <article class="project-card">
+                <img
+                  src="https://images.unsplash.com/photo-1566577739112-5180d4bf9390?auto=format&fit=crop&w=900&q=80"
+                  alt="Baseball stadium lights"
+                />
+                <div class="project-body">
+                  <p class="project-kicker">Prediction</p>
+                  <h4>Game Outcome Forecasting</h4>
+                  <p>
+                    Tests pregame and in-game features for win probability modeling, evaluation,
+                    and baseball-specific interpretation.
+                  </p>
+                  <a href="#" aria-label="View Game Outcome Forecasting project">View project</a>
+                </div>
+              </article>
             </div>
-          </article>
+          </section>
+
+          <section class="project-category finance-category" aria-labelledby="finance-projects">
+            <div class="category-intro">
+              <p class="category-label">Finance / Algo-Trading Projects</p>
+              <h3 id="finance-projects">Market data, backtests, and risk.</h3>
+              <p>
+                Trading research that treats the data pipeline, execution assumptions, and risk
+                controls as first-class parts of the model.
+              </p>
+            </div>
+            <div class="project-grid">
+              <article class="project-card">
+                <img
+                  src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80"
+                  alt="Financial market charts on a screen"
+                />
+                <div class="project-body">
+                  <p class="project-kicker">Backtesting</p>
+                  <h4>Strategy Research Lab</h4>
+                  <p>
+                    Builds and evaluates trading rules with historical data, transaction costs,
+                    drawdown tracking, and walk-forward checks.
+                  </p>
+                  <a href="#" aria-label="View Strategy Research Lab project">View project</a>
+                </div>
+              </article>
+
+              <article class="project-card">
+                <img
+                  src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=900&q=80"
+                  alt="Candlestick stock chart"
+                />
+                <div class="project-body">
+                  <p class="project-kicker">Data Pipeline</p>
+                  <h4>Market Signal Pipeline</h4>
+                  <p>
+                    Maintains repeatable data collection, feature generation, signal monitoring,
+                    and portfolio-level risk summaries.
+                  </p>
+                  <a href="#" aria-label="View Market Signal Pipeline project">View project</a>
+                </div>
+              </article>
+            </div>
+          </section>
+
+          <section class="project-category fun-category" aria-labelledby="fun-projects">
+            <div class="category-intro">
+              <p class="category-label">Others / Just-for-Fun</p>
+              <h3 id="fun-projects">Side quests with useful methods.</h3>
+              <p>
+                Smaller builds for learning, testing ideas, and connecting data science with
+                curiosity outside the main lanes.
+              </p>
+            </div>
+            <div class="project-grid">
+              <article class="project-card">
+                <img
+                  src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=900&q=80"
+                  alt="Code editor on a monitor"
+                />
+                <div class="project-body">
+                  <p class="project-kicker">Computer Vision</p>
+                  <h4>Movement Analysis Notebook</h4>
+                  <p>
+                    Experiments with pose, motion, and video-based features for human motor learning
+                    questions.
+                  </p>
+                  <a href="#" aria-label="View Movement Analysis Notebook project">View project</a>
+                </div>
+              </article>
+
+              <article class="project-card">
+                <img
+                  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"
+                  alt="Person working on a laptop"
+                />
+                <div class="project-body">
+                  <p class="project-kicker">Visualization</p>
+                  <h4>Open Data Dashboard</h4>
+                  <p>
+                    Turns a public dataset into a compact dashboard with clear comparisons,
+                    filtering, and plain-language takeaways.
+                  </p>
+                  <a href="#" aria-label="View Open Data Dashboard project">View project</a>
+                </div>
+              </article>
+            </div>
+          </section>
         </div>
       </section>
 
