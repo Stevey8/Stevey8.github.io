@@ -5,15 +5,15 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta
       name="description"
-      content="Portfolio for an aspiring data scientist focused on analytics, machine learning, and clear storytelling with data."
+      content="Steven Tsai's Portfolio."
     />
-    <title>Stevey | Aspiring Data Scientist</title>
+    <title>Hung-Yi (Steven) Tsai | U of T MI, UBC BKIN</title>
     <link rel="preconnect" href="https://images.unsplash.com" />
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
     <header class="site-header">
-      <a class="logo" href="#home" aria-label="Go to home">Stevey</a>
+      <a class="logo" href="#about" aria-label="Go to about section">Hung-Yi (Steven) Tsai</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <span class="sr-only">Menu</span>
         <span></span>
@@ -29,34 +29,14 @@
     </header>
 
     <main>
-      <section class="hero" id="home">
-        <div class="hero-content">
-          <p class="eyebrow">Aspiring Data Scientist</p>
-          <h1>Turning messy data into useful decisions.</h1>
-          <p class="hero-text">
-            I build clean analyses, practical machine learning models, and visual stories for
-            questions in baseball, markets, human movement, and everyday decision-making.
-          </p>
-          <div class="hero-actions" aria-label="Primary actions">
-            <a class="button primary" href="#projects">View Projects</a>
-            <a class="button secondary" href="#contact">Get in Touch</a>
-          </div>
+      <section class="intro-section" id="about">
+        <div class="intro-image">
+          <img src="images/avatar.JPG" alt="Portrait of Hung-Yi Steven Tsai" />
         </div>
-        <div class="hero-image" aria-label="Workspace with data visualizations">
-          <img
-            src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=1100&q=80"
-            alt="Dashboard charts on a laptop screen"
-          />
-        </div>
-      </section>
-
-      <section class="section about-section" id="about">
-        <div class="section-heading">
-          <p class="eyebrow">About Me</p>
-          <h2>Data science with range: bodies, baseball, markets, and models.</h2>
-        </div>
-        <div class="about-grid">
-          <p>
+        <div class="intro-content">
+          <p class="eyebrow">U of T MI | UBC BKIN</p>
+          <h2>About Me</h2>
+          <p class="intro-lead">
             I am a Master of Information student at the University of Toronto, specializing in data
             science with focuses in machine learning and computer vision.
           </p>
@@ -71,7 +51,7 @@
             finance and algo-trading, I explore market data, build trading algorithms, maintain data
             pipelines, run backtests, and refine risk management.
           </p>
-          <ul class="skill-list" aria-label="Skills">
+          <ul class="skill-list intro-skills" aria-label="Skills">
             <li>Python</li>
             <li>SQL</li>
             <li>Pandas</li>
@@ -81,6 +61,10 @@
             <li>Baseball analytics</li>
             <li>Risk management</li>
           </ul>
+          <div class="intro-actions" aria-label="Primary actions">
+            <a class="button primary" href="#projects">View Projects</a>
+            <a class="button secondary" href="#contact">Get in Touch</a>
+          </div>
         </div>
       </section>
 
@@ -225,28 +209,26 @@
         </div>
       </section>
 
-      <section class="section resume-section" id="resume">
-        <div>
+      <section class="section connect-section" aria-label="Resume and contact">
+        <article class="connect-panel resume-panel" id="resume">
           <p class="eyebrow">Resume</p>
-          <h2>Background, coursework, and growing technical experience.</h2>
+          <h2>Background, coursework, and technical experience.</h2>
           <p>
             Add your latest resume as <strong>resume.pdf</strong> in this folder, then this button
             will point visitors straight to it.
           </p>
-        </div>
-        <a class="button primary" href="resume.pdf">Open Resume</a>
-      </section>
+          <a class="button primary" href="resume.pdf">Open Resume</a>
+        </article>
 
-      <section class="section contact-section" id="contact">
-        <div class="section-heading">
+        <article class="connect-panel contact-panel" id="contact">
           <p class="eyebrow">Contact</p>
           <h2>Let's talk about data, projects, or opportunities.</h2>
-        </div>
-        <div class="contact-links">
-          <a href="mailto:your.email@example.com">Email</a>
-          <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
-          <a href="https://github.com/Stevey8" target="_blank" rel="noreferrer">GitHub</a>
-        </div>
+          <div class="contact-links">
+            <a href="mailto:your.email@example.com">Email</a>
+            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
+            <a href="https://github.com/Stevey8" target="_blank" rel="noreferrer">GitHub</a>
+          </div>
+        </article>
       </section>
     </main>
 

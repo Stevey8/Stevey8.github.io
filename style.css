@@ -106,18 +106,19 @@ a {
   background: var(--ink);
 }
 
-.hero {
+.intro-section {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(280px, 0.85fr);
+  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
   align-items: center;
-  gap: clamp(2rem, 5vw, 5rem);
+  gap: clamp(2rem, 6vw, 6rem);
   min-height: calc(100vh - 76px);
   padding: clamp(3rem, 7vw, 7rem) clamp(1rem, 4vw, 4rem);
   border-bottom: 1px solid var(--line);
+  background: var(--surface);
 }
 
-.hero-content {
-  max-width: 700px;
+.intro-content {
+  max-width: 820px;
 }
 
 .eyebrow,
@@ -164,18 +165,25 @@ h4 {
   font-size: 1.2rem;
 }
 
-.hero-text {
-  max-width: 58ch;
-  margin: 1.4rem 0 0;
+.intro-content h2 {
+  max-width: 16ch;
+}
+
+.intro-content p {
+  max-width: 72ch;
+  margin: 1rem 0 0;
   color: var(--muted);
+}
+
+.intro-lead {
   font-size: 1.1rem;
 }
 
-.hero-actions {
+.intro-actions {
   display: flex;
   flex-wrap: wrap;
   gap: 0.85rem;
-  margin-top: 2rem;
+  margin-top: 1.75rem;
 }
 
 .button {
@@ -211,28 +219,29 @@ h4 {
   background: rgba(13, 107, 87, 0.08);
 }
 
-.hero-image {
+.intro-image {
   position: relative;
-  min-height: 420px;
+  width: min(100%, 420px);
+  justify-self: center;
+  aspect-ratio: 4 / 5;
   border-radius: 8px;
   overflow: hidden;
   box-shadow: var(--shadow);
 }
 
-.hero-image::before {
+.intro-image::before {
   content: "";
   position: absolute;
   inset: 1rem auto auto 1rem;
   width: 34%;
   height: 10px;
-  background: var(--yellow);
+  background: var(--green);
   z-index: 1;
 }
 
-.hero-image img {
+.intro-image img {
   width: 100%;
   height: 100%;
-  min-height: 420px;
   object-fit: cover;
 }
 
@@ -248,30 +257,13 @@ h4 {
   margin-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
-.about-section,
-.resume-section {
-  background: var(--surface);
-}
-
-.about-grid {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1.25rem;
-}
-
-.about-grid p {
-  margin: 0;
-  color: var(--muted);
-}
-
 .skill-list {
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
   gap: 0.6rem;
-  grid-column: 1 / -1;
   padding: 0;
-  margin: 0.4rem 0 0;
+  margin: 1.25rem 0 0;
   list-style: none;
 }
 
@@ -396,25 +388,47 @@ h4 {
   text-underline-offset: 4px;
 }
 
-.resume-section {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 2rem;
+.connect-section {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 1.25rem;
+  background: var(--surface);
   border-top: 1px solid var(--line);
   border-bottom: 1px solid var(--line);
 }
 
-.resume-section p:not(.eyebrow) {
+.connect-panel {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 100%;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--paper);
+}
+
+.connect-panel h2 {
+  max-width: 13ch;
+}
+
+.connect-panel p:not(.eyebrow) {
   max-width: 65ch;
   margin: 1rem 0 0;
   color: var(--muted);
 }
 
+.connect-panel .button,
+.connect-panel .contact-links {
+  margin-top: auto;
+}
+
 .contact-links {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: 1fr;
   gap: 1rem;
+  width: 100%;
+  padding-top: 1.5rem;
 }
 
 .contact-links a {
@@ -472,24 +486,24 @@ h4 {
     padding: 0.85rem 0;
   }
 
-  .hero {
+  .intro-section {
     grid-template-columns: 1fr;
     min-height: auto;
+    align-items: start;
   }
 
   h1 {
     max-width: 12ch;
   }
 
-  .hero-image,
-  .hero-image img {
-    min-height: 300px;
+  .intro-image {
+    width: min(100%, 360px);
   }
 
   .section-heading,
-  .about-grid,
   .project-category,
-  .project-category .project-grid {
+  .project-category .project-grid,
+  .connect-section {
     grid-template-columns: 1fr;
   }
 
@@ -501,14 +515,14 @@ h4 {
     max-width: 18ch;
   }
 
-  .resume-section {
-    align-items: flex-start;
-    flex-direction: column;
+  .connect-panel .button,
+  .connect-panel .contact-links {
+    margin-top: 1.5rem;
   }
 }
 
 @media (max-width: 560px) {
-  .hero {
+  .intro-section {
     padding-top: 2.5rem;
   }
 
@@ -516,7 +530,7 @@ h4 {
     font-size: 3rem;
   }
 
-  .hero-actions,
+  .intro-actions,
   .contact-links {
     grid-template-columns: 1fr;
   }
