@@ -3,17 +3,40 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Hung-Yi (Steven) Tsai | Data Science Portfolio</title>
     <meta
       name="description"
-      content="Steven Tsai's Portfolio."
+      content="Data science portfolio of Hung-Yi (Steven) Tsai: models, pipelines, and tools from baseball to finance, including a live MLB player lookup tool, game outcome prediction, Bayesian modeling, trading research, and computer vision."
     />
-    <title>Hung-Yi (Steven) Tsai | U of T MI, UBC BKIN</title>
-    <link rel="preconnect" href="https://images.unsplash.com" />
-    <link rel="stylesheet" href="style.css?v=20260420" />
+    <link rel="canonical" href="https://stevey8.github.io/" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Hung-Yi (Steven) Tsai" />
+    <meta property="og:title" content="Hung-Yi (Steven) Tsai | Data Science Portfolio" />
+    <meta
+      property="og:description"
+      content="Data scientist building models, pipelines, and tools, from baseball to finance."
+    />
+    <meta property="og:url" content="https://stevey8.github.io/" />
+    <meta property="og:image" content="https://stevey8.github.io/images/avatar.jpg" />
+    <meta property="og:image:alt" content="Portrait of Hung-Yi (Steven) Tsai" />
+
+    <meta name="twitter:card" content="summary" />
+    <meta name="twitter:title" content="Hung-Yi (Steven) Tsai | Data Science Portfolio" />
+    <meta
+      name="twitter:description"
+      content="Data scientist building models, pipelines, and tools, from baseball to finance."
+    />
+    <meta name="twitter:image" content="https://stevey8.github.io/images/avatar.jpg" />
+
+    <link rel="stylesheet" href="style.css?v=20261202" />
   </head>
   <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+
     <header class="site-header">
-      <a class="logo" href="#about" aria-label="Go to about section">Hung-Yi (Steven) Tsai</a>
+      <a class="logo" href="#top">Hung-Yi (Steven) Tsai</a>
       <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
         <span class="sr-only">Menu</span>
         <span></span>
@@ -21,239 +44,74 @@
         <span></span>
       </button>
       <nav class="site-nav" id="site-nav" aria-label="Main navigation">
-        <a href="#about">About</a>
+        <a href="#experience">Experience</a>
         <a href="#projects">Projects</a>
-        <a href="#resume">Resume</a>
+        <a id="nav-resume">Resume</a>
         <a href="#contact">Contact</a>
       </nav>
     </header>
 
-    <main>
-      <section class="intro-section" id="about">
+    <main id="main">
+      <section class="intro-section" id="top" aria-labelledby="hero-name">
         <div class="intro-image">
-          <img src="images/avatar.JPG" alt="Portrait of Hung-Yi Steven Tsai" />
+          <img src="images/avatar.jpg" alt="Portrait of Hung-Yi (Steven) Tsai" width="622" height="800" />
         </div>
         <div class="intro-content">
-          <p class="eyebrow">U of T MI | UBC BKIN</p>
-          <h2>About Me</h2>
+          <h1 class="eyebrow hero-name" id="hero-name">Hung-Yi (Steven) Tsai</h1>
+          <p class="hero-headline">
+            Data scientist building models, pipelines, and tools, from baseball to finance.
+          </p>
           <p class="intro-lead">
-            I am a Master of Information student at the University of Toronto, specializing in data
-            science with focuses in machine learning and computer vision.
+            Master of Information graduate (University of Toronto, specializing in data science)
+            with a Bachelor of Kinesiology from UBC. Most recently an Operations Engineering Intern
+            at Prep Baseball, building production data pipelines and data-quality systems.
           </p>
-          <p>
-            Previously, I earned my bachelor's degree in Kinesiology from UBC. Knowing both the
-            human body and technology helps me explore cross-disciplinary topics such as
-            computational applications in human motor learning and baseball analytics.
-          </p>
-          <p>
-            My work has two major focuses: baseball and finance. As a SABR member, I apply machine
-            learning to questions around swing behavior, game outcomes, and pitcher intent. In
-            finance and algo-trading, I explore market data, build trading algorithms, maintain data
-            pipelines, run backtests, and refine risk management.
-          </p>
-          <ul class="skill-list intro-skills" aria-label="Skills">
+          <ul class="skill-list" aria-label="Skills">
             <li>Python</li>
             <li>SQL</li>
-            <li>Pandas</li>
-            <li>Scikit-learn</li>
-            <li>Computer vision</li>
-            <li>Backtesting</li>
-            <li>Baseball analytics</li>
-            <li>Risk management</li>
+            <li>AWS (Athena)</li>
+            <li>PostgreSQL</li>
+            <li>Docker</li>
+            <li>scikit-learn</li>
+            <li>XGBoost</li>
+            <li>PyTorch</li>
+            <li>Git</li>
           </ul>
-          <div class="intro-actions" aria-label="Primary actions">
-            <a class="button primary" href="#projects">View Projects</a>
-            <a class="button secondary" href="#contact">Get in Touch</a>
-          </div>
+          <div class="intro-actions" id="hero-actions" aria-label="Resume and profiles"></div>
         </div>
       </section>
 
-      <section class="section projects-section" id="projects">
-        <div class="section-heading">
-          <p class="eyebrow">Projects</p>
-          <h2>Selected work across baseball, trading, and experiments.</h2>
-        </div>
-
-        <div class="project-categories">
-          <section class="project-category baseball-category" aria-labelledby="baseball-projects">
-            <div class="category-intro">
-              <p class="category-label">Baseball Projects</p>
-              <h3 id="baseball-projects">Machine learning for the diamond.</h3>
-              <p>
-                Questions around swing decisions, pitcher intent, player behavior, and game
-                outcomes.
-              </p>
-            </div>
-            <div class="project-grid">
-              <article class="project-card">
-                <img
-                  src="https://images.unsplash.com/photo-1508344928928-7165b67de128?auto=format&fit=crop&w=900&q=80"
-                  alt="Baseball on a field"
-                />
-                <div class="project-body">
-                  <p class="project-kicker">Behavior Modeling</p>
-                  <h4>Batter Swing Decision Model</h4>
-                  <p>
-                    Models when hitters are likely to swing using pitch context, count, zone
-                    location, and player-level tendencies.
-                  </p>
-                  <a href="#" aria-label="View Batter Swing Decision Model project">View project</a>
-                </div>
-              </article>
-
-              <article class="project-card">
-                <img
-                  src="https://images.unsplash.com/photo-1566577739112-5180d4bf9390?auto=format&fit=crop&w=900&q=80"
-                  alt="Baseball stadium lights"
-                />
-                <div class="project-body">
-                  <p class="project-kicker">Prediction</p>
-                  <h4>Game Outcome Forecasting</h4>
-                  <p>
-                    Tests pregame and in-game features for win probability modeling, evaluation,
-                    and baseball-specific interpretation.
-                  </p>
-                  <a href="#" aria-label="View Game Outcome Forecasting project">View project</a>
-                </div>
-              </article>
-            </div>
-          </section>
-
-          <section class="project-category finance-category" aria-labelledby="finance-projects">
-            <div class="category-intro">
-              <p class="category-label">Finance / Algo-Trading Projects</p>
-              <h3 id="finance-projects">Market data, backtests, and risk.</h3>
-              <p>
-                Trading research that treats the data pipeline, execution assumptions, and risk
-                controls as first-class parts of the model.
-              </p>
-            </div>
-            <div class="project-grid">
-              <article class="project-card">
-                <img
-                  src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?auto=format&fit=crop&w=900&q=80"
-                  alt="Financial market charts on a screen"
-                />
-                <div class="project-body">
-                  <p class="project-kicker">Backtesting</p>
-                  <h4>Strategy Research Lab</h4>
-                  <p>
-                    Builds and evaluates trading rules with historical data, transaction costs,
-                    drawdown tracking, and walk-forward checks.
-                  </p>
-                  <a href="#" aria-label="View Strategy Research Lab project">View project</a>
-                </div>
-              </article>
-
-              <article class="project-card">
-                <img
-                  src="https://images.unsplash.com/photo-1642790106117-e829e14a795f?auto=format&fit=crop&w=900&q=80"
-                  alt="Candlestick stock chart"
-                />
-                <div class="project-body">
-                  <p class="project-kicker">Data Pipeline</p>
-                  <h4>Market Signal Pipeline</h4>
-                  <p>
-                    Maintains repeatable data collection, feature generation, signal monitoring,
-                    and portfolio-level risk summaries.
-                  </p>
-                  <a href="#" aria-label="View Market Signal Pipeline project">View project</a>
-                </div>
-              </article>
-            </div>
-          </section>
-
-          <section class="project-category fun-category" aria-labelledby="fun-projects">
-            <div class="category-intro">
-              <p class="category-label">Others / Just-for-Fun</p>
-              <h3 id="fun-projects">Side quests with useful methods.</h3>
-              <p>
-                Smaller builds for learning, testing ideas, and connecting data science with
-                curiosity outside the main lanes.
-              </p>
-            </div>
-            <div class="project-grid">
-              <article class="project-card">
-                <img
-                  src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?auto=format&fit=crop&w=900&q=80"
-                  alt="Code editor on a monitor"
-                />
-                <div class="project-body">
-                  <p class="project-kicker">Computer Vision</p>
-                  <h4>Movement Analysis Notebook</h4>
-                  <p>
-                    Experiments with pose, motion, and video-based features for human motor learning
-                    questions.
-                  </p>
-                  <a href="#" aria-label="View Movement Analysis Notebook project">View project</a>
-                </div>
-              </article>
-
-              <article class="project-card">
-                <img
-                  src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=900&q=80"
-                  alt="Person working on a laptop"
-                />
-                <div class="project-body">
-                  <p class="project-kicker">Visualization</p>
-                  <h4>Open Data Dashboard</h4>
-                  <p>
-                    Turns a public dataset into a compact dashboard with clear comparisons,
-                    filtering, and plain-language takeaways.
-                  </p>
-                  <a href="#" aria-label="View Open Data Dashboard project">View project</a>
-                </div>
-              </article>
-            </div>
-          </section>
-        </div>
+      <section class="section featured-section" id="featured" aria-labelledby="featured-heading">
+        <p class="eyebrow" id="featured-heading">Featured</p>
+        <div id="featured-slot"></div>
       </section>
 
-      <section class="section connect-section" aria-label="Resume and contact">
-        <article class="connect-panel resume-panel" id="resume">
-          <p class="eyebrow">Resume</p>
-          <h2>Background, coursework, and technical experience.</h2>
-          <p>
-            Add your latest resume as <strong>resume.pdf</strong> in this folder, then this button
-            will point visitors straight to it.
-          </p>
-          <a class="button primary" href="resume.pdf">Open Resume</a>
-        </article>
+      <section class="section experience-section" id="experience" aria-labelledby="experience-heading">
+        <p class="eyebrow">Experience</p>
+        <h2 id="experience-heading">Where I've worked</h2>
+        <ul class="experience-list" id="experience-list"></ul>
+        <p class="education-line" id="education-line"></p>
+      </section>
 
-        <article class="connect-panel contact-panel" id="contact">
-          <p class="eyebrow">Contact</p>
-          <h2>Let's talk about data, projects, or opportunities.</h2>
-          <div class="contact-links">
-            <a href="mailto:your.email@example.com">Email</a>
-            <a href="https://www.linkedin.com/" target="_blank" rel="noreferrer">LinkedIn</a>
-            <a href="https://github.com/Stevey8" target="_blank" rel="noreferrer">GitHub</a>
-          </div>
-        </article>
+      <section class="section projects-section" id="projects" aria-labelledby="projects-heading">
+        <p class="eyebrow">Projects</p>
+        <h2 id="projects-heading">Projects by track</h2>
+        <div class="tracks" id="tracks"></div>
+      </section>
+
+      <section class="section experiments-section" id="experiments" aria-labelledby="experiments-heading">
+        <h2 class="eyebrow" id="experiments-heading">Experiments</h2>
+        <p class="experiments-line" id="experiments-line"></p>
       </section>
     </main>
 
-    <footer class="site-footer">
-      <p>&copy; <span id="year"></span> Stevey. Built with HTML, CSS, and JavaScript.</p>
+    <footer class="site-footer" id="contact">
+      <h2>Contact</h2>
+      <div class="contact-links" id="contact-links"></div>
+      <p class="copyright">&copy; <span id="year">2026</span> Hung-Yi (Steven) Tsai</p>
     </footer>
 
-    <script>
-      const navToggle = document.querySelector(".nav-toggle");
-      const siteNav = document.querySelector(".site-nav");
-
-      navToggle.addEventListener("click", () => {
-        const isOpen = navToggle.getAttribute("aria-expanded") === "true";
-        navToggle.setAttribute("aria-expanded", String(!isOpen));
-        siteNav.classList.toggle("is-open");
-      });
-
-      siteNav.querySelectorAll("a").forEach((link) => {
-        link.addEventListener("click", () => {
-          navToggle.setAttribute("aria-expanded", "false");
-          siteNav.classList.remove("is-open");
-        });
-      });
-
-      document.querySelector("#year").textContent = new Date().getFullYear();
-    </script>
+    <script src="projects.js"></script>
+    <script src="main.js"></script>
   </body>
 </html>
