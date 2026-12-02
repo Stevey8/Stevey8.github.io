@@ -1,0 +1,208 @@
+# Portfolio Roadmap: stevey8.github.io
+
+This file is the single source of truth for the portfolio site and the projects it shows.
+Read it before working on anything here. Update it when a decision changes or a project moves forward.
+
+Kanban board (status tracking): https://claude.ai/artifact/GYiRYndKwcNYVRb4vKpzZx
+
+---
+
+## 1. Purpose and audience
+
+- **Goal:** help recruiters and hiring managers see real, working data science work in under two minutes.
+- **Audience:** hiring for entry-level Data Scientist roles first, then Data Engineer, Data Analyst, and other data roles.
+- **Principles:**
+  - Show only real work. No placeholder projects, no stock photos, no claims the projects can't back up.
+  - Content over design. Simple and clean beats clever.
+  - Ship what is ready. Unfinished work appears as a one-line "Building next" list, never as an empty card.
+
+## 2. Positioning
+
+- **Name:** Hung-Yi (Steven) Tsai
+- **Headline:** Data scientist building models, pipelines, and tools, from baseball to finance.
+- **Short bio (2 sentences max):** Master of Information graduate (University of Toronto, specializing in data science) with a Bachelor of Kinesiology from UBC. Most recently an Operations Engineering Intern at Prep Baseball, building production data pipelines and data-quality systems.
+- **Contact (public):**
+  - Email: hy.steven.tsai@gmail.com
+  - LinkedIn: https://www.linkedin.com/in/hysteventsai/
+  - GitHub: https://github.com/Stevey8
+- **Never publish:** phone number, home address, company code or internal data.
+- **Skill chips:** Python, SQL, AWS (Athena), PostgreSQL, Docker, scikit-learn, XGBoost, PyTorch, Git
+
+## 3. Site structure (single page)
+
+1. **Header:** name + nav (Experience, Projects, Resume, Contact), mobile menu.
+2. **Hero:** photo, headline, short bio, buttons: Resume, GitHub, LinkedIn, Email.
+3. **Featured:** MLB Player Lookup Tool (large card with screenshot, "Try it" + "Code").
+4. **Experience:** compact rows for Prep Baseball and TSG Hawks (see section 6).
+5. **Projects, by track** (each track: cards for `ready` projects + a "Building next" line for `next` projects):
+   - Sports analytics
+   - Finance and quant
+   - Deep learning and computer vision
+6. **Experiments:** one line of small side projects (blackjack odds calculator).
+7. **Footer / Contact:** email, LinkedIn, GitHub, copyright year.
+
+Later (Phase 3, optional): a separate `/archive` page for past coursework, linked from the footer only.
+
+## 4. Technical conventions
+
+- **Stack:** plain HTML, CSS, vanilla JS. No framework, no build step, no npm.
+- **Hosting:** GitHub Pages, served from `main`, repo root.
+  Static only: anything needing a server (Python, Streamlit, a model) is hosted elsewhere (Render, Streamlit Community Cloud) and linked from the site.
+- **File layout:**
+  ```
+  index.html
+  style.css
+  main.js            # rendering + nav
+  projects.js        # all project/experience data (edit this to update the site)
+  favicon.svg
+  resume.pdf         # web version, no phone number (pending)
+  images/avatar.jpg  # resized, <= 800px tall
+  images/projects/   # one screenshot/figure per project, named <project-id>.png/.jpg
+  files/reports/     # PDFs, named <project-id>.pdf
+  files/notebooks/   # HTML exports of notebooks, named <project-id>.html
+  ROADMAP.md
+  README.md
+  ```
+- **File names:** lowercase, hyphens, no spaces. GitHub Pages is case-sensitive; macOS is not.
+- **Data, not markup:** every project and experience entry lives in `projects.js` as a plain global (no `fetch`, no ES modules, so it also works when opened directly).
+- **Missing links/files:** an empty string means "not ready".
+  - Public view: the button or image is simply not rendered.
+  - Preview view: open the site with `?preview` (e.g. `http://127.0.0.1:5500/?preview`) to show every missing item as a dashed "missing: report" chip, so Steven can see what still needs uploading.
+  - Every empty field carries a `// TODO:` comment saying exactly which file goes where.
+- **Card badges** describe what a click gives the visitor: `Live tool`, `Report`, `Notebook`, `Prototype`, `Code`.
+- **Size limits:** files < 100 MB, repo < ~1 GB. No datasets or model weights in this repo.
+
+## 5. Project inventory and briefs
+
+Status values: `ready` (card on site), `next` (listed under "Building next"), `later` (not on site yet), `archived` (kept out).
+
+### Sports analytics
+
+**MLB Player Lookup Tool** (`mlb-player-lookup`): `ready`, **featured**
+- Badge: Live tool. Date: Nov 2026.
+- Code: https://github.com/Stevey8/mlb-player-lookup
+- Demo: https://mlb-player-lookup.onrender.com
+- Summary: Player lookup on the MLB Stats API that turns up to 10 minutes of manual Statcast and API cross-referencing into a single query with name disambiguation, served via CLI, web UI, and JSON API.
+- Highlights: Docker, Render, pytest + GitHub Actions CI, Umami analytics.
+- Note: free Render instances sleep; first load can take ~30 s. Mention this near the "Try it" button.
+- Pending: screenshot at `images/projects/mlb-player-lookup.png`.
+
+**ML-MLB: Win/Loss Prediction of an MLB Game** (`ml-mlb`): `ready`
+- Badge: Report. Date: Nov 2024. Team project.
+- Code: https://github.com/Stevey8/ML-MLB-Win-Loss-Prediction
+- Report: pending, `files/reports/ml-mlb.pdf`
+- Summary: Built modeling-ready datasets from 2014 to 2024 Statcast pitch data (7M+ pitches) and MLB API game data (20k+ games); compared logistic regression, SVM-RBF, XGBoost, and a neural network, improving accuracy over prior literature.
+
+**Bayesball: Bayesian Modeling of Batters' Swing Decisions** (`bayesball`): `ready`
+- Badge: Code (switch to Report if a write-up is uploaded). Date: Apr 2024.
+- Code: https://github.com/Stevey8/Bayesball
+- Summary: Bayesian decision model over a 2D strike-zone grid combining priors (anticipated pitch type) with likelihoods (observed trajectory) to derive optimal swing strategies under uncertainty.
+
+**Pitcher-focused Bayesian model** (`bayesball-pitcher`): `next`
+- In progress, local repo `bayesball2026` (not public). Not on the resume yet.
+- Brief: TBD when it nears completion. Uses the Player Lookup Tool for player IDs.
+
+**Fastball vs. Pitcher Performance** (`fastball`): `archived`
+- Dec 2023, https://github.com/Stevey8/Fastball-vs-Pitcher-Performance. Kept off the site: weaker than the projects above.
+
+### Finance and quant
+
+**Mean-Reversion ML Trading Strategy** (`mean-reversion`): `ready`
+- Badge: Notebook. Date: Jul 2025.
+- Code: https://github.com/Stevey8/mean-reversion
+- Notebook: pending, `files/notebooks/mean-reversion.html` (clean the notebook first: results visible, no dead cells, short summary at the top).
+- Summary: XGBoost classifier on engineered OHLCV features predicting swing-trade long entries; in backtests across 50 tickers, averaged a 1.66 Sharpe ratio, 39% CAGR, and 66% win rate.
+- Always describe performance as backtested.
+
+**TFSA Planner** (`tfsa-planner`): `next` (Phase 2, first)
+- Code: https://github.com/Stevey8/tfsa-planner. Current stack: Streamlit.
+- Brief:
+  - Goal: a small, genuinely useful tool for Canadians planning TFSA contributions.
+  - In scope: define the core question it answers (e.g. contribution room over time, projected balance under contribution/return scenarios), clean inputs with sensible defaults, one clear output chart, a short "how to use" note, input validation.
+  - Out of scope: accounts, saving data, live market data, tax advice.
+  - Deploy: Streamlit Community Cloud (keeps Python, free; app sleeps when idle).
+  - Done when: deployed with a public URL, README explains purpose + assumptions, card on the site with badge `Live tool` (or `Prototype` if still rough).
+
+**SigmaSpend: NLP Expense Categorizer** (`sigma-spend`): `next` (Phase 2, second)
+- Code: https://github.com/Stevey8/sigma-spend
+- Brief (keep it small):
+  - Goal: a one-page demo of the categorization model, not the full app.
+  - In scope: type a transaction name (e.g. "Loblaws", "Subway") and see the predicted category with confidence; correct a prediction and see the per-user Bayesian (Dirichlet prior) update change future predictions; short explanation of SBERT embeddings + Bayesian personalization.
+  - Out of scope: React Native app, Node/Express backend, MySQL schema, budgeting, travel tracking, accounts.
+  - Open decision: hosting. Either a small backend (Render, like Player Lookup) or a small embedding model running in the browser. Decide at scoping.
+  - Done when: live demo URL, README, card with badge `Live tool`.
+
+**Trading strategy v2** (`trading-v2`): `later`
+- Rework or refine the mean-reversion strategy (related repo: `ml-trading-2026`). Large effort; keep open, no date.
+
+### Deep learning and computer vision
+
+**Computer Vision for Fruit Freshness Detection** (`fruit-freshness`): `ready`
+- Badge: Report. Date: Dec 2025.
+- Code: https://github.com/Stevey8/fruit_freshness_classification
+- Report: pending, `files/reports/fruit-freshness.pdf`
+- Summary: Fine-tuned and benchmarked YOLO, RepVGG, and Swin-T, prioritizing recall on defective fruit as the food-safety-critical error: 99% recall in-distribution, 88% out-of-distribution. Validated on custom videos simulating a factory conveyor belt (occlusion, motion, lighting).
+
+**New DL/CV project** (`dlcv-next`): `next`
+- To brainstorm. Leading idea: pose estimation on pitching or swing video (ties together kinesiology, computer vision, and baseball). Related local repo: `pitch-identifier`.
+
+**MNIST walkthrough**: dropped from the main site. May go in the `/archive` coursework page later.
+
+### Experiments
+
+**Blackjack Odds Calculator** (`blackjack`): `next` (Phase 2, third)
+- Local repo `blackjack calculator` (not public yet). Stats / MCMC focus.
+- Brief: TBD. Done when: public repo, short write-up of the method, shown as one line under Experiments (promote to a card if it becomes substantial).
+
+## 6. Experience entries
+
+**Prep Baseball**: Operations Engineering Intern, Remote (U.S.), May 2026 to Aug 2026
+- One line: Built production SQL pipelines (AWS Athena, PostgreSQL) for tournament reporting, a Gaussian-mixture Arsenal Analyzer for TrackMan data quality, and a tiered Alert Signals system.
+- No company code or data on the site. Case study page only after checking offboarding terms (Phase 3).
+
+**TSG Hawks (CPBL)**: Player and Coach Liaison, Kaohsiung, Taiwan, Feb 2026 to Mar 2026
+- One line: Bridged the English-speaking batting coach and Mandarin-speaking players; collected live BP data with Rapsodo and translated pitch metrics and game plans.
+
+**Education** (small line in hero or experience): University of Toronto, Master of Information (2024 to 2026); University of British Columbia, Bachelor of Kinesiology (2019 to 2024).
+
+## 7. Phases
+
+**Phase 1: Launch** (now)
+1. Strip placeholders, stock photos, and overclaims.
+2. Rebuild layout: hero, featured, experience, three tracks, experiments, footer.
+3. `projects.js` data file + card rendering with badges.
+4. Real links: repos, Player Lookup demo, LinkedIn, email.
+5. Hidden-when-empty links + `?preview` mode.
+6. Resize avatar, favicon, link-preview (Open Graph) tags.
+7. Test locally (desktop + mobile width, every link), then Steven pushes and verifies live.
+
+**Phase 2: Tools**
+1. TFSA Planner: define purpose, polish, deploy, add card.
+2. SigmaSpend demo: scope, build, deploy, add card.
+3. Blackjack calculator: finish, publish, add to Experiments.
+
+**Phase 3: Content and new projects**
+- Project pages for ML-MLB, Fruit Freshness, Mean-Reversion (problem, data, approach, one result figure, links).
+- Prep Baseball case study (after checking terms).
+- Pitcher Bayesian model, new DL/CV project, trading strategy v2.
+- Optional `/archive` coursework page.
+
+## 8. Waiting on Steven
+
+- [ ] Web resume PDF without phone number -> `resume.pdf`
+- [ ] ML-MLB report -> `files/reports/ml-mlb.pdf`
+- [ ] Fruit Freshness report -> `files/reports/fruit-freshness.pdf`
+- [ ] Cleaned mean-reversion notebook exported to HTML -> `files/notebooks/mean-reversion.html`
+- [ ] Player Lookup screenshot -> `images/projects/mlb-player-lookup.png`
+- [ ] (Optional) one figure per ready project -> `images/projects/<project-id>.png`
+- [ ] Check Prep Baseball offboarding terms before any case study
+
+## 9. Decision log
+
+- 2026-12-01: Rebuild the existing template; keep plain HTML/CSS/JS on GitHub Pages.
+- 2026-12-01: Three tracks (sports, finance, DL/CV) + Experiments line; unfinished work shown as "Building next" text, not cards.
+- 2026-12-01: MNIST kept off the main site; coursework archive is optional and footer-only.
+- 2026-12-01: SigmaSpend becomes a one-page model demo, not the full app.
+- 2026-12-01: TFSA Planner stays on Streamlit, deployed to Streamlit Community Cloud.
+- 2026-12-02: Missing files are hidden publicly and shown via `?preview`.
+- 2026-12-02: Headline broadened to cover DS, DE, and DA roles.

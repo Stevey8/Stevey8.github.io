@@ -108,9 +108,9 @@ a {
 
 .intro-section {
   display: grid;
-  grid-template-columns: minmax(260px, 0.8fr) minmax(0, 1.2fr);
+  grid-template-columns: clamp(240px, 30vw, 360px) minmax(0, 1fr);
   align-items: center;
-  gap: clamp(2rem, 6vw, 6rem);
+  gap: clamp(1.75rem, 5vw, 5rem);
   min-height: calc(100vh - 76px);
   padding: clamp(3rem, 7vw, 7rem) clamp(1rem, 4vw, 4rem);
   border-bottom: 1px solid var(--line);
@@ -221,8 +221,9 @@ h4 {
 
 .intro-image {
   position: relative;
-  width: min(100%, 420px);
-  justify-self: center;
+  width: 100%;
+  max-width: 360px;
+  justify-self: start;
   aspect-ratio: 4 / 5;
   border-radius: 8px;
   overflow: hidden;
@@ -242,6 +243,7 @@ h4 {
 .intro-image img {
   width: 100%;
   height: 100%;
+  max-width: none;
   object-fit: cover;
 }
 
@@ -487,9 +489,10 @@ h4 {
   }
 
   .intro-section {
-    grid-template-columns: 1fr;
+    grid-template-columns: clamp(104px, 32vw, 150px) minmax(0, 1fr);
     min-height: auto;
     align-items: start;
+    gap: 1rem;
   }
 
   h1 {
@@ -497,7 +500,20 @@ h4 {
   }
 
   .intro-image {
-    width: min(100%, 360px);
+    max-width: 150px;
+    aspect-ratio: 1;
+  }
+
+  .intro-content h2 {
+    font-size: clamp(1.8rem, 8vw, 2.4rem);
+  }
+
+  .intro-content p {
+    font-size: 0.95rem;
+  }
+
+  .intro-lead {
+    font-size: 1rem;
   }
 
   .section-heading,
@@ -523,11 +539,26 @@ h4 {
 
 @media (max-width: 560px) {
   .intro-section {
-    padding-top: 2.5rem;
+    grid-template-columns: clamp(92px, 30vw, 120px) minmax(0, 1fr);
+    gap: 0.85rem;
+    padding-top: 2rem;
   }
 
   h1 {
     font-size: 3rem;
+  }
+
+  .intro-image {
+    max-width: 120px;
+  }
+
+  .intro-image::before {
+    inset: 0.65rem auto auto 0.65rem;
+    height: 6px;
+  }
+
+  .intro-content .eyebrow {
+    font-size: 0.7rem;
   }
 
   .intro-actions,
