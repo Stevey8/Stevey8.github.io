@@ -1,2 +1,4 @@
-images/*
-!images/avatar.JPG
+# OS / editor clutter
+.DS_Store
+Thumbs.db
+.vscode/
