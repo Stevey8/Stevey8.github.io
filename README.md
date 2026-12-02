@@ -1,1 +1,35 @@
-# Stevey8.github.io
+# stevey8.github.io
+
+Data science portfolio of Hung-Yi (Steven) Tsai, live at https://stevey8.github.io/.
+Plain HTML, CSS, and vanilla JS on GitHub Pages: no framework, no build step.
+
+## Preview locally
+
+- **VS Code:** right-click `index.html` → "Open with Live Server".
+- **Terminal:** `python3 -m http.server 8000`, then open http://localhost:8000/.
+- Opening `index.html` directly in a browser also works.
+
+Add `?preview` to the URL (e.g. `http://127.0.0.1:5500/?preview`) to see every
+missing link, file, or image as a dashed `missing: …` chip. The public view
+simply hides them.
+
+## Add or update a project
+
+Edit `projects.js`; `main.js` renders everything from it.
+
+- `status: "ready"` shows a card; `"next"` adds the title to the track's
+  "Building next" line; `"later"` and `"archived"` are hidden.
+- `featured: true` moves a ready project into the Featured section.
+- Leave a link as `""` until the file exists. Drop files in using the naming
+  convention, then fill in the path:
+  - `images/projects/<id>.png` (screenshot or figure)
+  - `files/reports/<id>.pdf`
+  - `files/notebooks/<id>.html`
+- The resume goes at `resume.pdf`; set `PROFILE.resume` to `"resume.pdf"`.
+
+Hero text (headline, bio, skill chips) is in `index.html`.
+
+## Plan
+
+`ROADMAP.md` is the source of truth for content, conventions, project status,
+and the decision log. Read it before changing anything.
