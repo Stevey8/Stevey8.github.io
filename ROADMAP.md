@@ -168,13 +168,15 @@ Status values: `ready` (card on site), `next` (listed under "Building next"), `l
 ## 7. Phases
 
 **Phase 1: Launch** (now)
-1. Strip placeholders, stock photos, and overclaims.
-2. Rebuild layout: hero, featured, experience, three tracks, experiments, footer.
-3. `projects.js` data file + card rendering with badges.
-4. Real links: repos, Player Lookup demo, LinkedIn, email.
-5. Hidden-when-empty links + `?preview` mode.
-6. Resize avatar, favicon, link-preview (Open Graph) tags.
-7. Test locally (desktop + mobile width, every link), then Steven pushes and verifies live.
+- [x] 1. Strip placeholders, stock photos, and overclaims.
+- [x] 2. Rebuild layout: hero, featured, experience, three tracks, experiments, footer.
+- [x] 3. `projects.js` data file + card rendering with badges.
+- [x] 4. Real links: repos, Player Lookup demo, LinkedIn, email.
+- [x] 5. Hidden-when-empty links + `?preview` mode.
+- [x] 6. Resize avatar, favicon, link-preview (Open Graph) tags.
+- [ ] 7. Test locally (desktop + mobile width, every link), then Steven pushes and verifies live.
+  - [x] Local test done on branch `rebuild-v1` (2026-12-02): 375/768/1280 px, mobile nav, no console errors, all repo/demo links 200.
+  - [ ] Steven: click LinkedIn by hand (it blocks scripted checks), merge, push, verify live, test link preview (e.g. paste URL into LinkedIn/Slack).
 
 **Phase 2: Tools**
 1. TFSA Planner: define purpose, polish, deploy, add card.
@@ -206,3 +208,10 @@ Status values: `ready` (card on site), `next` (listed under "Building next"), `l
 - 2026-12-01: TFSA Planner stays on Streamlit, deployed to Streamlit Community Cloud.
 - 2026-12-02: Missing files are hidden publicly and shown via `?preview`.
 - 2026-12-02: Headline broadened to cover DS, DE, and DA roles.
+- 2026-12-02: Hero text (name, headline, bio, skill chips) stays static in `index.html` so it shows without JS and for crawlers; `projects.js` holds links, experience, education, and projects.
+- 2026-12-02: In `projects.js`, a project lists only the link keys that apply; `""` = pending (shown in `?preview`), absent = not expected. Optional figures are `image: ""`, so they show as missing in preview too.
+- 2026-12-02: Nav "Resume" link and hero Resume button stay hidden until `resume.pdf` exists.
+- 2026-12-02: `dlcv-next` shows publicly as "Pose estimation on pitching and swing video (exploring)" instead of "New DL/CV project". Revisit if the idea changes.
+- 2026-12-02: Small coral text uses a darker `--coral-text` (#b4472d) for WCAG AA contrast; `--coral` itself unchanged.
+- 2026-12-02: `.gitignore` now ignores only OS/editor clutter (`.DS_Store`, `.vscode/`); `images/` and `files/` are tracked.
+- 2026-12-02: Twitter card type `summary` (square crop) because the avatar is portrait; switch to `summary_large_image` if a wide social image is added.
