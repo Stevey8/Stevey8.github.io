@@ -30,16 +30,16 @@ Kanban board (status tracking): https://claude.ai/artifact/GYiRYndKwcNYVRb4vKpzZ
 
 ## 3. Site structure (single page)
 
-1. **Header:** name + nav (Experience, Projects, Resume, Contact), mobile menu.
-2. **Hero:** photo, headline, short bio, buttons: Resume, GitHub, LinkedIn, Email.
-3. **Featured:** MLB Player Lookup Tool (large card with screenshot, "Try it" + "Code").
-4. **Experience:** compact rows for Prep Baseball and TSG Hawks (see section 6).
-5. **Projects, by track** (each track: cards for `ready` projects + a "Building next" line for `next` projects):
+1. **Header:** name + nav (Projects, Experience, Resume, Contact), mobile menu. Resume stays hidden until `resume.pdf` exists.
+2. **Hero:** photo, eyebrow ("Toronto · Open to data roles"), headline, short bio, skill chips, buttons: Resume, GitHub, LinkedIn, Email.
+3. **Projects, by track** (each track: cards for `ready` then `wip` projects, plus a "Building next" line for `next` projects). Three side-by-side columns at 1200 px and wider; stacked below.
    - Sports analytics
    - Finance and quant
    - Deep learning and computer vision
-6. **Experiments:** one line of small side projects (blackjack odds calculator).
-7. **Footer / Contact:** email, LinkedIn, GitHub, copyright year.
+4. **Experience:** compact list, one line per role (Role · Organization · Location · Dates) plus small skill chips; education line at the bottom (see section 6).
+5. **Footer / Contact:** email, LinkedIn, GitHub, copyright year.
+
+No Featured section for now (the `featured` field is kept in `projects.js` but not rendered). No Experiments section (`experiments` stays a valid track value).
 
 Later (Phase 3, optional): a separate `/archive` page for past coursework, linked from the footer only.
 
@@ -69,20 +69,21 @@ Later (Phase 3, optional): a separate `/archive` page for past coursework, linke
   - Public view: the button or image is simply not rendered.
   - Preview view: open the site with `?preview` (e.g. `http://127.0.0.1:5500/?preview`) to show every missing item as a dashed "missing: report" chip, so Steven can see what still needs uploading.
   - Every empty field carries a `// TODO:` comment saying exactly which file goes where.
-- **Card badges** describe what a click gives the visitor: `Live tool`, `Report`, `Notebook`, `Prototype`, `Code`.
+- **Card badges** describe what a click gives the visitor: `Live tool`, `Report`, `Notebook`, `Prototype`, `Code`. Only `Live tool` gets the green fill; the rest are neutral grey. `wip` cards always show `In progress` (neutral grey, dashed top border).
 - **Size limits:** files < 100 MB, repo < ~1 GB. No datasets or model weights in this repo.
 
 ## 5. Project inventory and briefs
 
-Status values: `ready` (card on site), `next` (listed under "Building next"), `later` (not on site yet), `archived` (kept out).
+Status values: `ready` (card on site), `wip` (card with an `In progress` badge, shown after `ready` cards), `next` (listed under "Building next"), `later` (not on site yet), `archived` (kept out).
 
 ### Sports analytics
 
-**MLB Player Lookup Tool** (`mlb-player-lookup`): `ready`, **featured**
+**MLB Player Lookup Tool** (`mlb-player-lookup`): `ready` (first card in Sports analytics; was featured until 2026-12-02)
 - Badge: Live tool. Date: Nov 2026.
 - Code: https://github.com/Stevey8/mlb-player-lookup
 - Demo: https://mlb-player-lookup.onrender.com
-- Summary: Player lookup on the MLB Stats API that turns up to 10 minutes of manual Statcast and API cross-referencing into a single query with name disambiguation, served via CLI, web UI, and JSON API.
+- Summary: Looks up any MLB player by name or MLBAM ID in one query, with name disambiguation, via web UI, CLI, and JSON API.
+- Longer pitch (for a project page): turns up to 10 minutes of manual Statcast and API cross-referencing into a single query.
 - Highlights: Docker, Render, pytest + GitHub Actions CI, Umami analytics.
 - Note: free Render instances sleep; first load can take ~30 s. Mention this near the "Try it" button.
 - Pending: screenshot at `images/projects/mlb-player-lookup.png`.
@@ -91,12 +92,12 @@ Status values: `ready` (card on site), `next` (listed under "Building next"), `l
 - Badge: Report. Date: Nov 2024. Team project.
 - Code: https://github.com/Stevey8/ML-MLB-Win-Loss-Prediction
 - Report: pending, `files/reports/ml-mlb.pdf`
-- Summary: Built modeling-ready datasets from 2014 to 2024 Statcast pitch data (7M+ pitches) and MLB API game data (20k+ games); compared logistic regression, SVM-RBF, XGBoost, and a neural network, improving accuracy over prior literature.
+- Summary: Predicted MLB game outcomes from 7M+ Statcast pitches and 20k+ games, comparing logistic regression, SVM, XGBoost, and a neural network.
 
 **Bayesball: Bayesian Modeling of Batters' Swing Decisions** (`bayesball`): `ready`
 - Badge: Code (switch to Report if a write-up is uploaded). Date: Apr 2024.
 - Code: https://github.com/Stevey8/Bayesball
-- Summary: Bayesian decision model over a 2D strike-zone grid combining priors (anticipated pitch type) with likelihoods (observed trajectory) to derive optimal swing strategies under uncertainty.
+- Summary: Bayesian model of a batter's swing decision across the strike zone, combining pitch-type priors with observed trajectories.
 
 **Pitcher-focused Bayesian model** (`bayesball-pitcher`): `next`
 - In progress, local repo `bayesball2026` (not public). Not on the resume yet.
@@ -111,26 +112,37 @@ Status values: `ready` (card on site), `next` (listed under "Building next"), `l
 - Badge: Notebook. Date: Jul 2025.
 - Code: https://github.com/Stevey8/mean-reversion
 - Notebook: pending, `files/notebooks/mean-reversion.html` (clean the notebook first: results visible, no dead cells, short summary at the top).
-- Summary: XGBoost classifier on engineered OHLCV features predicting swing-trade long entries; in backtests across 50 tickers, averaged a 1.66 Sharpe ratio, 39% CAGR, and 66% win rate.
+- Summary: XGBoost model for swing-trade entries on OHLCV features; backtested across 50 tickers at a 1.66 Sharpe ratio and 66% win rate.
 - Always describe performance as backtested.
 
-**TFSA Planner** (`tfsa-planner`): `next` (Phase 2, first)
+**TFSA Planner** (`tfsa-planner`): `wip`, shown as an In progress card (Phase 2, first)
 - Code: https://github.com/Stevey8/tfsa-planner. Current stack: Streamlit.
+- Demo: pending (Streamlit Community Cloud URL).
+- Summary (draft): Streamlit tool for planning TFSA contributions and projecting growth under different contribution and return scenarios.
+- Tags: Python, Streamlit, Financial planning.
 - Brief:
   - Goal: a small, genuinely useful tool for Canadians planning TFSA contributions.
   - In scope: define the core question it answers (e.g. contribution room over time, projected balance under contribution/return scenarios), clean inputs with sensible defaults, one clear output chart, a short "how to use" note, input validation.
   - Out of scope: accounts, saving data, live market data, tax advice.
   - Deploy: Streamlit Community Cloud (keeps Python, free; app sleeps when idle).
-  - Done when: deployed with a public URL, README explains purpose + assumptions, card on the site with badge `Live tool` (or `Prototype` if still rough).
+  - Done when: deployed with a public URL, README explains purpose + assumptions, card switched from `wip` to `ready` with badge `Live tool` (or `Prototype` if still rough).
 
-**SigmaSpend: NLP Expense Categorizer** (`sigma-spend`): `next` (Phase 2, second)
+**SigmaSpend: NLP Expense Categorizer** (`sigma-spend`): `wip`, shown as an In progress card (Phase 2, second)
 - Code: https://github.com/Stevey8/sigma-spend
+- Demo: pending (live demo URL).
+- Summary (draft): Classifies free-text transactions (e.g. "Loblaws" → groceries) using SBERT embeddings and a Bayesian Dirichlet prior that adapts to each user's corrections.
+- Tags: NLP, SBERT, Bayesian inference.
 - Brief (keep it small):
   - Goal: a one-page demo of the categorization model, not the full app.
   - In scope: type a transaction name (e.g. "Loblaws", "Subway") and see the predicted category with confidence; correct a prediction and see the per-user Bayesian (Dirichlet prior) update change future predictions; short explanation of SBERT embeddings + Bayesian personalization.
   - Out of scope: React Native app, Node/Express backend, MySQL schema, budgeting, travel tracking, accounts.
   - Open decision: hosting. Either a small backend (Render, like Player Lookup) or a small embedding model running in the browser. Decide at scoping.
-  - Done when: live demo URL, README, card with badge `Live tool`.
+  - Done when: live demo URL, README, card switched from `wip` to `ready` with badge `Live tool`.
+
+**Blackjack odds simulator (Monte Carlo / MCMC)** (`blackjack`): `next` (Phase 2, third)
+- Listed in Finance's "Building next" line (moved from Experiments on 2026-12-02).
+- Local repo `blackjack calculator` (not public yet; no links on the site). Stats / MCMC focus.
+- Brief: TBD. Done when: public repo and a short write-up of the method; then promote to a `wip` or `ready` card.
 
 **Trading strategy v2** (`trading-v2`): `later`
 - Rework or refine the mean-reversion strategy (related repo: `ml-trading-2026`). Large effort; keep open, no date.
@@ -141,29 +153,28 @@ Status values: `ready` (card on site), `next` (listed under "Building next"), `l
 - Badge: Report. Date: Dec 2025.
 - Code: https://github.com/Stevey8/fruit_freshness_classification
 - Report: pending, `files/reports/fruit-freshness.pdf`
-- Summary: Fine-tuned and benchmarked YOLO, RepVGG, and Swin-T, prioritizing recall on defective fruit as the food-safety-critical error: 99% recall in-distribution, 88% out-of-distribution. Validated on custom videos simulating a factory conveyor belt (occlusion, motion, lighting).
+- Summary: Benchmarked YOLO, RepVGG, and Swin-T for detecting spoiled fruit, reaching 99% recall in-distribution and 88% out-of-distribution.
 
 **New DL/CV project** (`dlcv-next`): `next`
 - To brainstorm. Leading idea: pose estimation on pitching or swing video (ties together kinesiology, computer vision, and baseball). Related local repo: `pitch-identifier`.
 
 **MNIST walkthrough**: dropped from the main site. May go in the `/archive` coursework page later.
 
-### Experiments
-
-**Blackjack Odds Calculator** (`blackjack`): `next` (Phase 2, third)
-- Local repo `blackjack calculator` (not public yet). Stats / MCMC focus.
-- Brief: TBD. Done when: public repo, short write-up of the method, shown as one line under Experiments (promote to a card if it becomes substantial).
-
 ## 6. Experience entries
 
-**Prep Baseball**: Operations Engineering Intern, Remote (U.S.), May 2026 to Aug 2026
-- One line: Built production SQL pipelines (AWS Athena, PostgreSQL) for tournament reporting, a Gaussian-mixture Arsenal Analyzer for TrackMan data quality, and a tiered Alert Signals system.
-- No company code or data on the site. Case study page only after checking offboarding terms (Phase 3).
+Newest first. On the site each role is one line (Role · Organization · Location · Dates) plus skill chips; no description sentences.
 
-**TSG Hawks (CPBL)**: Player and Coach Liaison, Kaohsiung, Taiwan, Feb 2026 to Mar 2026
-- One line: Bridged the English-speaking batting coach and Mandarin-speaking players; collected live BP data with Rapsodo and translated pitch metrics and game plans.
+1. **Operations Engineering Intern** · Prep Baseball · Remote (U.S.) · May 2026 to Aug 2026
+   - Skills: SQL (AWS Athena, PostgreSQL) · Data pipelines · Data quality checks · Python automation · Code review · AI-assisted development
+   - No company code or data on the site. Case study page only after checking offboarding terms (Phase 3).
+2. **Player and Coach Liaison** · TSG Hawks (CPBL) · Kaohsiung, Taiwan · Feb 2026 to Mar 2026
+   - Skills: English–Mandarin communication · Rapsodo data collection · Translating technical feedback · Cross-cultural teamwork
+3. **Basketball Instructor** · UBC Active Kids · Vancouver, BC · Sep 2021 to Apr 2023
+   - Skills: Leading groups of up to 20 · Program design · Parent communication · Conflict resolution
+4. **Teaching Assistant and Material Translator** · CodingBar (Airabbi Inc.) · Taipei, Taiwan · May 2020 to Aug 2020
+   - Skills: Teaching programming fundamentals · Python curriculum translation (Mandarin → English) · Explaining technical ideas simply
 
-**Education** (small line in hero or experience): University of Toronto, Master of Information (2024 to 2026); University of British Columbia, Bachelor of Kinesiology (2019 to 2024).
+**Education** (small line at the bottom of Experience): University of Toronto, Master of Information (2024 to 2026); University of British Columbia, Bachelor of Kinesiology (2019 to 2024).
 
 ## 7. Phases
 
@@ -179,9 +190,9 @@ Status values: `ready` (card on site), `next` (listed under "Building next"), `l
   - [ ] Steven: click LinkedIn by hand (it blocks scripted checks), merge, push, verify live, test link preview (e.g. paste URL into LinkedIn/Slack).
 
 **Phase 2: Tools**
-1. TFSA Planner: define purpose, polish, deploy, add card.
-2. SigmaSpend demo: scope, build, deploy, add card.
-3. Blackjack calculator: finish, publish, add to Experiments.
+1. TFSA Planner: define purpose, polish, deploy, switch card from In progress to ready.
+2. SigmaSpend demo: scope, build, deploy, switch card from In progress to ready.
+3. Blackjack odds simulator: finish, publish, promote from Finance's "Building next" line to a card.
 
 **Phase 3: Content and new projects**
 - Project pages for ML-MLB, Fruit Freshness, Mean-Reversion (problem, data, approach, one result figure, links).
@@ -215,4 +226,10 @@ Status values: `ready` (card on site), `next` (listed under "Building next"), `l
 - 2026-12-02: Small coral text uses a darker `--coral-text` (#b4472d) for WCAG AA contrast; `--coral` itself unchanged.
 - 2026-12-02: `.gitignore` now ignores only OS/editor clutter (`.DS_Store`, `.vscode/`); `images/` and `files/` are tracked.
 - 2026-12-02: Projects shown as three side-by-side track columns on desktop; inner scroll only when a track overflows.
+- 2026-12-02: Featured section removed until there's a live DS tool worth featuring; MLB Player Lookup is a normal Sports card. The `featured` field stays in the data model, unrendered.
+- 2026-12-02: Projects moved above Experience (page order: Hero, Projects, Experience, Contact; nav follows).
+- 2026-12-02: Experience made skills-focused: one line per role plus skill chips, no descriptions; added UBC Active Kids and CodingBar.
+- 2026-12-02: Blackjack moved from Experiments to Finance ("Building next"); Experiments section removed.
+- 2026-12-02: TFSA Planner and SigmaSpend shown as In progress cards (new `wip` status) instead of "Building next" text.
+- 2026-12-02: Three-column track layout starts at 1200 px (was 1024 px); columns were too narrow at 1024.
 - 2026-12-02: Twitter card type `summary` (square crop) because the avatar is portrait; switch to `summary_large_image` if a wide social image is added.
