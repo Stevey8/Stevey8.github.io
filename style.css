@@ -650,7 +650,7 @@ h4 {
 }
 
 /* Tablet: two cards per row inside each stacked track. */
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 768px) and (max-width: 1199px) {
   .track-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -663,7 +663,7 @@ h4 {
 
 /* Desktop: three tracks side by side; each card area scrolls only if it
    overflows (main.js adds .is-overflowing / .at-end for the fade + hint). */
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .tracks {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
@@ -756,7 +756,7 @@ h4 {
   }
 }
 
-@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+@media (min-width: 1200px) and (prefers-reduced-motion: reduce) {
   .track-cards-wrap::after,
   .scroll-hint {
     transition: none;
