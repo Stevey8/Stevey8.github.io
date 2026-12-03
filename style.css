@@ -715,6 +715,11 @@ h4 {
   .track-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
+  /* A lone or odd last card takes the full row instead of leaving a gap. */
+  .track-cards > .project-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 /* Desktop: three tracks side by side; each card area scrolls only if it
