@@ -185,7 +185,13 @@
           el("h3", { className: "experience-line" }, [
             el("span", { className: "experience-role", text: job.role }),
             " · " + job.org,
-            el("span", { className: "experience-meta", text: " · " + job.location + " · " + job.dates }),
+            // Location and dates never break internally (e.g. "Mar / 2026").
+            el("span", { className: "experience-meta" }, [
+              " · ",
+              el("span", { className: "nowrap", text: job.location }),
+              " · ",
+              el("span", { className: "nowrap", text: job.dates }),
+            ]),
           ]),
           job.skills && job.skills.length
             ? el(
