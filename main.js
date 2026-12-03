@@ -109,8 +109,10 @@
 
   function projectMeta(project) {
     // Badge color follows the type: only a live tool gets the strong fill.
-    const badgeClass = project.badge === "Live tool" ? "badge badge-live" : "badge badge-neutral";
-    const items = [el("span", { className: badgeClass, text: project.badge })];
+    // An in-progress card always reads "In progress", whatever its badge.
+    const badge = project.status === "wip" ? "In progress" : project.badge;
+    const badgeClass = badge === "Live tool" ? "badge badge-live" : "badge badge-neutral";
+    const items = [el("span", { className: badgeClass, text: badge })];
     if (project.date) items.push(el("span", { className: "project-date", text: project.date }));
     if (project.team) items.push(el("span", { className: "project-date", text: "Team project" }));
     return el("div", { className: "project-meta" }, items);
@@ -201,7 +203,7 @@
 
   function projectCard(project) {
     const media = projectImage(project, "card-image");
-    return el("article", { className: "project-card" }, [
+    return el("article", { className: "project-card" + (project.status === "wip" ? " is-wip" : "") }, [
       media,
       el("div", { className: "project-body" }, [
         projectMeta(project),
@@ -235,9 +237,16 @@
       const inTrack = PROJECTS.filter(function (p) {
         return p.track === track.id;
       });
-      const cards = inTrack.filter(function (p) {
-        return p.status === "ready";
-      });
+      // Cards: ready first, then in-progress (wip), each in data order.
+      const cards = inTrack
+        .filter(function (p) {
+          return p.status === "ready";
+        })
+        .concat(
+          inTrack.filter(function (p) {
+            return p.status === "wip";
+          })
+        );
       const next = inTrack.filter(function (p) {
         return p.status === "next";
       });

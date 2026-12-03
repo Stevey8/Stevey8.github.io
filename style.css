@@ -514,6 +514,12 @@ h4 {
   box-shadow: 0 10px 28px rgba(30, 37, 40, 0.06);
 }
 
+/* In-progress card: dashed accent and no lift, so it reads as unfinished. */
+.project-card.is-wip {
+  border-top-style: dashed;
+  box-shadow: none;
+}
+
 .project-card .card-image {
   width: 100%;
   aspect-ratio: 16 / 9;

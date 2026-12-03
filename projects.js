@@ -14,7 +14,8 @@
  *
  * Project fields
  *   track:  sports | finance | dlcv | experiments
- *   status: ready (card) | next ("Building next" line) | later | archived (hidden)
+ *   status: ready (card) | wip (card with an "In progress" badge, after ready
+ *           cards) | next ("Building next" line) | later | archived (hidden)
  *   featured: reserved for a future Featured section; currently not rendered,
  *           so a featured project still shows as a normal card in its track.
  *   badge:  Live tool | Report | Notebook | Prototype | Code
