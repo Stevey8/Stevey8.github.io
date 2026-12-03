@@ -311,27 +311,6 @@
     updateAll();
   }
 
-  function renderExperiments() {
-    const items = PROJECTS.filter(function (p) {
-      return p.track === "experiments" && (p.status === "ready" || p.status === "next");
-    });
-    const section = document.getElementById("experiments");
-    if (!items.length) {
-      section.remove();
-      return;
-    }
-    const line = document.getElementById("experiments-line");
-    items.forEach(function (p, i) {
-      if (i > 0) line.appendChild(document.createTextNode(", "));
-      const href = p.links && (p.links.demo || p.links.code);
-      if (p.status === "ready" && href) {
-        line.appendChild(el("a", { href: href, target: "_blank", rel: "noopener noreferrer", text: p.title }));
-      } else {
-        line.appendChild(document.createTextNode(p.title + (p.status === "next" ? " (in progress)" : "")));
-      }
-    });
-  }
-
   // -------------------------------------------------------------------- nav
   function initNav() {
     const navToggle = document.querySelector(".nav-toggle");
@@ -364,7 +343,6 @@
   renderProfileLinks();
   renderExperience();
   renderTracks();
-  renderExperiments();
   initNav();
   initTrackScroll();
   document.getElementById("year").textContent = new Date().getFullYear();

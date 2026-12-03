@@ -548,22 +548,6 @@ h4 {
   color: var(--ink);
 }
 
-/* --------------------------------------------------------- experiments */
-.experiments-section {
-  padding-top: clamp(2rem, 4vw, 3rem);
-  padding-bottom: clamp(2rem, 4vw, 3rem);
-}
-
-.experiments-line {
-  margin: 0;
-  color: var(--muted);
-}
-
-.experiments-line a {
-  color: var(--green);
-  font-weight: 700;
-}
-
 /* -------------------------------------------------------------- footer */
 .site-footer {
   padding: clamp(2.5rem, 5vw, 4rem) var(--pad-x) 2rem;
