@@ -174,45 +174,6 @@
     }
   }
 
-  function renderFeatured() {
-    const slot = document.getElementById("featured-slot");
-    const featured = PROJECTS.filter(function (p) {
-      return p.status === "ready" && p.featured;
-    });
-    if (!featured.length) {
-      document.getElementById("featured").remove();
-      return;
-    }
-    featured.forEach(function (project) {
-      const media = projectImage(project, "featured-image");
-      const body = el("div", { className: "featured-body" }, [
-        projectMeta(project),
-        el("h3", { text: project.title }),
-        el("p", { className: "featured-summary", text: project.summary }),
-        tagList(project.tags),
-        projectLinks(project),
-        project.note && project.links && project.links.demo
-          ? el("p", { className: "project-note", text: project.note })
-          : null,
-      ]);
-      // Two columns only when there is something to show on the right: the
-      // screenshot, or (in ?preview) its missing-image chip.
-      const mediaWrap = media ? el("div", { className: "featured-media" }, [media]) : null;
-      const card = el("article", { className: "featured-card" + (media ? " has-media" : "") }, [body, mediaWrap]);
-      if (media && media.tagName === "IMG") {
-        // A broken image path: projectImage swaps in the chip (preview) or
-        // nothing (public); in the public case let the body take the width.
-        media.addEventListener("error", function () {
-          if (!mediaWrap.firstElementChild) {
-            mediaWrap.remove();
-            card.classList.remove("has-media");
-          }
-        });
-      }
-      slot.appendChild(card);
-    });
-  }
-
   function renderExperience() {
     const list = document.getElementById("experience-list");
     EXPERIENCE.forEach(function (job) {
@@ -248,6 +209,10 @@
         el("p", { className: "project-summary", text: project.summary }),
         tagList(project.tags),
         projectLinks(project),
+        // e.g. "demo may take ~30 s to wake up": only when the demo is linked.
+        project.note && project.links && project.links.demo
+          ? el("p", { className: "project-note", text: project.note })
+          : null,
       ]),
     ]);
   }
@@ -271,7 +236,7 @@
         return p.track === track.id;
       });
       const cards = inTrack.filter(function (p) {
-        return p.status === "ready" && !p.featured;
+        return p.status === "ready";
       });
       const next = inTrack.filter(function (p) {
         return p.status === "next";
@@ -397,7 +362,6 @@
 
   renderPreviewBanner();
   renderProfileLinks();
-  renderFeatured();
   renderExperience();
   renderTracks();
   renderExperiments();

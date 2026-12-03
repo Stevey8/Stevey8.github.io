@@ -15,6 +15,8 @@
  * Project fields
  *   track:  sports | finance | dlcv | experiments
  *   status: ready (card) | next ("Building next" line) | later | archived (hidden)
+ *   featured: reserved for a future Featured section; currently not rendered,
+ *           so a featured project still shows as a normal card in its track.
  *   badge:  Live tool | Report | Notebook | Prototype | Code
  */
 
@@ -63,7 +65,7 @@ const PROJECTS = [
     title: "MLB Player Lookup Tool",
     track: "sports",
     status: "ready",
-    featured: true,
+    featured: false, // no Featured section for now; see ROADMAP decision log
     badge: "Live tool",
     date: "Nov 2026",
     summary:
