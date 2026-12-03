@@ -397,55 +397,6 @@ h4 {
   font-size: 0.85rem;
 }
 
-/* ------------------------------------------------------------ featured */
-.featured-section {
-  background: var(--paper);
-}
-
-.featured-card {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr);
-  gap: clamp(1.25rem, 3vw, 2.5rem);
-  align-items: center;
-  padding: clamp(1.25rem, 3vw, 2.25rem);
-  border: 1px solid var(--line);
-  border-left: 6px solid var(--red);
-  border-radius: 8px;
-  background: var(--surface);
-  box-shadow: 0 10px 28px rgba(30, 37, 40, 0.08);
-}
-
-.featured-card.has-media {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
-}
-
-.featured-body {
-  display: flex;
-  flex-direction: column;
-}
-
-.featured-card h3 {
-  font-size: clamp(1.5rem, 3vw, 2.1rem);
-}
-
-.featured-summary {
-  max-width: 65ch;
-  margin: 0.9rem 0 1.1rem;
-  color: var(--muted);
-  font-size: 1.05rem;
-}
-
-/* No screenshot: let the text use the card's full width. */
-.featured-card:not(.has-media) .featured-summary {
-  max-width: none;
-}
-
-.featured-image {
-  width: 100%;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-}
-
 /* ---------------------------------------------------------- experience */
 .experience-section {
   background: var(--surface);
@@ -460,10 +411,7 @@ h4 {
 }
 
 .experience-row {
-  display: grid;
-  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
-  gap: 0.5rem clamp(1rem, 4vw, 3rem);
-  padding: 1.25rem 0;
+  padding: 1rem 0;
   border-top: 1px solid var(--line);
 }
 
@@ -471,30 +419,42 @@ h4 {
   border-bottom: 1px solid var(--line);
 }
 
-.experience-when p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.experience-when .experience-dates {
-  color: var(--ink);
+.experience-line {
+  font-size: 1.02rem;
   font-weight: 700;
-}
-
-.experience-what h3 {
-  font-size: 1.15rem;
+  line-height: 1.4;
 }
 
 .experience-role {
-  color: var(--muted);
-  font-weight: 700;
+  font-weight: 800;
 }
 
-.experience-what p {
-  max-width: 75ch;
-  margin: 0.4rem 0 0;
+.experience-meta {
   color: var(--muted);
+  font-weight: 400;
+}
+
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Smaller and quieter than the hero skill chips. */
+.experience-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0;
+  margin: 0.55rem 0 0;
+  list-style: none;
+}
+
+.experience-skills li {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .education-line {
@@ -563,6 +523,12 @@ h4 {
   box-shadow: 0 10px 28px rgba(30, 37, 40, 0.06);
 }
 
+/* In-progress card: dashed accent and no lift, so it reads as unfinished. */
+.project-card.is-wip {
+  border-top-style: dashed;
+  box-shadow: none;
+}
+
 .project-card .card-image {
   width: 100%;
   aspect-ratio: 16 / 9;
@@ -595,22 +561,6 @@ h4 {
 
 .building-next strong {
   color: var(--ink);
-}
-
-/* --------------------------------------------------------- experiments */
-.experiments-section {
-  padding-top: clamp(2rem, 4vw, 3rem);
-  padding-bottom: clamp(2rem, 4vw, 3rem);
-}
-
-.experiments-line {
-  margin: 0;
-  color: var(--muted);
-}
-
-.experiments-line a {
-  color: var(--green);
-  font-weight: 700;
 }
 
 /* -------------------------------------------------------------- footer */
@@ -701,17 +651,10 @@ h4 {
     font-size: 0.98rem;
   }
 
-  .featured-card.has-media {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .experience-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* Tablet: two cards per row inside each stacked track. */
-@media (min-width: 768px) and (max-width: 1023px) {
+@media (min-width: 768px) and (max-width: 1199px) {
   .track-cards {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
@@ -724,7 +667,7 @@ h4 {
 
 /* Desktop: three tracks side by side; each card area scrolls only if it
    overflows (main.js adds .is-overflowing / .at-end for the fade + hint). */
-@media (min-width: 1024px) {
+@media (min-width: 1200px) {
   .tracks {
     grid-template-columns: repeat(3, minmax(0, 1fr));
     align-items: stretch;
@@ -817,7 +760,7 @@ h4 {
   }
 }
 
-@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+@media (min-width: 1200px) and (prefers-reduced-motion: reduce) {
   .track-cards-wrap::after,
   .scroll-hint {
     transition: none;

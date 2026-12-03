@@ -109,8 +109,10 @@
 
   function projectMeta(project) {
     // Badge color follows the type: only a live tool gets the strong fill.
-    const badgeClass = project.badge === "Live tool" ? "badge badge-live" : "badge badge-neutral";
-    const items = [el("span", { className: badgeClass, text: project.badge })];
+    // An in-progress card always reads "In progress", whatever its badge.
+    const badge = project.status === "wip" ? "In progress" : project.badge;
+    const badgeClass = badge === "Live tool" ? "badge badge-live" : "badge badge-neutral";
+    const items = [el("span", { className: badgeClass, text: badge })];
     if (project.date) items.push(el("span", { className: "project-date", text: project.date }));
     if (project.team) items.push(el("span", { className: "project-date", text: "Team project" }));
     return el("div", { className: "project-meta" }, items);
@@ -174,58 +176,32 @@
     }
   }
 
-  function renderFeatured() {
-    const slot = document.getElementById("featured-slot");
-    const featured = PROJECTS.filter(function (p) {
-      return p.status === "ready" && p.featured;
-    });
-    if (!featured.length) {
-      document.getElementById("featured").remove();
-      return;
-    }
-    featured.forEach(function (project) {
-      const media = projectImage(project, "featured-image");
-      const body = el("div", { className: "featured-body" }, [
-        projectMeta(project),
-        el("h3", { text: project.title }),
-        el("p", { className: "featured-summary", text: project.summary }),
-        tagList(project.tags),
-        projectLinks(project),
-        project.note && project.links && project.links.demo
-          ? el("p", { className: "project-note", text: project.note })
-          : null,
-      ]);
-      // Two columns only when there is something to show on the right: the
-      // screenshot, or (in ?preview) its missing-image chip.
-      const mediaWrap = media ? el("div", { className: "featured-media" }, [media]) : null;
-      const card = el("article", { className: "featured-card" + (media ? " has-media" : "") }, [body, mediaWrap]);
-      if (media && media.tagName === "IMG") {
-        // A broken image path: projectImage swaps in the chip (preview) or
-        // nothing (public); in the public case let the body take the width.
-        media.addEventListener("error", function () {
-          if (!mediaWrap.firstElementChild) {
-            mediaWrap.remove();
-            card.classList.remove("has-media");
-          }
-        });
-      }
-      slot.appendChild(card);
-    });
-  }
-
   function renderExperience() {
     const list = document.getElementById("experience-list");
+    // One line per role (Role · Org · Location · Dates), then skill chips.
     EXPERIENCE.forEach(function (job) {
       list.appendChild(
         el("li", { className: "experience-row" }, [
-          el("div", { className: "experience-when" }, [
-            el("p", { className: "experience-dates", text: job.dates }),
-            el("p", { className: "experience-location", text: job.location }),
+          el("h3", { className: "experience-line" }, [
+            el("span", { className: "experience-role", text: job.role }),
+            " · " + job.org,
+            // Location and dates never break internally (e.g. "Mar / 2026").
+            el("span", { className: "experience-meta" }, [
+              " · ",
+              el("span", { className: "nowrap", text: job.location }),
+              " · ",
+              el("span", { className: "nowrap", text: job.dates }),
+            ]),
           ]),
-          el("div", { className: "experience-what" }, [
-            el("h3", {}, [job.org, el("span", { className: "experience-role", text: " · " + job.role })]),
-            el("p", { text: job.summary }),
-          ]),
+          job.skills && job.skills.length
+            ? el(
+                "ul",
+                { className: "experience-skills", "aria-label": "Skills" },
+                job.skills.map(function (skill) {
+                  return el("li", { text: skill });
+                })
+              )
+            : null,
         ])
       );
     });
@@ -240,7 +216,7 @@
 
   function projectCard(project) {
     const media = projectImage(project, "card-image");
-    return el("article", { className: "project-card" }, [
+    return el("article", { className: "project-card" + (project.status === "wip" ? " is-wip" : "") }, [
       media,
       el("div", { className: "project-body" }, [
         projectMeta(project),
@@ -248,6 +224,10 @@
         el("p", { className: "project-summary", text: project.summary }),
         tagList(project.tags),
         projectLinks(project),
+        // e.g. "demo may take ~30 s to wake up": only when the demo is linked.
+        project.note && project.links && project.links.demo
+          ? el("p", { className: "project-note", text: project.note })
+          : null,
       ]),
     ]);
   }
@@ -270,9 +250,16 @@
       const inTrack = PROJECTS.filter(function (p) {
         return p.track === track.id;
       });
-      const cards = inTrack.filter(function (p) {
-        return p.status === "ready" && !p.featured;
-      });
+      // Cards: ready first, then in-progress (wip), each in data order.
+      const cards = inTrack
+        .filter(function (p) {
+          return p.status === "ready";
+        })
+        .concat(
+          inTrack.filter(function (p) {
+            return p.status === "wip";
+          })
+        );
       const next = inTrack.filter(function (p) {
         return p.status === "next";
       });
@@ -346,27 +333,6 @@
     updateAll();
   }
 
-  function renderExperiments() {
-    const items = PROJECTS.filter(function (p) {
-      return p.track === "experiments" && (p.status === "ready" || p.status === "next");
-    });
-    const section = document.getElementById("experiments");
-    if (!items.length) {
-      section.remove();
-      return;
-    }
-    const line = document.getElementById("experiments-line");
-    items.forEach(function (p, i) {
-      if (i > 0) line.appendChild(document.createTextNode(", "));
-      const href = p.links && (p.links.demo || p.links.code);
-      if (p.status === "ready" && href) {
-        line.appendChild(el("a", { href: href, target: "_blank", rel: "noopener noreferrer", text: p.title }));
-      } else {
-        line.appendChild(document.createTextNode(p.title + (p.status === "next" ? " (in progress)" : "")));
-      }
-    });
-  }
-
   // -------------------------------------------------------------------- nav
   function initNav() {
     const navToggle = document.querySelector(".nav-toggle");
@@ -397,10 +363,8 @@
 
   renderPreviewBanner();
   renderProfileLinks();
-  renderFeatured();
   renderExperience();
   renderTracks();
-  renderExperiments();
   initNav();
   initTrackScroll();
   document.getElementById("year").textContent = new Date().getFullYear();

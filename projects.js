@@ -14,7 +14,10 @@
  *
  * Project fields
  *   track:  sports | finance | dlcv | experiments
- *   status: ready (card) | next ("Building next" line) | later | archived (hidden)
+ *   status: ready (card) | wip (card with an "In progress" badge, after ready
+ *           cards) | next ("Building next" line) | later | archived (hidden)
+ *   featured: reserved for a future Featured section; currently not rendered,
+ *           so a featured project still shows as a normal card in its track.
  *   badge:  Live tool | Report | Notebook | Prototype | Code
  */
 
@@ -32,22 +35,51 @@ const TRACKS = [
   { id: "dlcv", title: "Deep learning and computer vision" },
 ];
 
+// Newest first. One line per role plus skill chips; no description sentences.
 const EXPERIENCE = [
   {
-    org: "Prep Baseball",
     role: "Operations Engineering Intern",
+    org: "Prep Baseball",
     location: "Remote (U.S.)",
     dates: "May 2026 to Aug 2026",
-    summary:
-      "Built production SQL pipelines (AWS Athena, PostgreSQL) for tournament reporting, a Gaussian-mixture Arsenal Analyzer for TrackMan data quality, and a tiered Alert Signals system.",
+    skills: [
+      "SQL (AWS Athena, PostgreSQL)",
+      "Data pipelines",
+      "Data quality checks",
+      "Python automation",
+      "Code review",
+      "AI-assisted development",
+    ],
   },
   {
-    org: "TSG Hawks (CPBL)",
     role: "Player and Coach Liaison",
+    org: "TSG Hawks (CPBL)",
     location: "Kaohsiung, Taiwan",
     dates: "Feb 2026 to Mar 2026",
-    summary:
-      "Bridged the English-speaking batting coach and Mandarin-speaking players; collected live BP data with Rapsodo and translated pitch metrics and game plans.",
+    skills: [
+      "English–Mandarin communication",
+      "Rapsodo data collection",
+      "Translating technical feedback",
+      "Cross-cultural teamwork",
+    ],
+  },
+  {
+    role: "Basketball Instructor",
+    org: "UBC Active Kids",
+    location: "Vancouver, BC",
+    dates: "Sep 2021 to Apr 2023",
+    skills: ["Leading groups of up to 20", "Program design", "Parent communication", "Conflict resolution"],
+  },
+  {
+    role: "Teaching Assistant and Material Translator",
+    org: "CodingBar (Airabbi Inc.)",
+    location: "Taipei, Taiwan",
+    dates: "May 2020 to Aug 2020",
+    skills: [
+      "Teaching programming fundamentals",
+      "Python curriculum translation (Mandarin → English)",
+      "Explaining technical ideas simply",
+    ],
   },
 ];
 
@@ -63,11 +95,11 @@ const PROJECTS = [
     title: "MLB Player Lookup Tool",
     track: "sports",
     status: "ready",
-    featured: true,
+    featured: false, // no Featured section for now; see ROADMAP decision log
     badge: "Live tool",
     date: "Nov 2026",
     summary:
-      "Player lookup on the MLB Stats API that turns up to 10 minutes of manual Statcast and API cross-referencing into a single query with name disambiguation, served via CLI, web UI, and JSON API.",
+      "Looks up any MLB player by name or MLBAM ID in one query, with name disambiguation, via web UI, CLI, and JSON API.",
     tags: ["Docker", "Render", "pytest", "GitHub Actions CI", "Umami analytics"],
     note: "Free hosting: the demo may take about 30 seconds to wake up on first load.",
     image: "", // TODO: upload screenshot to images/projects/mlb-player-lookup.png
@@ -86,7 +118,7 @@ const PROJECTS = [
     date: "Nov 2024",
     team: true,
     summary:
-      "Built modeling-ready datasets from 2014 to 2024 Statcast pitch data (7M+ pitches) and MLB API game data (20k+ games); compared logistic regression, SVM-RBF, XGBoost, and a neural network, improving accuracy over prior literature.",
+      "Predicted MLB game outcomes from 7M+ Statcast pitches and 20k+ games, comparing logistic regression, SVM, XGBoost, and a neural network.",
     tags: ["Statcast", "MLB API", "Logistic regression", "SVM", "XGBoost", "Neural network"],
     image: "", // TODO (optional): add a result figure at images/projects/ml-mlb.png
     links: {
@@ -103,7 +135,7 @@ const PROJECTS = [
     badge: "Code", // switch to "Report" and add links.report if a write-up is uploaded
     date: "Apr 2024",
     summary:
-      "Bayesian decision model over a 2D strike-zone grid combining priors (anticipated pitch type) with likelihoods (observed trajectory) to derive optimal swing strategies under uncertainty.",
+      "Bayesian model of a batter's swing decision across the strike zone, combining pitch-type priors with observed trajectories.",
     tags: ["Bayesian modeling", "Decision theory"],
     image: "", // TODO (optional): add a figure at images/projects/bayesball.png
     links: {
@@ -135,7 +167,7 @@ const PROJECTS = [
     badge: "Notebook",
     date: "Jul 2025",
     summary:
-      "XGBoost classifier on engineered OHLCV features predicting swing-trade long entries; in backtests across 50 tickers, averaged a 1.66 Sharpe ratio, 39% CAGR, and 66% win rate.",
+      "XGBoost model for swing-trade entries on OHLCV features; backtested across 50 tickers at a 1.66 Sharpe ratio and 66% win rate.",
     tags: ["XGBoost", "Feature engineering", "Backtesting"],
     image: "", // TODO (optional): add a figure at images/projects/mean-reversion.png
     links: {
@@ -147,15 +179,38 @@ const PROJECTS = [
     id: "tfsa-planner",
     title: "TFSA Planner",
     track: "finance",
-    status: "next",
-    links: { code: "https://github.com/Stevey8/tfsa-planner" },
+    status: "wip", // badge shows "In progress"; set badge (Live tool / Prototype) when ready
+    featured: false,
+    // Draft copy; Steven will refine.
+    summary:
+      "Streamlit tool for planning TFSA contributions and projecting growth under different contribution and return scenarios.",
+    tags: ["Python", "Streamlit", "Financial planning"],
+    links: {
+      demo: "", // TODO: Streamlit Community Cloud URL
+      code: "https://github.com/Stevey8/tfsa-planner",
+    },
   },
   {
     id: "sigma-spend",
     title: "SigmaSpend: NLP Expense Categorizer",
     track: "finance",
+    status: "wip", // badge shows "In progress"; set badge to "Live tool" when ready
+    featured: false,
+    // Draft copy; Steven will refine.
+    summary:
+      'Classifies free-text transactions (e.g. "Loblaws" → groceries) using SBERT embeddings and a Bayesian Dirichlet prior that adapts to each user\'s corrections.',
+    tags: ["NLP", "SBERT", "Bayesian inference"],
+    links: {
+      demo: "", // TODO: live demo URL
+      code: "https://github.com/Stevey8/sigma-spend",
+    },
+  },
+  {
+    id: "blackjack",
+    title: "Blackjack odds simulator (Monte Carlo / MCMC)",
+    track: "finance",
     status: "next",
-    links: { code: "https://github.com/Stevey8/sigma-spend" },
+    // No links yet. TODO: repo not created yet
   },
   {
     id: "trading-v2",
@@ -174,7 +229,7 @@ const PROJECTS = [
     badge: "Report",
     date: "Dec 2025",
     summary:
-      "Fine-tuned and benchmarked YOLO, RepVGG, and Swin-T, prioritizing recall on defective fruit as the food-safety-critical error: 99% recall in-distribution, 88% out-of-distribution. Validated on custom videos simulating a factory conveyor belt (occlusion, motion, lighting).",
+      "Benchmarked YOLO, RepVGG, and Swin-T for detecting spoiled fruit, reaching 99% recall in-distribution and 88% out-of-distribution.",
     tags: ["YOLO", "RepVGG", "Swin-T", "Computer vision"],
     image: "", // TODO (optional): add a figure at images/projects/fruit-freshness.png
     links: {
@@ -187,14 +242,6 @@ const PROJECTS = [
     // ROADMAP lists this as "New DL/CV project"; the public title uses the leading idea.
     title: "Pose estimation on pitching and swing video (exploring)",
     track: "dlcv",
-    status: "next",
-  },
-
-  // ----------------------------------------------------------- Experiments
-  {
-    id: "blackjack",
-    title: "Blackjack Odds Calculator",
-    track: "experiments",
     status: "next",
   },
 ];

@@ -17,9 +17,11 @@ simply hides them.
 
 Edit `projects.js`; `main.js` renders everything from it.
 
-- `status: "ready"` shows a card; `"next"` adds the title to the track's
+- `status: "ready"` shows a card; `"wip"` shows a card badged "In progress"
+  (after the ready ones); `"next"` adds the title to the track's
   "Building next" line; `"later"` and `"archived"` are hidden.
-- `featured: true` moves a ready project into the Featured section.
+- `featured` is reserved for a future Featured section and currently has no
+  effect: every ready project shows as a card in its track.
 - Leave a link as `""` until the file exists. Drop files in using the naming
   convention, then fill in the path:
   - `images/projects/<id>.png` (screenshot or figure)
