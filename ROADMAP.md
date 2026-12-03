@@ -214,4 +214,5 @@ Status values: `ready` (card on site), `next` (listed under "Building next"), `l
 - 2026-12-02: `dlcv-next` shows publicly as "Pose estimation on pitching and swing video (exploring)" instead of "New DL/CV project". Revisit if the idea changes.
 - 2026-12-02: Small coral text uses a darker `--coral-text` (#b4472d) for WCAG AA contrast; `--coral` itself unchanged.
 - 2026-12-02: `.gitignore` now ignores only OS/editor clutter (`.DS_Store`, `.vscode/`); `images/` and `files/` are tracked.
+- 2026-12-02: Projects shown as three side-by-side track columns on desktop; inner scroll only when a track overflows.
 - 2026-12-02: Twitter card type `summary` (square crop) because the avatar is portrait; switch to `summary_large_image` if a wide social image is added.

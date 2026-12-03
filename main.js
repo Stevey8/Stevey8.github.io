@@ -108,7 +108,9 @@
   }
 
   function projectMeta(project) {
-    const items = [el("span", { className: "badge", text: project.badge })];
+    // Badge color follows the type: only a live tool gets the strong fill.
+    const badgeClass = project.badge === "Live tool" ? "badge badge-live" : "badge badge-neutral";
+    const items = [el("span", { className: badgeClass, text: project.badge })];
     if (project.date) items.push(el("span", { className: "project-date", text: project.date }));
     if (project.team) items.push(el("span", { className: "project-date", text: "Team project" }));
     return el("div", { className: "project-meta" }, items);
@@ -193,10 +195,20 @@
           ? el("p", { className: "project-note", text: project.note })
           : null,
       ]);
-      const card = el("article", { className: "featured-card" + (media && media.tagName === "IMG" ? " has-image" : "") }, [
-        body,
-        media ? el("div", { className: "featured-media" }, [media]) : null,
-      ]);
+      // Two columns only when there is something to show on the right: the
+      // screenshot, or (in ?preview) its missing-image chip.
+      const mediaWrap = media ? el("div", { className: "featured-media" }, [media]) : null;
+      const card = el("article", { className: "featured-card" + (media ? " has-media" : "") }, [body, mediaWrap]);
+      if (media && media.tagName === "IMG") {
+        // A broken image path: projectImage swaps in the chip (preview) or
+        // nothing (public); in the public case let the body take the width.
+        media.addEventListener("error", function () {
+          if (!mediaWrap.firstElementChild) {
+            mediaWrap.remove();
+            card.classList.remove("has-media");
+          }
+        });
+      }
       slot.appendChild(card);
     });
   }
@@ -267,14 +279,71 @@
       if (!cards.length && !next.length) return;
 
       const headingId = "track-" + track.id;
+      // On desktop the card area is a capped, scrollable column (see style.css);
+      // on smaller screens it is a plain grid and never scrolls.
+      const cardArea = cards.length
+        ? el("div", { className: "track-cards-wrap" }, [
+            el(
+              "div",
+              { className: "track-cards", role: "region", "aria-label": track.title + " projects" },
+              cards.map(projectCard)
+            ),
+            el("p", { className: "scroll-hint", "aria-hidden": "true", text: "Scroll for more ↓" }),
+          ])
+        : null;
       container.appendChild(
         el("section", { className: "track track-" + track.id, "aria-labelledby": headingId }, [
           el("h3", { className: "track-title", id: headingId, text: track.title }),
-          cards.length ? el("div", { className: "project-grid" }, cards.map(projectCard)) : null,
+          cardArea,
           buildingNextLine(next),
         ])
       );
     });
+  }
+
+  // Inner scroll areas are easy to miss: when (and only when) a track's card
+  // area overflows, show a fade + "Scroll for more" hint until the bottom.
+  function initTrackScroll() {
+    const areas = Array.prototype.slice.call(document.querySelectorAll(".track-cards"));
+    if (!areas.length) return;
+
+    function update(area) {
+      const wrap = area.parentNode;
+      const overflowing = area.scrollHeight - area.clientHeight > 1;
+      const atEnd = area.scrollTop + area.clientHeight >= area.scrollHeight - 4;
+      wrap.classList.toggle("is-overflowing", overflowing);
+      wrap.classList.toggle("at-end", !overflowing || atEnd);
+      // Only a scrollable area needs to be a keyboard tab stop.
+      if (overflowing) area.setAttribute("tabindex", "0");
+      else area.removeAttribute("tabindex");
+    }
+
+    let pending = false;
+    function updateAll() {
+      if (pending) return;
+      pending = true;
+      window.requestAnimationFrame(function () {
+        pending = false;
+        areas.forEach(update);
+      });
+    }
+
+    areas.forEach(function (area) {
+      area.addEventListener(
+        "scroll",
+        function () {
+          update(area);
+        },
+        { passive: true }
+      );
+      // Late-loading images change the content height.
+      area.querySelectorAll("img").forEach(function (img) {
+        img.addEventListener("load", updateAll);
+      });
+    });
+    window.addEventListener("resize", updateAll);
+    window.addEventListener("load", updateAll);
+    updateAll();
   }
 
   function renderExperiments() {
@@ -333,5 +402,6 @@
   renderTracks();
   renderExperiments();
   initNav();
+  initTrackScroll();
   document.getElementById("year").textContent = new Date().getFullYear();
 })();
