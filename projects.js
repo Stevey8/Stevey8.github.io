@@ -150,15 +150,38 @@ const PROJECTS = [
     id: "tfsa-planner",
     title: "TFSA Planner",
     track: "finance",
-    status: "next",
-    links: { code: "https://github.com/Stevey8/tfsa-planner" },
+    status: "wip", // badge shows "In progress"; set badge (Live tool / Prototype) when ready
+    featured: false,
+    // Draft copy; Steven will refine.
+    summary:
+      "Streamlit tool for planning TFSA contributions and projecting growth under different contribution and return scenarios.",
+    tags: ["Python", "Streamlit", "Financial planning"],
+    links: {
+      demo: "", // TODO: Streamlit Community Cloud URL
+      code: "https://github.com/Stevey8/tfsa-planner",
+    },
   },
   {
     id: "sigma-spend",
     title: "SigmaSpend: NLP Expense Categorizer",
     track: "finance",
+    status: "wip", // badge shows "In progress"; set badge to "Live tool" when ready
+    featured: false,
+    // Draft copy; Steven will refine.
+    summary:
+      'Classifies free-text transactions (e.g. "Loblaws" → groceries) using SBERT embeddings and a Bayesian Dirichlet prior that adapts to each user\'s corrections.',
+    tags: ["NLP", "SBERT", "Bayesian inference"],
+    links: {
+      demo: "", // TODO: live demo URL
+      code: "https://github.com/Stevey8/sigma-spend",
+    },
+  },
+  {
+    id: "blackjack",
+    title: "Blackjack odds simulator (Monte Carlo / MCMC)",
+    track: "finance",
     status: "next",
-    links: { code: "https://github.com/Stevey8/sigma-spend" },
+    // No links yet. TODO: repo not created yet
   },
   {
     id: "trading-v2",
@@ -190,14 +213,6 @@ const PROJECTS = [
     // ROADMAP lists this as "New DL/CV project"; the public title uses the leading idea.
     title: "Pose estimation on pitching and swing video (exploring)",
     track: "dlcv",
-    status: "next",
-  },
-
-  // ----------------------------------------------------------- Experiments
-  {
-    id: "blackjack",
-    title: "Blackjack Odds Calculator",
-    track: "experiments",
     status: "next",
   },
 ];
