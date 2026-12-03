@@ -35,22 +35,51 @@ const TRACKS = [
   { id: "dlcv", title: "Deep learning and computer vision" },
 ];
 
+// Newest first. One line per role plus skill chips; no description sentences.
 const EXPERIENCE = [
   {
-    org: "Prep Baseball",
     role: "Operations Engineering Intern",
+    org: "Prep Baseball",
     location: "Remote (U.S.)",
     dates: "May 2026 to Aug 2026",
-    summary:
-      "Built production SQL pipelines (AWS Athena, PostgreSQL) for tournament reporting, a Gaussian-mixture Arsenal Analyzer for TrackMan data quality, and a tiered Alert Signals system.",
+    skills: [
+      "SQL (AWS Athena, PostgreSQL)",
+      "Data pipelines",
+      "Data quality checks",
+      "Python automation",
+      "Code review",
+      "AI-assisted development",
+    ],
   },
   {
-    org: "TSG Hawks (CPBL)",
     role: "Player and Coach Liaison",
+    org: "TSG Hawks (CPBL)",
     location: "Kaohsiung, Taiwan",
     dates: "Feb 2026 to Mar 2026",
-    summary:
-      "Bridged the English-speaking batting coach and Mandarin-speaking players; collected live BP data with Rapsodo and translated pitch metrics and game plans.",
+    skills: [
+      "English–Mandarin communication",
+      "Rapsodo data collection",
+      "Translating technical feedback",
+      "Cross-cultural teamwork",
+    ],
+  },
+  {
+    role: "Basketball Instructor",
+    org: "UBC Active Kids",
+    location: "Vancouver, BC",
+    dates: "Sep 2021 to Apr 2023",
+    skills: ["Leading groups of up to 20", "Program design", "Parent communication", "Conflict resolution"],
+  },
+  {
+    role: "Teaching Assistant and Material Translator",
+    org: "CodingBar (Airabbi Inc.)",
+    location: "Taipei, Taiwan",
+    dates: "May 2020 to Aug 2020",
+    skills: [
+      "Teaching programming fundamentals",
+      "Python curriculum translation (Mandarin → English)",
+      "Explaining technical ideas simply",
+    ],
   },
 ];
 

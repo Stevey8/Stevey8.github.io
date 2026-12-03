@@ -178,17 +178,24 @@
 
   function renderExperience() {
     const list = document.getElementById("experience-list");
+    // One line per role (Role · Org · Location · Dates), then skill chips.
     EXPERIENCE.forEach(function (job) {
       list.appendChild(
         el("li", { className: "experience-row" }, [
-          el("div", { className: "experience-when" }, [
-            el("p", { className: "experience-dates", text: job.dates }),
-            el("p", { className: "experience-location", text: job.location }),
+          el("h3", { className: "experience-line" }, [
+            el("span", { className: "experience-role", text: job.role }),
+            " · " + job.org,
+            el("span", { className: "experience-meta", text: " · " + job.location + " · " + job.dates }),
           ]),
-          el("div", { className: "experience-what" }, [
-            el("h3", {}, [job.org, el("span", { className: "experience-role", text: " · " + job.role })]),
-            el("p", { text: job.summary }),
-          ]),
+          job.skills && job.skills.length
+            ? el(
+                "ul",
+                { className: "experience-skills", "aria-label": "Skills" },
+                job.skills.map(function (skill) {
+                  return el("li", { text: skill });
+                })
+              )
+            : null,
         ])
       );
     });

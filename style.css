@@ -411,10 +411,7 @@ h4 {
 }
 
 .experience-row {
-  display: grid;
-  grid-template-columns: minmax(150px, 220px) minmax(0, 1fr);
-  gap: 0.5rem clamp(1rem, 4vw, 3rem);
-  padding: 1.25rem 0;
+  padding: 1rem 0;
   border-top: 1px solid var(--line);
 }
 
@@ -422,30 +419,38 @@ h4 {
   border-bottom: 1px solid var(--line);
 }
 
-.experience-when p {
-  margin: 0;
-  color: var(--muted);
-  font-size: 0.9rem;
-}
-
-.experience-when .experience-dates {
-  color: var(--ink);
+.experience-line {
+  font-size: 1.02rem;
   font-weight: 700;
-}
-
-.experience-what h3 {
-  font-size: 1.15rem;
+  line-height: 1.4;
 }
 
 .experience-role {
-  color: var(--muted);
-  font-weight: 700;
+  font-weight: 800;
 }
 
-.experience-what p {
-  max-width: 75ch;
-  margin: 0.4rem 0 0;
+.experience-meta {
   color: var(--muted);
+  font-weight: 400;
+}
+
+/* Smaller and quieter than the hero skill chips. */
+.experience-skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0;
+  margin: 0.55rem 0 0;
+  list-style: none;
+}
+
+.experience-skills li {
+  padding: 0.1rem 0.55rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: 0.78rem;
+  font-weight: 600;
 }
 
 .education-line {
@@ -642,9 +647,6 @@ h4 {
     font-size: 0.98rem;
   }
 
-  .experience-row {
-    grid-template-columns: minmax(0, 1fr);
-  }
 }
 
 /* Tablet: two cards per row inside each stacked track. */
