@@ -108,7 +108,9 @@
   }
 
   function projectMeta(project) {
-    const items = [el("span", { className: "badge", text: project.badge })];
+    // Badge color follows the type: only a live tool gets the strong fill.
+    const badgeClass = project.badge === "Live tool" ? "badge badge-live" : "badge badge-neutral";
+    const items = [el("span", { className: badgeClass, text: project.badge })];
     if (project.date) items.push(el("span", { className: "project-date", text: project.date }));
     if (project.team) items.push(el("span", { className: "project-date", text: "Team project" }));
     return el("div", { className: "project-meta" }, items);
