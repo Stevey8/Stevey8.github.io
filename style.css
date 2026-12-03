@@ -415,8 +415,7 @@ h4 {
   box-shadow: 0 10px 28px rgba(30, 37, 40, 0.08);
 }
 
-.featured-card.has-image,
-.featured-card:has(.missing-chip) {
+.featured-card.has-media {
   grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
 }
 
@@ -434,6 +433,11 @@ h4 {
   margin: 0.9rem 0 1.1rem;
   color: var(--muted);
   font-size: 1.05rem;
+}
+
+/* No screenshot: let the text use the card's full width. */
+.featured-card:not(.has-media) .featured-summary {
+  max-width: none;
 }
 
 .featured-image {
@@ -697,8 +701,7 @@ h4 {
     font-size: 0.98rem;
   }
 
-  .featured-card.has-image,
-  .featured-card:has(.missing-chip) {
+  .featured-card.has-media {
     grid-template-columns: minmax(0, 1fr);
   }
 

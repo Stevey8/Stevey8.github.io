@@ -195,10 +195,20 @@
           ? el("p", { className: "project-note", text: project.note })
           : null,
       ]);
-      const card = el("article", { className: "featured-card" + (media && media.tagName === "IMG" ? " has-image" : "") }, [
-        body,
-        media ? el("div", { className: "featured-media" }, [media]) : null,
-      ]);
+      // Two columns only when there is something to show on the right: the
+      // screenshot, or (in ?preview) its missing-image chip.
+      const mediaWrap = media ? el("div", { className: "featured-media" }, [media]) : null;
+      const card = el("article", { className: "featured-card" + (media ? " has-media" : "") }, [body, mediaWrap]);
+      if (media && media.tagName === "IMG") {
+        // A broken image path: projectImage swaps in the chip (preview) or
+        // nothing (public); in the public case let the body take the width.
+        media.addEventListener("error", function () {
+          if (!mediaWrap.firstElementChild) {
+            mediaWrap.remove();
+            card.classList.remove("has-media");
+          }
+        });
+      }
       slot.appendChild(card);
     });
   }
