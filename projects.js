@@ -12,6 +12,12 @@
  *     report   -> files/reports/<id>.pdf
  *     notebook -> files/notebooks/<id>.html
  *
+ * Link keys (buttons, shown in this order): demo, readme, report, notebook, code
+ *   demo:   live app URL (Render, Streamlit Community Cloud, ...)
+ *   readme: the repo README for non-coders ("<repo URL>#readme"); set it only
+ *           once the README explains what the project is, why, and how to use it
+ *   code:   the GitHub repo
+ *
  * Project fields
  *   track:  sports | finance | dlcv | experiments
  *   status: ready (card) | wip (card with an "In progress" badge, after ready
@@ -105,6 +111,7 @@ const PROJECTS = [
     image: "", // TODO: upload screenshot to images/projects/mlb-player-lookup.png
     links: {
       demo: "https://mlb-player-lookup.onrender.com",
+      readme: "https://github.com/Stevey8/mlb-player-lookup#readme",
       code: "https://github.com/Stevey8/mlb-player-lookup",
     },
   },
@@ -122,8 +129,9 @@ const PROJECTS = [
     tags: ["Statcast", "MLB API", "Logistic regression", "SVM", "XGBoost", "Neural network"],
     image: "", // TODO (optional): add a result figure at images/projects/ml-mlb.png
     links: {
-      code: "https://github.com/Stevey8/ML-MLB-Win-Loss-Prediction",
+      readme: "", // TODO: README is only a title; write it, then set to "https://github.com/Stevey8/ML-MLB-Win-Loss-Prediction#readme"
       report: "", // TODO: upload files/reports/ml-mlb.pdf
+      code: "https://github.com/Stevey8/ML-MLB-Win-Loss-Prediction",
     },
   },
   {
@@ -139,6 +147,7 @@ const PROJECTS = [
     tags: ["Bayesian modeling", "Decision theory"],
     image: "", // TODO (optional): add a figure at images/projects/bayesball.png
     links: {
+      readme: "https://github.com/Stevey8/Bayesball#readme",
       code: "https://github.com/Stevey8/Bayesball",
     },
   },
@@ -171,8 +180,9 @@ const PROJECTS = [
     tags: ["XGBoost", "Feature engineering", "Backtesting"],
     image: "", // TODO (optional): add a figure at images/projects/mean-reversion.png
     links: {
-      code: "https://github.com/Stevey8/mean-reversion",
+      readme: "", // TODO: README is only a title; write it, then set to "https://github.com/Stevey8/mean-reversion#readme"
       notebook: "", // TODO: upload cleaned notebook export to files/notebooks/mean-reversion.html
+      code: "https://github.com/Stevey8/mean-reversion",
     },
   },
   {
@@ -185,8 +195,10 @@ const PROJECTS = [
     summary:
       "Streamlit tool for planning TFSA contributions and projecting growth under different contribution and return scenarios.",
     tags: ["Python", "Streamlit", "Financial planning"],
+    note: "Free hosting: if the app has been idle, it may take about 30 seconds to wake up.",
     links: {
-      demo: "", // TODO: Streamlit Community Cloud URL
+      demo: "", // TODO: Streamlit Community Cloud URL (e.g. https://<app-name>.streamlit.app)
+      readme: "", // TODO: README is only a title; write it, then set to "https://github.com/Stevey8/tfsa-planner#readme"
       code: "https://github.com/Stevey8/tfsa-planner",
     },
   },
@@ -202,6 +214,7 @@ const PROJECTS = [
     tags: ["NLP", "SBERT", "Bayesian inference"],
     links: {
       demo: "", // TODO: live demo URL
+      readme: "", // TODO: README describes the full app; rewrite for the one-page demo, then set to "https://github.com/Stevey8/sigma-spend#readme"
       code: "https://github.com/Stevey8/sigma-spend",
     },
   },
@@ -233,8 +246,9 @@ const PROJECTS = [
     tags: ["YOLO", "RepVGG", "Swin-T", "Computer vision"],
     image: "", // TODO (optional): add a figure at images/projects/fruit-freshness.png
     links: {
-      code: "https://github.com/Stevey8/fruit_freshness_classification",
+      readme: "", // TODO: README has setup notes only; add a plain-language overview, then set to "https://github.com/Stevey8/fruit_freshness_classification#readme"
       report: "", // TODO: upload files/reports/fruit-freshness.pdf
+      code: "https://github.com/Stevey8/fruit_freshness_classification",
     },
   },
   {
