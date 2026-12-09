@@ -130,7 +130,7 @@ const PROJECTS = [
     image: "", // TODO (optional): add a result figure at images/projects/ml-mlb.png
     links: {
       readme: "", // TODO: README is only a title; write it, then set to "https://github.com/Stevey8/ML-MLB-Win-Loss-Prediction#readme"
-      report: "", // TODO: re-export without student numbers/emails (keep names), save as files/reports/ml-mlb.pdf
+      report: "files/reports/ml-mlb.pdf",
       code: "https://github.com/Stevey8/ML-MLB-Win-Loss-Prediction",
     },
   },
@@ -247,7 +247,7 @@ const PROJECTS = [
     image: "", // TODO (optional): add a figure at images/projects/fruit-freshness.png
     links: {
       readme: "", // TODO: README has setup notes only; add a plain-language overview, then set to "https://github.com/Stevey8/fruit_freshness_classification#readme"
-      report: "", // TODO: re-export without student numbers/emails (keep names), save as files/reports/fruit-freshness.pdf
+      report: "files/reports/fruit-freshness.pdf",
       code: "https://github.com/Stevey8/fruit_freshness_classification",
     },
   },

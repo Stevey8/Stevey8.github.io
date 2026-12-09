@@ -95,7 +95,7 @@ Status values: `ready` (card on site), `wip` (card with an `In progress` badge, 
 - Code: https://github.com/Stevey8/ML-MLB-Win-Loss-Prediction
 - README: pending (repo README is only a title).
 - Team project (with Marcus Uhthoff).
-- Report: pending, `files/reports/ml-mlb.pdf`. Re-export the course PDF (CSC2515) without the authors' emails before adding.
+- Report: `files/reports/ml-mlb.pdf` (live; author emails removed).
 - Summary: Predicted MLB game outcomes from 7M+ Statcast pitches and 20k+ games, comparing logistic regression, SVM, XGBoost, and a neural network.
 
 **Bayesball: Bayesian Modeling of Batters' Swing Decisions** (`bayesball`): `ready`
@@ -162,7 +162,7 @@ Status values: `ready` (card on site), `wip` (card with an `In progress` badge, 
 - Code: https://github.com/Stevey8/fruit_freshness_classification
 - README: pending (current README is developer setup notes; add a plain-language overview and results).
 - Team project (with Cole Ryski).
-- Report: pending, `files/reports/fruit-freshness.pdf`. Re-export the course PDF (CSC2503) without the student numbers and emails before adding.
+- Report: `files/reports/fruit-freshness.pdf` (live; student numbers and emails removed).
 - Summary: Benchmarked YOLO, RepVGG, and Swin-T for detecting spoiled fruit, reaching 99% recall in-distribution and 88% out-of-distribution.
 
 **New DL/CV project** (`dlcv-next`): `next`
@@ -213,8 +213,8 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 ## 8. Waiting on Steven
 
 - [x] Web resume PDF without phone number -> `resume.pdf` (2026-12-09)
-- [ ] ML-MLB report, re-exported without emails -> `files/reports/ml-mlb.pdf`
-- [ ] Fruit Freshness report, re-exported without student numbers or the teammate's email -> `files/reports/fruit-freshness.pdf`
+- [x] ML-MLB report, re-exported without emails -> `files/reports/ml-mlb.pdf` (2026-12-09)
+- [x] Fruit Freshness report, re-exported without student numbers or emails -> `files/reports/fruit-freshness.pdf` (2026-12-09)
 - [ ] (Deferred) Cleaned mean-reversion notebook -> `files/notebooks/mean-reversion.html`
 - [ ] Player Lookup screenshot -> `images/projects/mlb-player-lookup.png`
 - [ ] (Optional) one figure per ready project -> `images/projects/<project-id>.png`
