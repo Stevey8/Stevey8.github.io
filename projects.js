@@ -173,7 +173,7 @@ const PROJECTS = [
     track: "finance",
     status: "ready",
     featured: false,
-    badge: "Notebook",
+    badge: "Code", // notebook held back for now (weaker than the reports); repo only
     date: "Jul 2025",
     summary:
       "XGBoost model for swing-trade entries on OHLCV features; backtested across 50 tickers at a 1.66 Sharpe ratio and 66% win rate.",
@@ -181,7 +181,6 @@ const PROJECTS = [
     image: "", // TODO (optional): add a figure at images/projects/mean-reversion.png
     links: {
       readme: "", // TODO: README is only a title; write it, then set to "https://github.com/Stevey8/mean-reversion#readme"
-      notebook: "", // TODO: upload cleaned notebook export to files/notebooks/mean-reversion.html
       code: "https://github.com/Stevey8/mean-reversion",
     },
   },
