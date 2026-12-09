@@ -55,7 +55,7 @@ Later (Phase 3, optional): a separate `/archive` page for past coursework, linke
   main.js            # rendering + nav
   projects.js        # all project/experience data (edit this to update the site)
   favicon.svg
-  resume.pdf         # web version, no phone number (pending)
+  resume.pdf         # web version, no phone number
   images/avatar.jpg  # resized, <= 800px tall
   images/projects/   # one screenshot/figure per project, named <project-id>.png/.jpg
   files/reports/     # PDFs, named <project-id>.pdf
@@ -211,7 +211,7 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 
 ## 8. Waiting on Steven
 
-- [ ] Web resume PDF without phone number -> `resume.pdf` (the current `resume_fall2026_portfolio.pdf` still has the phone number in the header)
+- [x] Web resume PDF without phone number -> `resume.pdf` (2026-12-09)
 - [x] ML-MLB report -> `files/reports/ml-mlb.pdf` (2026-12-09)
 - [ ] Fruit Freshness report, re-exported without student numbers or the teammate's email -> `files/reports/fruit-freshness.pdf`
 - [ ] (Deferred) Cleaned mean-reversion notebook -> `files/notebooks/mean-reversion.html`

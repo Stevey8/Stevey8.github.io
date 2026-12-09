@@ -32,7 +32,7 @@ const PROFILE = {
   email: "hy.steven.tsai@gmail.com",
   linkedin: "https://www.linkedin.com/in/hysteventsai/",
   github: "https://github.com/Stevey8",
-  resume: "", // TODO: upload resume.pdf (web version, no phone number), then set to "resume.pdf"
+  resume: "resume.pdf", // web version, no phone number
 };
 
 const TRACKS = [
