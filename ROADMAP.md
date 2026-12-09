@@ -69,6 +69,7 @@ Later (Phase 3, optional): a separate `/archive` page for past coursework, linke
   - Public view: the button or image is simply not rendered.
   - Preview view: open the site with `?preview` (e.g. `http://127.0.0.1:5500/?preview`) to show every missing item as a dashed "missing: report" chip, so Steven can see what still needs uploading.
   - Every empty field carries a `// TODO:` comment saying exactly which file goes where.
+- **Card buttons** (link keys, in this order): `demo` → "Demo" (live app), `readme` → "README" (the repo README via `<repo>#readme`, for visitors who won't open a repo), `report` → "Report (PDF)", `notebook` → "Notebook", `code` → "Code" (repo). A README link is set only once that README explains what the project is, why it exists, and how to use it.
 - **Card badges** describe what a click gives the visitor: `Live tool`, `Report`, `Notebook`, `Prototype`, `Code`. Only `Live tool` gets the green fill; the rest are neutral grey. `wip` cards always show `In progress` (neutral grey, dashed top border).
 - **Size limits:** files < 100 MB, repo < ~1 GB. No datasets or model weights in this repo.
 
@@ -82,21 +83,24 @@ Status values: `ready` (card on site), `wip` (card with an `In progress` badge, 
 - Badge: Live tool. Date: Nov 2026.
 - Code: https://github.com/Stevey8/mlb-player-lookup
 - Demo: https://mlb-player-lookup.onrender.com
+- README: linked (intro + how to use the web app).
 - Summary: Looks up any MLB player by name or MLBAM ID in one query, with name disambiguation, via web UI, CLI, and JSON API.
 - Longer pitch (for a project page): turns up to 10 minutes of manual Statcast and API cross-referencing into a single query.
 - Highlights: Docker, Render, pytest + GitHub Actions CI, Umami analytics.
-- Note: free Render instances sleep; first load can take ~30 s. Mention this near the "Try it" button.
+- Note: free Render instances sleep; first load can take ~30 s. Mention this near the "Demo" button.
 - Pending: screenshot at `images/projects/mlb-player-lookup.png`.
 
 **ML-MLB: Win/Loss Prediction of an MLB Game** (`ml-mlb`): `ready`
 - Badge: Report. Date: Nov 2024. Team project.
 - Code: https://github.com/Stevey8/ML-MLB-Win-Loss-Prediction
+- README: pending (repo README is only a title).
 - Report: pending, `files/reports/ml-mlb.pdf`
 - Summary: Predicted MLB game outcomes from 7M+ Statcast pitches and 20k+ games, comparing logistic regression, SVM, XGBoost, and a neural network.
 
 **Bayesball: Bayesian Modeling of Batters' Swing Decisions** (`bayesball`): `ready`
 - Badge: Code (switch to Report if a write-up is uploaded). Date: Apr 2024.
 - Code: https://github.com/Stevey8/Bayesball
+- README: linked (overview, notebook, presentation slides).
 - Summary: Bayesian model of a batter's swing decision across the strike zone, combining pitch-type priors with observed trajectories.
 
 **Pitcher-focused Bayesian model** (`bayesball-pitcher`): `next`
@@ -111,13 +115,15 @@ Status values: `ready` (card on site), `wip` (card with an `In progress` badge, 
 **Mean-Reversion ML Trading Strategy** (`mean-reversion`): `ready`
 - Badge: Notebook. Date: Jul 2025.
 - Code: https://github.com/Stevey8/mean-reversion
+- README: pending (repo README is only a title).
 - Notebook: pending, `files/notebooks/mean-reversion.html` (clean the notebook first: results visible, no dead cells, short summary at the top).
 - Summary: XGBoost model for swing-trade entries on OHLCV features; backtested across 50 tickers at a 1.66 Sharpe ratio and 66% win rate.
 - Always describe performance as backtested.
 
 **TFSA Planner** (`tfsa-planner`): `wip`, shown as an In progress card (Phase 2, first)
 - Code: https://github.com/Stevey8/tfsa-planner. Current stack: Streamlit.
-- Demo: pending (Streamlit Community Cloud URL).
+- Demo: pending (Streamlit Community Cloud URL). Wake-up note shows once the demo is set.
+- README: pending (repo README is only a title). Should cover motivation, how to use, and assumptions.
 - Summary (draft): Streamlit tool for planning TFSA contributions and projecting growth under different contribution and return scenarios.
 - Tags: Python, Streamlit, Financial planning.
 - Brief:
@@ -130,6 +136,7 @@ Status values: `ready` (card on site), `wip` (card with an `In progress` badge, 
 **SigmaSpend: NLP Expense Categorizer** (`sigma-spend`): `wip`, shown as an In progress card (Phase 2, second)
 - Code: https://github.com/Stevey8/sigma-spend
 - Demo: pending (live demo URL).
+- README: pending (current README describes the full app; rewrite for the one-page demo).
 - Summary (draft): Classifies free-text transactions (e.g. "Loblaws" → groceries) using SBERT embeddings and a Bayesian Dirichlet prior that adapts to each user's corrections.
 - Tags: NLP, SBERT, Bayesian inference.
 - Brief (keep it small):
@@ -152,6 +159,7 @@ Status values: `ready` (card on site), `wip` (card with an `In progress` badge, 
 **Computer Vision for Fruit Freshness Detection** (`fruit-freshness`): `ready`
 - Badge: Report. Date: Dec 2025.
 - Code: https://github.com/Stevey8/fruit_freshness_classification
+- README: pending (current README is developer setup notes; add a plain-language overview and results).
 - Report: pending, `files/reports/fruit-freshness.pdf`
 - Summary: Benchmarked YOLO, RepVGG, and Swin-T for detecting spoiled fruit, reaching 99% recall in-distribution and 88% out-of-distribution.
 
@@ -209,6 +217,9 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 - [ ] Player Lookup screenshot -> `images/projects/mlb-player-lookup.png`
 - [ ] (Optional) one figure per ready project -> `images/projects/<project-id>.png`
 - [ ] Check Prep Baseball offboarding terms before any case study
+- [ ] TFSA Planner: deploy to Streamlit Community Cloud -> `links.demo` in `projects.js`
+- [ ] SigmaSpend: live demo URL -> `links.demo`
+- [ ] Write repo READMEs (what, why, how to use), then set `links.readme` to `<repo>#readme`: TFSA Planner, ML-MLB, Mean-Reversion, Fruit Freshness (overview), SigmaSpend (rewrite for the demo)
 
 ## 9. Decision log
 
@@ -232,4 +243,6 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 - 2026-12-02: Blackjack moved from Experiments to Finance ("Building next"); Experiments section removed.
 - 2026-12-02: TFSA Planner and SigmaSpend shown as In progress cards (new `wip` status) instead of "Building next" text.
 - 2026-12-02: Three-column track layout starts at 1200 px (was 1024 px); columns were too narrow at 1024.
+- 2026-12-09: "Try it" button renamed "Demo".
+- 2026-12-09: New README button (`links.readme`) pointing to the repo README, so visitors who don't code get the motivation and how-to without browsing a repo. Linked only when the README is written for that purpose; one source of truth (the repo), no duplicate pages on this site.
 - 2026-12-02: Twitter card type `summary` (square crop) because the avatar is portrait; switch to `summary_large_image` if a wide social image is added.

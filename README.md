@@ -22,6 +22,10 @@ Edit `projects.js`; `main.js` renders everything from it.
   "Building next" line; `"later"` and `"archived"` are hidden.
 - `featured` is reserved for a future Featured section and currently has no
   effect: every ready project shows as a card in its track.
+- Card buttons, in order: `demo` (Demo), `readme` (README), `report`,
+  `notebook`, `code`. List only the keys that apply. `readme` is the repo
+  README for visitors who don't read code (`<repo URL>#readme`); fill it in
+  once the README says what the project is, why, and how to use it.
 - Leave a link as `""` until the file exists. Drop files in using the naming
   convention, then fill in the path:
   - `images/projects/<id>.png` (screenshot or figure)
