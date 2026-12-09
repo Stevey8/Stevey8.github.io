@@ -94,7 +94,7 @@ Status values: `ready` (card on site), `wip` (card with an `In progress` badge, 
 - Badge: Report. Date: Nov 2024. Team project.
 - Code: https://github.com/Stevey8/ML-MLB-Win-Loss-Prediction
 - README: pending (repo README is only a title).
-- Report: pending, `files/reports/ml-mlb.pdf`
+- Report: `files/reports/ml-mlb.pdf` (live).
 - Summary: Predicted MLB game outcomes from 7M+ Statcast pitches and 20k+ games, comparing logistic regression, SVM, XGBoost, and a neural network.
 
 **Bayesball: Bayesian Modeling of Batters' Swing Decisions** (`bayesball`): `ready`
@@ -113,10 +113,10 @@ Status values: `ready` (card on site), `wip` (card with an `In progress` badge, 
 ### Finance and quant
 
 **Mean-Reversion ML Trading Strategy** (`mean-reversion`): `ready`
-- Badge: Notebook. Date: Jul 2025.
+- Badge: Code. Date: Jul 2025.
 - Code: https://github.com/Stevey8/mean-reversion
 - README: pending (repo README is only a title).
-- Notebook: pending, `files/notebooks/mean-reversion.html` (clean the notebook first: results visible, no dead cells, short summary at the top).
+- Notebook: held back for now (weaker than the two reports). If it returns: `files/notebooks/mean-reversion.html`, cleaned first (results visible, no dead cells, short summary at the top), and the badge goes back to Notebook.
 - Summary: XGBoost model for swing-trade entries on OHLCV features; backtested across 50 tickers at a 1.66 Sharpe ratio and 66% win rate.
 - Always describe performance as backtested.
 
@@ -160,7 +160,8 @@ Status values: `ready` (card on site), `wip` (card with an `In progress` badge, 
 - Badge: Report. Date: Dec 2025.
 - Code: https://github.com/Stevey8/fruit_freshness_classification
 - README: pending (current README is developer setup notes; add a plain-language overview and results).
-- Report: pending, `files/reports/fruit-freshness.pdf`
+- Team project (with Cole Ryski).
+- Report: pending, `files/reports/fruit-freshness.pdf`. The course PDF (CSC2503) shows both authors' student numbers and the teammate's email: re-export without them before adding.
 - Summary: Benchmarked YOLO, RepVGG, and Swin-T for detecting spoiled fruit, reaching 99% recall in-distribution and 88% out-of-distribution.
 
 **New DL/CV project** (`dlcv-next`): `next`
@@ -210,10 +211,10 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 
 ## 8. Waiting on Steven
 
-- [ ] Web resume PDF without phone number -> `resume.pdf`
-- [ ] ML-MLB report -> `files/reports/ml-mlb.pdf`
-- [ ] Fruit Freshness report -> `files/reports/fruit-freshness.pdf`
-- [ ] Cleaned mean-reversion notebook exported to HTML -> `files/notebooks/mean-reversion.html`
+- [ ] Web resume PDF without phone number -> `resume.pdf` (the current `resume_fall2026_portfolio.pdf` still has the phone number in the header)
+- [x] ML-MLB report -> `files/reports/ml-mlb.pdf` (2026-12-09)
+- [ ] Fruit Freshness report, re-exported without student numbers or the teammate's email -> `files/reports/fruit-freshness.pdf`
+- [ ] (Deferred) Cleaned mean-reversion notebook -> `files/notebooks/mean-reversion.html`
 - [ ] Player Lookup screenshot -> `images/projects/mlb-player-lookup.png`
 - [ ] (Optional) one figure per ready project -> `images/projects/<project-id>.png`
 - [ ] Check Prep Baseball offboarding terms before any case study
@@ -245,4 +246,6 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 - 2026-12-02: Three-column track layout starts at 1200 px (was 1024 px); columns were too narrow at 1024.
 - 2026-12-09: "Try it" button renamed "Demo".
 - 2026-12-09: New README button (`links.readme`) pointing to the repo README, so visitors who don't code get the motivation and how-to without browsing a repo. Linked only when the README is written for that purpose; one source of truth (the repo), no duplicate pages on this site.
+- 2026-12-09: Mean-Reversion notebook held back (weaker than the two reports); the card links the repo only, badge Code. `files/notebooks/` stays for future notebooks.
+- 2026-12-09: Course report PDFs are published only after removing student numbers and teammates' contact details.
 - 2026-12-02: Twitter card type `summary` (square crop) because the avatar is portrait; switch to `summary_large_image` if a wide social image is added.
