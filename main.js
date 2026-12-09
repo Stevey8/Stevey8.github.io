@@ -8,7 +8,7 @@
   const PREVIEW = new URLSearchParams(window.location.search).has("preview");
 
   const LINK_LABELS = {
-    demo: "Try it",
+    demo: "Demo",
     code: "Code",
     report: "Report (PDF)",
     notebook: "Notebook",
