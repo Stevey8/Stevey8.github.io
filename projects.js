@@ -130,7 +130,7 @@ const PROJECTS = [
     image: "", // TODO (optional): add a result figure at images/projects/ml-mlb.png
     links: {
       readme: "", // TODO: README is only a title; write it, then set to "https://github.com/Stevey8/ML-MLB-Win-Loss-Prediction#readme"
-      report: "", // TODO: upload files/reports/ml-mlb.pdf
+      report: "files/reports/ml-mlb.pdf",
       code: "https://github.com/Stevey8/ML-MLB-Win-Loss-Prediction",
     },
   },
@@ -240,6 +240,7 @@ const PROJECTS = [
     featured: false,
     badge: "Report",
     date: "Dec 2025",
+    team: true,
     summary:
       "Benchmarked YOLO, RepVGG, and Swin-T for detecting spoiled fruit, reaching 99% recall in-distribution and 88% out-of-distribution.",
     tags: ["YOLO", "RepVGG", "Swin-T", "Computer vision"],
