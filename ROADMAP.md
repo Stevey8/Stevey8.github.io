@@ -94,7 +94,8 @@ Status values: `ready` (card on site), `wip` (card with an `In progress` badge, 
 - Badge: Report. Date: Nov 2024. Team project.
 - Code: https://github.com/Stevey8/ML-MLB-Win-Loss-Prediction
 - README: pending (repo README is only a title).
-- Report: `files/reports/ml-mlb.pdf` (live).
+- Team project (with Marcus Uhthoff).
+- Report: pending, `files/reports/ml-mlb.pdf`. Re-export the course PDF (CSC2515) without the authors' emails before adding.
 - Summary: Predicted MLB game outcomes from 7M+ Statcast pitches and 20k+ games, comparing logistic regression, SVM, XGBoost, and a neural network.
 
 **Bayesball: Bayesian Modeling of Batters' Swing Decisions** (`bayesball`): `ready`
@@ -161,7 +162,7 @@ Status values: `ready` (card on site), `wip` (card with an `In progress` badge, 
 - Code: https://github.com/Stevey8/fruit_freshness_classification
 - README: pending (current README is developer setup notes; add a plain-language overview and results).
 - Team project (with Cole Ryski).
-- Report: pending, `files/reports/fruit-freshness.pdf`. The course PDF (CSC2503) shows both authors' student numbers and the teammate's email: re-export without them before adding.
+- Report: pending, `files/reports/fruit-freshness.pdf`. Re-export the course PDF (CSC2503) without the student numbers and emails before adding.
 - Summary: Benchmarked YOLO, RepVGG, and Swin-T for detecting spoiled fruit, reaching 99% recall in-distribution and 88% out-of-distribution.
 
 **New DL/CV project** (`dlcv-next`): `next`
@@ -212,7 +213,7 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 ## 8. Waiting on Steven
 
 - [x] Web resume PDF without phone number -> `resume.pdf` (2026-12-09)
-- [x] ML-MLB report -> `files/reports/ml-mlb.pdf` (2026-12-09)
+- [ ] ML-MLB report, re-exported without emails -> `files/reports/ml-mlb.pdf`
 - [ ] Fruit Freshness report, re-exported without student numbers or the teammate's email -> `files/reports/fruit-freshness.pdf`
 - [ ] (Deferred) Cleaned mean-reversion notebook -> `files/notebooks/mean-reversion.html`
 - [ ] Player Lookup screenshot -> `images/projects/mlb-player-lookup.png`
@@ -247,5 +248,5 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 - 2026-12-09: "Try it" button renamed "Demo".
 - 2026-12-09: New README button (`links.readme`) pointing to the repo README, so visitors who don't code get the motivation and how-to without browsing a repo. Linked only when the README is written for that purpose; one source of truth (the repo), no duplicate pages on this site.
 - 2026-12-09: Mean-Reversion notebook held back (weaker than the two reports); the card links the repo only, badge Code. `files/notebooks/` stays for future notebooks.
-- 2026-12-09: Course report PDFs are published only after removing student numbers and teammates' contact details.
+- 2026-12-09: Course report PDFs are published only after removing student numbers and all emails from the author block; teammates' names stay as credit.
 - 2026-12-02: Twitter card type `summary` (square crop) because the avatar is portrait; switch to `summary_large_image` if a wide social image is added.
