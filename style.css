@@ -391,6 +391,13 @@ h4 {
   margin-top: auto;
 }
 
+/* Slightly narrower buttons on cards so Demo · README · Code fit on one
+   row in the 3-column layout; height stays at the 44px touch target. */
+.project-links .button {
+  padding-left: 0.8rem;
+  padding-right: 0.8rem;
+}
+
 .project-note {
   margin: 0.75rem 0 0;
   color: var(--muted);
