@@ -123,7 +123,7 @@ Status values: `ready` (card on site), `wip` (card with an `In progress` badge, 
 
 **TFSA Planner** (`tfsa-planner`): `ready`, badge Live tool
 - Code: https://github.com/Stevey8/tfsa-planner. Stack: Streamlit, pandas, Plotly; 83 pytest tests and GitHub Actions CI. Price data bundled for SPY, QQQ, NVDA, XIU.TO, RY.TO (other tickers fall back to live Yahoo Finance, which often rate-limits cloud servers).
-- Demo: https://tfsa-planner-ayhbnm6vtvezai2nypww2z.streamlit.app (Streamlit Community Cloud). Card note explains the wake-up button.
+- Demo: https://tfsa-planner.streamlit.app (Streamlit Community Cloud). Card note explains the wake-up button.
 - README: linked. Covers modes, assumptions, price data and privacy; still worth adding a short "why" and a demo link at the top.
 - Summary: Replays a Canadian TFSA: invest each year's contribution room in one ticker from the year you became eligible, then measure what starting late costs.
 - Tags: Python, Streamlit, pandas, Plotly, pytest, GitHub Actions CI.

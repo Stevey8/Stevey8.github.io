@@ -197,7 +197,7 @@ const PROJECTS = [
     tags: ["Python", "Streamlit", "pandas", "Plotly", "pytest", "GitHub Actions CI"],
     note: "Free hosting: if the app has been asleep, click its wake-up button and give it about 30 seconds.",
     links: {
-      demo: "https://tfsa-planner-ayhbnm6vtvezai2nypww2z.streamlit.app", // swap if a custom subdomain is set
+      demo: "https://tfsa-planner.streamlit.app",
       readme: "https://github.com/Stevey8/tfsa-planner#readme",
       code: "https://github.com/Stevey8/tfsa-planner",
     },
