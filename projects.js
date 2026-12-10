@@ -188,16 +188,17 @@ const PROJECTS = [
     id: "tfsa-planner",
     title: "TFSA Planner",
     track: "finance",
-    status: "wip", // badge shows "In progress"; set badge (Live tool / Prototype) when ready
+    status: "wip", // when links.demo is set: status "ready", badge "Live tool"
     featured: false,
-    // Draft copy; Steven will refine.
+    badge: "Live tool", // shown only once status is "ready"; wip cards read "In progress"
+    date: "Dec 2026",
     summary:
-      "Streamlit tool for planning TFSA contributions and projecting growth under different contribution and return scenarios.",
-    tags: ["Python", "Streamlit", "Financial planning"],
+      "Replays a Canadian TFSA: invest each year's contribution room in one ticker from the year you became eligible, then measure what starting late costs.",
+    tags: ["Python", "Streamlit", "pandas", "Plotly", "pytest", "GitHub Actions CI"],
     note: "Free hosting: if the app has been idle, it may take about 30 seconds to wake up.",
     links: {
       demo: "", // TODO: Streamlit Community Cloud URL (e.g. https://<app-name>.streamlit.app)
-      readme: "", // TODO: README is only a title; write it, then set to "https://github.com/Stevey8/tfsa-planner#readme"
+      readme: "https://github.com/Stevey8/tfsa-planner#readme",
       code: "https://github.com/Stevey8/tfsa-planner",
     },
   },

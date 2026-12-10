@@ -122,11 +122,12 @@ Status values: `ready` (card on site), `wip` (card with an `In progress` badge, 
 - Always describe performance as backtested.
 
 **TFSA Planner** (`tfsa-planner`): `wip`, shown as an In progress card (Phase 2, first)
-- Code: https://github.com/Stevey8/tfsa-planner. Current stack: Streamlit.
+- Code: https://github.com/Stevey8/tfsa-planner. Stack: Streamlit, pandas, Plotly; 83 pytest tests and GitHub Actions CI. Price data bundled for SPY, QQQ, NVDA, XIU.TO, RY.TO (other tickers fall back to live Yahoo Finance, which often rate-limits cloud servers).
 - Demo: pending (Streamlit Community Cloud URL). Wake-up note shows once the demo is set.
-- README: pending (repo README is only a title). Should cover motivation, how to use, and assumptions.
-- Summary (draft): Streamlit tool for planning TFSA contributions and projecting growth under different contribution and return scenarios.
-- Tags: Python, Streamlit, Financial planning.
+- README: linked. Covers modes, assumptions, price data and privacy; still worth adding a short "why" and a demo link at the top.
+- Summary: Replays a Canadian TFSA: invest each year's contribution room in one ticker from the year you became eligible, then measure what starting late costs.
+- Tags: Python, Streamlit, pandas, Plotly, pytest, GitHub Actions CI.
+- Badge `Live tool` is preset; it shows once `status` becomes `ready` with the demo URL.
 - Brief:
   - Goal: a small, genuinely useful tool for Canadians planning TFSA contributions.
   - In scope: define the core question it answers (e.g. contribution room over time, projected balance under contribution/return scenarios), clean inputs with sensible defaults, one clear output chart, a short "how to use" note, input validation.
@@ -219,11 +220,12 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 - [ ] Player Lookup screenshot -> `images/projects/mlb-player-lookup.png`
 - [ ] (Optional) one figure per ready project -> `images/projects/<project-id>.png`
 - [ ] Check Prep Baseball offboarding terms before any case study
-- [ ] TFSA Planner: deploy to Streamlit Community Cloud -> `links.demo` in `projects.js`
+- [ ] TFSA Planner: deploy to Streamlit Community Cloud (Python 3.12, main file `app.py`) -> `links.demo` in `projects.js`, then `status: "ready"`
 - [ ] SigmaSpend: live demo URL -> `links.demo`
-- [ ] Write repo READMEs (what, why, how to use), then set `links.readme` to `<repo>#readme`: TFSA Planner, ML-MLB, Mean-Reversion, Fruit Freshness (overview), SigmaSpend (rewrite for the demo)
+- [ ] Write repo READMEs (what, why, how to use), then set `links.readme` to `<repo>#readme`: ML-MLB, Mean-Reversion, Fruit Freshness (overview), SigmaSpend (rewrite for the demo)
 
 ## 9. Decision log
+- 2026-12-10: TFSA Planner card rewritten from the real app (Baseline, late start, compare); README linked. Demo stays on Streamlit Community Cloud: visitors only click a link, nothing to install. Browser-only hosting (stlite on GitHub Pages, no sleep) kept as a later option.
 
 - 2026-12-01: Rebuild the existing template; keep plain HTML/CSS/JS on GitHub Pages.
 - 2026-12-01: Three tracks (sports, finance, DL/CV) + Experiments line; unfinished work shown as "Building next" text, not cards.
