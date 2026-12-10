@@ -121,9 +121,9 @@ Status values: `ready` (card on site), `wip` (card with an `In progress` badge, 
 - Summary: XGBoost model for swing-trade entries on OHLCV features; backtested across 50 tickers at a 1.66 Sharpe ratio and 66% win rate.
 - Always describe performance as backtested.
 
-**TFSA Planner** (`tfsa-planner`): `wip`, shown as an In progress card (Phase 2, first)
+**TFSA Planner** (`tfsa-planner`): `ready`, badge Live tool
 - Code: https://github.com/Stevey8/tfsa-planner. Stack: Streamlit, pandas, Plotly; 83 pytest tests and GitHub Actions CI. Price data bundled for SPY, QQQ, NVDA, XIU.TO, RY.TO (other tickers fall back to live Yahoo Finance, which often rate-limits cloud servers).
-- Demo: pending (Streamlit Community Cloud URL). Wake-up note shows once the demo is set.
+- Demo: https://tfsa-planner-ayhbnm6vtvezai2nypww2z.streamlit.app (Streamlit Community Cloud). Card note explains the wake-up button.
 - README: linked. Covers modes, assumptions, price data and privacy; still worth adding a short "why" and a demo link at the top.
 - Summary: Replays a Canadian TFSA: invest each year's contribution room in one ticker from the year you became eligible, then measure what starting late costs.
 - Tags: Python, Streamlit, pandas, Plotly, pytest, GitHub Actions CI.
@@ -201,7 +201,7 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
   - [ ] Steven: click LinkedIn by hand (it blocks scripted checks), merge, push, verify live, test link preview (e.g. paste URL into LinkedIn/Slack).
 
 **Phase 2: Tools**
-1. TFSA Planner: define purpose, polish, deploy, switch card from In progress to ready.
+1. ~~TFSA Planner: define purpose, polish, deploy, switch card from In progress to ready.~~ Done 2026-12-10.
 2. SigmaSpend demo: scope, build, deploy, switch card from In progress to ready.
 3. Blackjack odds simulator: finish, publish, promote from Finance's "Building next" line to a card.
 
@@ -220,11 +220,12 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 - [ ] Player Lookup screenshot -> `images/projects/mlb-player-lookup.png`
 - [ ] (Optional) one figure per ready project -> `images/projects/<project-id>.png`
 - [ ] Check Prep Baseball offboarding terms before any case study
-- [ ] TFSA Planner: deploy to Streamlit Community Cloud (Python 3.12, main file `app.py`) -> `links.demo` in `projects.js`, then `status: "ready"`
+- [x] TFSA Planner: deployed to Streamlit Community Cloud; card is `ready`
 - [ ] SigmaSpend: live demo URL -> `links.demo`
 - [ ] Write repo READMEs (what, why, how to use), then set `links.readme` to `<repo>#readme`: ML-MLB, Mean-Reversion, Fruit Freshness (overview), SigmaSpend (rewrite for the demo)
 
 ## 9. Decision log
+- 2026-12-10: TFSA Planner demo live on Streamlit Community Cloud; card switched from In progress to ready, badge Live tool.
 - 2026-12-10: TFSA Planner card rewritten from the real app (Baseline, late start, compare); README linked. Demo stays on Streamlit Community Cloud: visitors only click a link, nothing to install. Browser-only hosting (stlite on GitHub Pages, no sleep) kept as a later option.
 
 - 2026-12-01: Rebuild the existing template; keep plain HTML/CSS/JS on GitHub Pages.
