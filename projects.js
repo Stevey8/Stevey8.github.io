@@ -12,6 +12,12 @@
  *     report   -> files/reports/<id>.pdf
  *     notebook -> files/notebooks/<id>.html
  *
+ * Link keys (buttons, shown in this order): demo, readme, report, notebook, code
+ *   demo:   live app URL (Render, Streamlit Community Cloud, ...)
+ *   readme: the repo README for non-coders ("<repo URL>#readme"); set it only
+ *           once the README explains what the project is, why, and how to use it
+ *   code:   the GitHub repo
+ *
  * Project fields
  *   track:  sports | finance | dlcv | experiments
  *   status: ready (card) | wip (card with an "In progress" badge, after ready
@@ -26,7 +32,7 @@ const PROFILE = {
   email: "hy.steven.tsai@gmail.com",
   linkedin: "https://www.linkedin.com/in/hysteventsai/",
   github: "https://github.com/Stevey8",
-  resume: "", // TODO: upload resume.pdf (web version, no phone number), then set to "resume.pdf"
+  resume: "resume.pdf", // web version, no phone number
 };
 
 const TRACKS = [
@@ -105,6 +111,7 @@ const PROJECTS = [
     image: "", // TODO: upload screenshot to images/projects/mlb-player-lookup.png
     links: {
       demo: "https://mlb-player-lookup.onrender.com",
+      readme: "https://github.com/Stevey8/mlb-player-lookup#readme",
       code: "https://github.com/Stevey8/mlb-player-lookup",
     },
   },
@@ -122,8 +129,9 @@ const PROJECTS = [
     tags: ["Statcast", "MLB API", "Logistic regression", "SVM", "XGBoost", "Neural network"],
     image: "", // TODO (optional): add a result figure at images/projects/ml-mlb.png
     links: {
+      readme: "", // TODO: README is only a title; write it, then set to "https://github.com/Stevey8/ML-MLB-Win-Loss-Prediction#readme"
+      report: "files/reports/ml-mlb.pdf",
       code: "https://github.com/Stevey8/ML-MLB-Win-Loss-Prediction",
-      report: "", // TODO: upload files/reports/ml-mlb.pdf
     },
   },
   {
@@ -139,6 +147,7 @@ const PROJECTS = [
     tags: ["Bayesian modeling", "Decision theory"],
     image: "", // TODO (optional): add a figure at images/projects/bayesball.png
     links: {
+      readme: "https://github.com/Stevey8/Bayesball#readme",
       code: "https://github.com/Stevey8/Bayesball",
     },
   },
@@ -164,29 +173,32 @@ const PROJECTS = [
     track: "finance",
     status: "ready",
     featured: false,
-    badge: "Notebook",
+    badge: "Code", // notebook held back for now (weaker than the reports); repo only
     date: "Jul 2025",
     summary:
       "XGBoost model for swing-trade entries on OHLCV features; backtested across 50 tickers at a 1.66 Sharpe ratio and 66% win rate.",
     tags: ["XGBoost", "Feature engineering", "Backtesting"],
     image: "", // TODO (optional): add a figure at images/projects/mean-reversion.png
     links: {
+      readme: "", // TODO: README is only a title; write it, then set to "https://github.com/Stevey8/mean-reversion#readme"
       code: "https://github.com/Stevey8/mean-reversion",
-      notebook: "", // TODO: upload cleaned notebook export to files/notebooks/mean-reversion.html
     },
   },
   {
     id: "tfsa-planner",
     title: "TFSA Planner",
     track: "finance",
-    status: "wip", // badge shows "In progress"; set badge (Live tool / Prototype) when ready
+    status: "ready",
     featured: false,
-    // Draft copy; Steven will refine.
+    badge: "Live tool",
+    date: "Dec 2026",
     summary:
-      "Streamlit tool for planning TFSA contributions and projecting growth under different contribution and return scenarios.",
-    tags: ["Python", "Streamlit", "Financial planning"],
+      "Replays a Canadian TFSA: invest each year's contribution room in one ticker from the year you became eligible, then measure what starting late costs.",
+    tags: ["Python", "Streamlit", "pandas", "Plotly", "pytest", "GitHub Actions CI"],
+    note: "Free hosting: if the app has been asleep, click its wake-up button and give it about 30 seconds.",
     links: {
-      demo: "", // TODO: Streamlit Community Cloud URL
+      demo: "https://tfsa-planner.streamlit.app",
+      readme: "https://github.com/Stevey8/tfsa-planner#readme",
       code: "https://github.com/Stevey8/tfsa-planner",
     },
   },
@@ -202,6 +214,7 @@ const PROJECTS = [
     tags: ["NLP", "SBERT", "Bayesian inference"],
     links: {
       demo: "", // TODO: live demo URL
+      readme: "", // TODO: README describes the full app; rewrite for the one-page demo, then set to "https://github.com/Stevey8/sigma-spend#readme"
       code: "https://github.com/Stevey8/sigma-spend",
     },
   },
@@ -228,13 +241,15 @@ const PROJECTS = [
     featured: false,
     badge: "Report",
     date: "Dec 2025",
+    team: true,
     summary:
       "Benchmarked YOLO, RepVGG, and Swin-T for detecting spoiled fruit, reaching 99% recall in-distribution and 88% out-of-distribution.",
     tags: ["YOLO", "RepVGG", "Swin-T", "Computer vision"],
     image: "", // TODO (optional): add a figure at images/projects/fruit-freshness.png
     links: {
+      readme: "", // TODO: README has setup notes only; add a plain-language overview, then set to "https://github.com/Stevey8/fruit_freshness_classification#readme"
+      report: "files/reports/fruit-freshness.pdf",
       code: "https://github.com/Stevey8/fruit_freshness_classification",
-      report: "", // TODO: upload files/reports/fruit-freshness.pdf
     },
   },
   {
