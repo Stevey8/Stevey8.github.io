@@ -248,16 +248,28 @@
     ]);
   }
 
+  // "Nov 2024" -> sortable number (year * 12 + month); missing or unparsable -> 0.
+  const MONTHS = ["jan", "feb", "mar", "apr", "may", "jun", "jul", "aug", "sep", "oct", "nov", "dec"];
+  function dateValue(date) {
+    const m = /^([A-Za-z]{3})[a-z]*\.?\s+(\d{4})$/.exec((date || "").trim());
+    if (!m) return 0;
+    const month = MONTHS.indexOf(m[1].toLowerCase());
+    return Number(m[2]) * 12 + (month < 0 ? 0 : month);
+  }
+
   function renderTracks() {
     const container = document.getElementById("tracks");
     TRACKS.forEach(function (track) {
       const inTrack = PROJECTS.filter(function (p) {
         return p.track === track.id;
       });
-      // Cards: ready first, then in-progress (wip), each in data order.
+      // Cards: ready first, newest date first; then in-progress (wip), in data order.
       const cards = inTrack
         .filter(function (p) {
           return p.status === "ready";
+        })
+        .sort(function (a, b) {
+          return dateValue(b.date) - dateValue(a.date);
         })
         .concat(
           inTrack.filter(function (p) {
