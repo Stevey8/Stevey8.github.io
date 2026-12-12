@@ -667,6 +667,11 @@ h4 {
     aspect-ratio: 1;
   }
 
+  /* Square crop: anchor to the top of the photo so the head is never cut. */
+  .intro-image img {
+    object-position: top;
+  }
+
   .hero-headline {
     font-size: clamp(1.5rem, 6vw, 2.2rem);
   }

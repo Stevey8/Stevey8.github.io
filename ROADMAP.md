@@ -91,7 +91,7 @@ Status values: `ready` (card on site), `wip` (a real component is done; card wit
 - Summary: Looks up any MLB player by name or MLBAM ID in one query, with name disambiguation, via web UI, CLI, and JSON API.
 - Longer pitch (for a project page): turns up to 10 minutes of manual Statcast and API cross-referencing into a single query.
 - Highlights: Docker, Render, pytest + GitHub Actions CI, Umami analytics.
-- Card note (temporary): MLB has taken down active players' headshots during the current lockout, so the demo shows a placeholder image for them. Remove it when the lockout ends.
+- Card note (temporary): Note during 2026 lockout: MLB has taken down active players' headshots, so the demo shows a placeholder image for them. Remove it when the lockout ends.
 - Free Render instances sleep; first load can take ~30 s (not mentioned on the card).
 - Pending: screenshot at `images/projects/mlb-player-lookup.png`.
 

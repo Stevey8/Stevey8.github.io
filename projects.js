@@ -135,7 +135,7 @@ const PROJECTS = [
       "Looks up any MLB player by name or MLBAM ID in one query, with name disambiguation, via web UI, CLI, and JSON API.",
     tags: ["Docker", "Render", "pytest", "GitHub Actions CI", "Umami analytics"],
     // Temporary: remove when the MLB lockout (began 2026-12-02) ends and headshots return.
-    note: "MLB has taken down active players' headshots during the current lockout, so the demo shows a placeholder image for them.",
+    note: "Note during 2026 lockout: MLB has taken down active players' headshots, so the demo shows a placeholder image for them.",
     image: "", // TODO: upload screenshot to images/projects/mlb-player-lookup.png
     links: {
       demo: "https://mlb-player-lookup.onrender.com",
