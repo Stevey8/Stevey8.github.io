@@ -31,7 +31,7 @@ Kanban board (status tracking): https://claude.ai/artifact/GYiRYndKwcNYVRb4vKpzZ
 ## 3. Site structure (single page)
 
 1. **Header:** name + nav (Projects, Experience, Education, Beyond the code, Resume, Contact), mobile menu. Resume links to `resume.pdf` (hidden only if `PROFILE.resume` is empty).
-2. **Hero:** photo, eyebrow ("Toronto · Open to data roles"), headline, short bio, skill chips, buttons: Resume, GitHub, LinkedIn, and the email address itself (a mailto link). On phones the first three share one row and the email sits on its own row.
+2. **Hero:** photo, eyebrow ("Toronto · Open to data scientist roles"), headline, short bio, skill chips, buttons: Resume, GitHub, LinkedIn, and the email address itself (a mailto link). On phones the first three share one row and the email sits on its own row.
 3. **Projects, by track** (each track: cards for `ready` projects, newest date first, then `wip` projects, plus a "Building next" line for `next` projects). Three side-by-side columns at 1200 px and wider; stacked below.
    - Sports analytics
    - Finance and quant
@@ -232,6 +232,7 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 - [ ] Write repo READMEs (what, why, how to use), then set `links.readme` to `<repo>#readme`: ML-MLB, Mean-Reversion, Fruit Freshness (overview), SigmaSpend (rewrite for the demo)
 
 ## 9. Decision log
+- 2026-12-12: Hero eyebrow narrowed from "Open to data roles" to "Open to data scientist roles".
 - 2026-12-12: Removed the decorative green bar over the hero photo; it looked like a mistake.
 - 2026-12-12: Deep learning track color changed from teal-blue to a truer blue (`--blue`, #4a6cb3) so it no longer blends with the Finance green.
 - 2026-12-12: Education is its own section between Experience and Beyond the code, with coursework chips; replaces the one-line education text and joins the nav.
