@@ -176,14 +176,14 @@ Status values: `ready` (card on site), `wip` (a real component is done; card wit
 Newest first. On the site each role is one line (Role · Organization · Location · Dates) plus skill chips; no description sentences.
 
 1. **Operations Engineering Intern** · Prep Baseball · Remote (U.S.) · May 2026 to Aug 2026
-   - Skills: Python · SQL (AWS Athena, PostgreSQL) · Unsupervised clustering (GMM) · Data pipelines · Data QA · Code review
+   - Skills: Python · SQL (PostgreSQL, AWS Athena) · Unsupervised learning (GMM) · Data pipelines · Data quality · CLI tools · Git / code review · Agile (Kanban) · TrackMan data
    - High-level description only: no company code or data, EDA notebooks, demos, or screenshots. Project names such as Arsenal Analyzer are fine to mention.
 2. **Player and Coach Liaison** · TSG Hawks (CPBL) · Kaohsiung, Taiwan · Feb 2026 to Mar 2026
    - Skills: English–Mandarin communication · Technical & performance feedback translation · Cross-cultural teamwork
 3. **Basketball Instructor** · UBC Active Kids · Vancouver, BC · Sep 2021 to Apr 2023
-   - Skills: Pedagogy · Leadership · Communication · Conflict resolution
+   - Skills: Coaching · Program design · Communication
 4. **Teaching Assistant and Material Translator** · CodingBar (Airabbi Inc.) · Taipei, Taiwan · May 2020 to Aug 2020
-   - Skills: Programming fundamentals teaching · Curriculum translation (Mandarin → English)
+   - Skills: Teaching · Translation (Mandarin → English)
 
 **Education** (small line at the bottom of Experience): University of Toronto, Master of Information (2024 to 2026); University of British Columbia, Bachelor of Kinesiology (2019 to 2024).
 
@@ -235,7 +235,7 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 - 2026-12-12: Blackjack is a one-line "Building next" mention only.
 - 2026-12-12: Positioning reworded from "baseball to finance" to "sports to finance" (headline, meta description, og/twitter descriptions).
 - 2026-12-12: Bio reworded: schools spelled out, "ML models" added to the Prep Baseball work.
-- 2026-12-12: Experience chips shortened for all four roles; Prep Baseball keeps "Unsupervised clustering (GMM)" to support the "ML models" claim, and the resume has the detail.
+- 2026-12-12: Experience chips kept short and generic on purpose (the resume has the detail; the site prioritizes coding work); Prep Baseball keeps "Unsupervised learning (GMM)" to support the "ML models" claim.
 - 2026-12-12: `projects.js` gets a `?v=` cache-busting string like `style.css` and `main.js`.
 - 2026-12-12: ROADMAP brought in line with the current site (sections 2 to 6).
 - 2026-12-12: SigmaSpend card shows no Code button; `links.code` removed until the repo README and contents match the demo.

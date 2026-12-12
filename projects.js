@@ -50,11 +50,14 @@ const EXPERIENCE = [
     dates: "May 2026 to Aug 2026",
     skills: [
       "Python",
-      "SQL (AWS Athena, PostgreSQL)",
-      "Unsupervised clustering (GMM)",
+      "SQL (PostgreSQL, AWS Athena)",
+      "Unsupervised learning (GMM)",
       "Data pipelines",
-      "Data QA",
-      "Code review",
+      "Data quality",
+      "CLI tools",
+      "Git / code review",
+      "Agile (Kanban)",
+      "TrackMan data",
     ],
   },
   {
@@ -73,12 +76,7 @@ const EXPERIENCE = [
     org: "UBC Active Kids",
     location: "Vancouver, BC",
     dates: "Sep 2021 to Apr 2023",
-    skills: [
-      "Pedagogy", 
-      "Leadership", 
-      "Communication", 
-      "Conflict resolution"
-    ],
+    skills: ["Coaching", "Program design", "Communication"],
   },
   {
     role: "Teaching Assistant and Material Translator",
@@ -86,8 +84,8 @@ const EXPERIENCE = [
     location: "Taipei, Taiwan",
     dates: "May 2020 to Aug 2020",
     skills: [
-      "Programming fundamentals teaching",
-      "Curriculum translation (Mandarin → English)"
+      "Teaching",
+      "Translation (Mandarin → English)",
     ],
   },
 ];
