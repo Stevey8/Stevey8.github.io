@@ -232,6 +232,7 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 - [ ] Write repo READMEs (what, why, how to use), then set `links.readme` to `<repo>#readme`: ML-MLB, Mean-Reversion, Fruit Freshness (overview), SigmaSpend (rewrite for the demo)
 
 ## 9. Decision log
+- 2026-12-12: Deep learning track color changed from teal-blue to a truer blue (`--blue`, #4a6cb3) so it no longer blends with the Finance green.
 - 2026-12-12: Education is its own section between Experience and Beyond the code, with coursework chips; replaces the one-line education text and joins the nav.
 - 2026-12-12: New "Beyond the code" section directly under Experience (plain list, linked Rapsodo certificate in `files/certs/`); added to the nav because every other section is there.
 - 2026-12-12: Player Lookup card note now explains the missing active-player headshots (MLB lockout) instead of the wake-up time. Temporary.
