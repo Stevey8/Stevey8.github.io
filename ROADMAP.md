@@ -30,14 +30,15 @@ Kanban board (status tracking): https://claude.ai/artifact/GYiRYndKwcNYVRb4vKpzZ
 
 ## 3. Site structure (single page)
 
-1. **Header:** name + nav (Projects, Experience, Resume, Contact), mobile menu. Resume links to `resume.pdf` (hidden only if `PROFILE.resume` is empty).
+1. **Header:** name + nav (Projects, Experience, Beyond the code, Resume, Contact), mobile menu. Resume links to `resume.pdf` (hidden only if `PROFILE.resume` is empty).
 2. **Hero:** photo, eyebrow ("Toronto · Open to data roles"), headline, short bio, skill chips, buttons: Resume, GitHub, LinkedIn, and the email address itself (a mailto link).
 3. **Projects, by track** (each track: cards for `ready` projects, newest date first, then `wip` projects, plus a "Building next" line for `next` projects). Three side-by-side columns at 1200 px and wider; stacked below.
    - Sports analytics
    - Finance and quant
    - Deep learning and computer vision
 4. **Experience:** compact list, one line per role (Role · Organization · Location · Dates) plus small skill chips; education line at the bottom (see section 6).
-5. **Footer / Contact:** email, LinkedIn, copyright year (GitHub is in the hero only).
+5. **Beyond the code:** small heading plus a plain bulleted list (softball, baseball, Rapsodo pitching certificate); no cards or images, kept lighter than Projects and Experience. Static in `index.html`.
+6. **Footer / Contact:** email, LinkedIn, copyright year (GitHub is in the hero only).
 
 No Featured section for now (the `featured` field is kept in `projects.js` but not rendered). No Experiments section (`experiments` stays a valid track value).
 
@@ -59,6 +60,7 @@ Later (Phase 3, optional): a separate `/archive` page for past coursework, linke
   images/avatar.jpg  # resized, <= 800px tall
   images/projects/   # one screenshot/figure per project, named <project-id>.png/.jpg
   files/reports/     # PDFs, named <project-id>.pdf
+  files/certs/       # certificate PDFs (rapsodo.pdf)
   files/notebooks/   # HTML exports of notebooks, named <project-id>.html
   ROADMAP.md
   README.md
@@ -223,6 +225,7 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 - [ ] Write repo READMEs (what, why, how to use), then set `links.readme` to `<repo>#readme`: ML-MLB, Mean-Reversion, Fruit Freshness (overview), SigmaSpend (rewrite for the demo)
 
 ## 9. Decision log
+- 2026-12-12: New "Beyond the code" section directly under Experience (plain list, linked Rapsodo certificate in `files/certs/`); added to the nav because every other section is there.
 - 2026-12-12: Player Lookup card note now explains the missing active-player headshots (MLB lockout) instead of the wake-up time. Temporary.
 - 2026-12-12: Sports analytics track color softened to a muted baseball-seam red (`--red`, #c4625c).
 - 2026-12-12: GitHub link removed from the Contact section; email and LinkedIn only.

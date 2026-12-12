@@ -470,6 +470,32 @@ h4 {
   font-size: 0.92rem;
 }
 
+/* ----------------------------------------------------- beyond the code */
+/* Deliberately lighter than Projects and Experience: small heading, plain list. */
+.beyond-section {
+  padding-top: clamp(2rem, 4vw, 3rem);
+  padding-bottom: clamp(2rem, 4vw, 3rem);
+}
+
+.beyond-section > h2 {
+  margin-bottom: 1rem;
+  font-size: 1.4rem;
+}
+
+.beyond-list {
+  padding-left: 1.25rem;
+  margin: 0;
+  color: var(--muted);
+}
+
+.beyond-list li + li {
+  margin-top: 0.35rem;
+}
+
+.beyond-list a {
+  color: var(--green);
+}
+
 /* ------------------------------------------------------------ projects */
 .tracks {
   display: grid;
