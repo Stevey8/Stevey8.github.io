@@ -851,7 +851,18 @@ h4 {
     grid-column: 1 / -1;
   }
 
+  /* Resume, GitHub, LinkedIn share one row; the email gets its own. */
+  .intro-actions {
+    gap: 0.6rem 0.5rem;
+  }
+
   .intro-actions .button {
-    flex: 1 1 calc(50% - 0.75rem);
+    flex: 1 1 0;
+    padding-left: 0.6rem;
+    padding-right: 0.6rem;
+  }
+
+  .intro-actions .button[href^="mailto:"] {
+    flex-basis: 100%;
   }
 }

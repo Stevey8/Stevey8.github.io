@@ -31,7 +31,7 @@ Kanban board (status tracking): https://claude.ai/artifact/GYiRYndKwcNYVRb4vKpzZ
 ## 3. Site structure (single page)
 
 1. **Header:** name + nav (Projects, Experience, Education, Beyond the code, Resume, Contact), mobile menu. Resume links to `resume.pdf` (hidden only if `PROFILE.resume` is empty).
-2. **Hero:** photo, eyebrow ("Toronto · Open to data roles"), headline, short bio, skill chips, buttons: Resume, GitHub, LinkedIn, and the email address itself (a mailto link).
+2. **Hero:** photo, eyebrow ("Toronto · Open to data roles"), headline, short bio, skill chips, buttons: Resume, GitHub, LinkedIn, and the email address itself (a mailto link). On phones the first three share one row and the email sits on its own row.
 3. **Projects, by track** (each track: cards for `ready` projects, newest date first, then `wip` projects, plus a "Building next" line for `next` projects). Three side-by-side columns at 1200 px and wider; stacked below.
    - Sports analytics
    - Finance and quant
@@ -189,7 +189,7 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 **Education** (own section, same row layout as Experience: Degree · School · Dates, with coursework chips)
 
 1. **Master of Information** · University of Toronto · Sep 2024 to Oct 2026
-   - Coursework: Machine Learning · Deep Generative Models · Computer Vision · AI in Finance · Data Modeling & Database Design · Data Governance · MLOps · DevOps · Project Management
+   - Coursework: Machine Learning · Deep Generative Models · Computer Vision · AI in Finance · Data Modeling & Database Design · Data Governance · MLOps · Project Management
    - Note under the chips: Deep Generative Models: LLMs · Transformers · RAG · GANs · VAEs · Diffusion Models
 2. **Bachelor of Kinesiology** · University of British Columbia · Sep 2019 to May 2024
    - Coursework: Bayesian Modeling for Sensorimotor Learning · Neuroanatomy · Exercise Physiology · Injury Prevention

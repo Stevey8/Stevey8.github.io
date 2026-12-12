@@ -104,7 +104,6 @@ const EDUCATION = [
       "Data Modeling & Database Design",
       "Data Governance",
       "MLOps",
-      "DevOps",
       "Project Management",
     ],
     note: "Deep Generative Models: LLMs · Transformers · RAG · GANs · VAEs · Diffusion Models",
@@ -155,7 +154,7 @@ const PROJECTS = [
     team: true,
     summary:
       "Predicted MLB game outcomes from 7M+ Statcast pitches and 20k+ games, comparing logistic regression, SVM, XGBoost, and a neural network.",
-    tags: ["Statcast", "MLB API", "Logistic regression", "SVM", "XGBoost", "Neural network"],
+    tags: ["Statcast", "MLB API", "XGBoost", "SVM", "Logistic regression", "Neural network"],
     image: "", // TODO (optional): add a result figure at images/projects/ml-mlb.png
     links: {
       readme: "", // TODO: README is only a title; write it, then set to "https://github.com/Stevey8/ML-MLB-Win-Loss-Prediction#readme"
@@ -173,7 +172,7 @@ const PROJECTS = [
     date: "Apr 2024",
     summary:
       "Bayesian model of a batter's swing decision across the strike zone, combining pitch-type priors with observed trajectories.",
-    tags: ["Bayesian modeling", "Decision theory"],
+    tags: ["Bayesian modeling", "Sensorimotor learning", "NumPy", "Matplotlib", "Seaborn"],
     image: "", // TODO (optional): add a figure at images/projects/bayesball.png
     links: {
       readme: "https://github.com/Stevey8/Bayesball#readme",
@@ -206,7 +205,7 @@ const PROJECTS = [
     date: "Jul 2025",
     summary:
       "XGBoost model for swing-trade entries on OHLCV features; backtested across 50 tickers at a 1.66 Sharpe ratio and 66% win rate.",
-    tags: ["XGBoost", "Feature engineering", "Backtesting"],
+    tags: ["XGBoost", "scikit-learn", "Technical analysis", "Backtesting"],
     image: "", // TODO (optional): add a figure at images/projects/mean-reversion.png
     links: {
       readme: "", // TODO: README is only a title; write it, then set to "https://github.com/Stevey8/mean-reversion#readme"
