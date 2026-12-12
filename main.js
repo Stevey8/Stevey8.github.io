@@ -175,42 +175,62 @@
     }
   }
 
+  // One row of Experience or Education: bold title and place, quiet details
+  // (location, dates), then chips and an optional small note.
+  function timelineRow(row) {
+    const meta = [];
+    row.details.forEach(function (detail) {
+      // Location and dates never break internally (e.g. "Mar / 2026").
+      meta.push(" · ", el("span", { className: "nowrap", text: detail }));
+    });
+    return el("li", { className: "experience-row" }, [
+      el("h3", { className: "experience-line" }, [
+        el("span", { className: "experience-role", text: row.title }),
+        " · " + row.place,
+        el("span", { className: "experience-meta" }, meta),
+      ]),
+      row.chips && row.chips.length
+        ? el(
+            "ul",
+            { className: "experience-skills", "aria-label": row.chipsLabel },
+            row.chips.map(function (chip) {
+              return el("li", { text: chip });
+            })
+          )
+        : null,
+      row.note ? el("p", { className: "experience-note", text: row.note }) : null,
+    ]);
+  }
+
   function renderExperience() {
     const list = document.getElementById("experience-list");
-    // One line per role (Role · Org · Location · Dates), then skill chips.
     EXPERIENCE.forEach(function (job) {
       list.appendChild(
-        el("li", { className: "experience-row" }, [
-          el("h3", { className: "experience-line" }, [
-            el("span", { className: "experience-role", text: job.role }),
-            " · " + job.org,
-            // Location and dates never break internally (e.g. "Mar / 2026").
-            el("span", { className: "experience-meta" }, [
-              " · ",
-              el("span", { className: "nowrap", text: job.location }),
-              " · ",
-              el("span", { className: "nowrap", text: job.dates }),
-            ]),
-          ]),
-          job.skills && job.skills.length
-            ? el(
-                "ul",
-                { className: "experience-skills", "aria-label": "Skills" },
-                job.skills.map(function (skill) {
-                  return el("li", { text: skill });
-                })
-              )
-            : null,
-        ])
+        timelineRow({
+          title: job.role,
+          place: job.org,
+          details: [job.location, job.dates],
+          chips: job.skills,
+          chipsLabel: "Skills",
+        })
       );
     });
+  }
 
-    const edu = document.getElementById("education-line");
-    edu.textContent =
-      "Education: " +
-      EDUCATION.map(function (e) {
-        return e.school + ", " + e.degree + " (" + e.dates + ")";
-      }).join("; ");
+  function renderEducation() {
+    const list = document.getElementById("education-list");
+    EDUCATION.forEach(function (item) {
+      list.appendChild(
+        timelineRow({
+          title: item.degree,
+          place: item.school,
+          details: [item.dates],
+          chips: item.coursework,
+          chipsLabel: "Coursework",
+          note: item.note,
+        })
+      );
+    });
   }
 
   function projectCard(project) {
@@ -375,6 +395,7 @@
   renderPreviewBanner();
   renderProfileLinks();
   renderExperience();
+  renderEducation();
   renderTracks();
   initNav();
   initTrackScroll();

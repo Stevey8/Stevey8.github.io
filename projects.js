@@ -90,9 +90,36 @@ const EXPERIENCE = [
   },
 ];
 
+// Newest first. Same row layout as EXPERIENCE; chips are coursework.
 const EDUCATION = [
-  { school: "University of Toronto", degree: "Master of Information", dates: "2024 to 2026" },
-  { school: "University of British Columbia", degree: "Bachelor of Kinesiology", dates: "2019 to 2024" },
+  {
+    degree: "Master of Information",
+    school: "University of Toronto",
+    dates: "Sep 2024 to Oct 2026",
+    coursework: [
+      "Machine Learning",
+      "Deep Generative Models",
+      "Computer Vision",
+      "AI in Finance",
+      "Data Modeling & Database Design",
+      "Data Governance",
+      "MLOps",
+      "DevOps",
+      "Project Management",
+    ],
+    note: "Deep Generative Models covered LLMs, transformers, RAG, GANs, VAEs, and diffusion models.",
+  },
+  {
+    degree: "Bachelor of Kinesiology",
+    school: "University of British Columbia",
+    dates: "Sep 2019 to May 2024",
+    coursework: [
+      "Bayesian Modeling for Sensorimotor Learning",
+      "Neuroanatomy",
+      "Exercise Physiology",
+      "Injury Prevention",
+    ],
+  },
 ];
 
 const PROJECTS = [

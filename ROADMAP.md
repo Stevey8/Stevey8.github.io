@@ -30,15 +30,16 @@ Kanban board (status tracking): https://claude.ai/artifact/GYiRYndKwcNYVRb4vKpzZ
 
 ## 3. Site structure (single page)
 
-1. **Header:** name + nav (Projects, Experience, Beyond the code, Resume, Contact), mobile menu. Resume links to `resume.pdf` (hidden only if `PROFILE.resume` is empty).
+1. **Header:** name + nav (Projects, Experience, Education, Beyond the code, Resume, Contact), mobile menu. Resume links to `resume.pdf` (hidden only if `PROFILE.resume` is empty).
 2. **Hero:** photo, eyebrow ("Toronto · Open to data roles"), headline, short bio, skill chips, buttons: Resume, GitHub, LinkedIn, and the email address itself (a mailto link).
 3. **Projects, by track** (each track: cards for `ready` projects, newest date first, then `wip` projects, plus a "Building next" line for `next` projects). Three side-by-side columns at 1200 px and wider; stacked below.
    - Sports analytics
    - Finance and quant
    - Deep learning and computer vision
-4. **Experience:** compact list, one line per role (Role · Organization · Location · Dates) plus small skill chips; education line at the bottom (see section 6).
-5. **Beyond the code:** small heading plus a plain bulleted list (softball, baseball, Rapsodo pitching certificate); no cards or images, kept lighter than Projects and Experience. Static in `index.html`.
-6. **Footer / Contact:** email, LinkedIn, copyright year (GitHub is in the hero only).
+4. **Experience:** compact list, one line per role (Role · Organization · Location · Dates) plus small skill chips (see section 6).
+5. **Education:** same row layout as Experience (Degree · School · Dates) with coursework chips (see section 6).
+6. **Beyond the code:** small heading plus a plain bulleted list (softball, baseball, Rapsodo pitching certificate); no cards or images, kept lighter than Projects and Experience. Static in `index.html`.
+7. **Footer / Contact:** email, LinkedIn, copyright year (GitHub is in the hero only).
 
 No Featured section for now (the `featured` field is kept in `projects.js` but not rendered). No Experiments section (`experiments` stays a valid track value).
 
@@ -171,7 +172,7 @@ Status values: `ready` (card on site), `wip` (a real component is done; card wit
 
 **MNIST walkthrough**: dropped from the main site. May go in the `/archive` coursework page later.
 
-## 6. Experience entries
+## 6. Experience and education entries
 
 Newest first. On the site each role is one line (Role · Organization · Location · Dates) plus skill chips; no description sentences.
 
@@ -185,7 +186,13 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 4. **Teaching Assistant and Material Translator** · CodingBar (Airabbi Inc.) · Taipei, Taiwan · May 2020 to Aug 2020
    - Skills: Teaching · Translation (Mandarin → English)
 
-**Education** (small line at the bottom of Experience): University of Toronto, Master of Information (2024 to 2026); University of British Columbia, Bachelor of Kinesiology (2019 to 2024).
+**Education** (own section, same row layout as Experience: Degree · School · Dates, with coursework chips)
+
+1. **Master of Information** · University of Toronto · Sep 2024 to Oct 2026
+   - Coursework: Machine Learning · Deep Generative Models · Computer Vision · AI in Finance · Data Modeling & Database Design · Data Governance · MLOps · DevOps · Project Management
+   - Note under the chips: Deep Generative Models covered LLMs, transformers, RAG, GANs, VAEs, and diffusion models.
+2. **Bachelor of Kinesiology** · University of British Columbia · Sep 2019 to May 2024
+   - Coursework: Bayesian Modeling for Sensorimotor Learning · Neuroanatomy · Exercise Physiology · Injury Prevention
 
 ## 7. Phases
 
@@ -225,6 +232,7 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 - [ ] Write repo READMEs (what, why, how to use), then set `links.readme` to `<repo>#readme`: ML-MLB, Mean-Reversion, Fruit Freshness (overview), SigmaSpend (rewrite for the demo)
 
 ## 9. Decision log
+- 2026-12-12: Education is its own section between Experience and Beyond the code, with coursework chips; replaces the one-line education text and joins the nav.
 - 2026-12-12: New "Beyond the code" section directly under Experience (plain list, linked Rapsodo certificate in `files/certs/`); added to the nav because every other section is there.
 - 2026-12-12: Player Lookup card note now explains the missing active-player headshots (MLB lockout) instead of the wake-up time. Temporary.
 - 2026-12-12: Sports analytics track color softened to a muted baseball-seam red (`--red`, #c4625c).
