@@ -49,13 +49,12 @@ const EXPERIENCE = [
     location: "Remote (U.S.)",
     dates: "May 2026 to Aug 2026",
     skills: [
-      "Arsenal Analyzer: unsupervised clustering (GMM)",
+      "Python",
       "SQL (AWS Athena, PostgreSQL)",
+      "Unsupervised clustering (GMM)",
       "Data pipelines",
-      "Data quality checks",
-      "Python automation",
+      "Data QA",
       "Code review",
-      "AI-assisted development",
     ],
   },
   {
@@ -65,8 +64,7 @@ const EXPERIENCE = [
     dates: "Feb 2026 to Mar 2026",
     skills: [
       "English–Mandarin communication",
-      "Rapsodo data collection",
-      "Translating technical feedback",
+      "Technical & performance feedback translation",
       "Cross-cultural teamwork",
     ],
   },
@@ -75,7 +73,12 @@ const EXPERIENCE = [
     org: "UBC Active Kids",
     location: "Vancouver, BC",
     dates: "Sep 2021 to Apr 2023",
-    skills: ["Leading groups of up to 20", "Program design", "Parent communication", "Conflict resolution"],
+    skills: [
+      "Pedagogy", 
+      "Leadership", 
+      "Communication", 
+      "Conflict resolution"
+    ],
   },
   {
     role: "Teaching Assistant and Material Translator",
@@ -83,9 +86,8 @@ const EXPERIENCE = [
     location: "Taipei, Taiwan",
     dates: "May 2020 to Aug 2020",
     skills: [
-      "Teaching programming fundamentals",
-      "Python curriculum translation (Mandarin → English)",
-      "Explaining technical ideas simply",
+      "Programming fundamentals teaching",
+      "Curriculum translation (Mandarin → English)"
     ],
   },
 ];
@@ -108,7 +110,8 @@ const PROJECTS = [
     summary:
       "Looks up any MLB player by name or MLBAM ID in one query, with name disambiguation, via web UI, CLI, and JSON API.",
     tags: ["Docker", "Render", "pytest", "GitHub Actions CI", "Umami analytics"],
-    note: "Free hosting: the demo may take about 30 seconds to wake up on first load.",
+    // Temporary: remove when the MLB lockout (began 2026-12-02) ends and headshots return.
+    note: "MLB has taken down active players' headshots during the current lockout, so the demo shows a placeholder image for them.",
     image: "", // TODO: upload screenshot to images/projects/mlb-player-lookup.png
     links: {
       demo: "https://mlb-player-lookup.onrender.com",

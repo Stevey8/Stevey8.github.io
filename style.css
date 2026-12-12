@@ -11,7 +11,7 @@
   --coral-text: #b4472d; /* coral darkened for small text (WCAG AA on white) */
   --yellow: #f3c64e;
   --blue: #2d6f91;
-  --red: #b94335;
+  --red: #c4625c; /* muted baseball-seam red (Sports analytics track) */
   --shadow: 0 18px 50px rgba(30, 37, 40, 0.12);
   --pad-x: clamp(1rem, 4vw, 4rem);
 }

@@ -163,7 +163,7 @@
       navResume.remove();
     }
 
-    // Contact block in the footer.
+    // Contact block in the footer: email and LinkedIn only (GitHub is in the hero).
     const contact = document.getElementById("contact-links");
     if (PROFILE.email) {
       contact.appendChild(el("a", { href: "mailto:" + PROFILE.email, text: PROFILE.email }));
@@ -171,11 +171,6 @@
     if (PROFILE.linkedin) {
       contact.appendChild(
         el("a", { href: PROFILE.linkedin, target: "_blank", rel: "noopener noreferrer", text: "LinkedIn" })
-      );
-    }
-    if (PROFILE.github) {
-      contact.appendChild(
-        el("a", { href: PROFILE.github, target: "_blank", rel: "noopener noreferrer", text: "GitHub" })
       );
     }
   }

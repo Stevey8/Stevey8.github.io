@@ -20,7 +20,7 @@ Kanban board (status tracking): https://claude.ai/artifact/GYiRYndKwcNYVRb4vKpzZ
 
 - **Name:** Hung-Yi (Steven) Tsai
 - **Headline:** Data scientist building models, pipelines, and tools, from sports to finance.
-- **Short bio (2 sentences max):** Master of Information graduate from University of Toronto with a Bachelor of Kinesiology from University of British Columbia. Most recently interned as an Operations Engineer at Prep Baseball, building ML models, production data pipelines, and data-quality systems.
+- **Short bio (2 sentences max):** Master of Information graduate from University of Toronto, with a Bachelor of Kinesiology from University of British Columbia. Most recently interned as an Operations Engineer at Prep Baseball, building ML models, production data pipelines, and data-quality systems.
 - **Contact (public):**
   - Email: hy.steven.tsai@gmail.com
   - LinkedIn: https://www.linkedin.com/in/hysteventsai/
@@ -37,7 +37,7 @@ Kanban board (status tracking): https://claude.ai/artifact/GYiRYndKwcNYVRb4vKpzZ
    - Finance and quant
    - Deep learning and computer vision
 4. **Experience:** compact list, one line per role (Role · Organization · Location · Dates) plus small skill chips; education line at the bottom (see section 6).
-5. **Footer / Contact:** email, LinkedIn, GitHub, copyright year.
+5. **Footer / Contact:** email, LinkedIn, copyright year (GitHub is in the hero only).
 
 No Featured section for now (the `featured` field is kept in `projects.js` but not rendered). No Experiments section (`experiments` stays a valid track value).
 
@@ -65,7 +65,7 @@ Later (Phase 3, optional): a separate `/archive` page for past coursework, linke
   ```
 - **File names:** lowercase, hyphens, no spaces. GitHub Pages is case-sensitive; macOS is not.
 - **Data, not markup:** every project and experience entry lives in `projects.js` as a plain global (no `fetch`, no ES modules, so it also works when opened directly).
-- **Cache busting:** `style.css`, `projects.js`, and `main.js` load with `?v=YYYYMMDD` in `index.html`; bump the date when they change.
+- **Cache busting:** `style.css`, `projects.js`, and `main.js` load with `?v=YYYYMMDD` in `index.html`; bump the date when they change (add a letter for a second push on the same day, e.g. `20261212b`).
 - **Missing links/files:** an empty string means "not ready".
   - Public view: the button or image is simply not rendered.
   - Preview view: open the site with `?preview` (e.g. `http://127.0.0.1:5500/?preview`) to show every missing item as a dashed "missing: report" chip, so Steven can see what still needs uploading.
@@ -88,7 +88,8 @@ Status values: `ready` (card on site), `wip` (a real component is done; card wit
 - Summary: Looks up any MLB player by name or MLBAM ID in one query, with name disambiguation, via web UI, CLI, and JSON API.
 - Longer pitch (for a project page): turns up to 10 minutes of manual Statcast and API cross-referencing into a single query.
 - Highlights: Docker, Render, pytest + GitHub Actions CI, Umami analytics.
-- Note: free Render instances sleep; first load can take ~30 s. Mention this near the "Demo" button.
+- Card note (temporary): MLB has taken down active players' headshots during the current lockout, so the demo shows a placeholder image for them. Remove it when the lockout ends.
+- Free Render instances sleep; first load can take ~30 s (not mentioned on the card).
 - Pending: screenshot at `images/projects/mlb-player-lookup.png`.
 
 **ML-MLB: Win/Loss Prediction of an MLB Game** (`ml-mlb`): `ready`
@@ -173,14 +174,14 @@ Status values: `ready` (card on site), `wip` (a real component is done; card wit
 Newest first. On the site each role is one line (Role · Organization · Location · Dates) plus skill chips; no description sentences.
 
 1. **Operations Engineering Intern** · Prep Baseball · Remote (U.S.) · May 2026 to Aug 2026
-   - Skills: Arsenal Analyzer: unsupervised clustering (GMM) · SQL (AWS Athena, PostgreSQL) · Data pipelines · Data quality checks · Python automation · Code review · AI-assisted development
+   - Skills: Python · SQL (AWS Athena, PostgreSQL) · Unsupervised clustering (GMM) · Data pipelines · Data QA · Code review
    - High-level description only: no company code or data, EDA notebooks, demos, or screenshots. Project names such as Arsenal Analyzer are fine to mention.
 2. **Player and Coach Liaison** · TSG Hawks (CPBL) · Kaohsiung, Taiwan · Feb 2026 to Mar 2026
-   - Skills: English–Mandarin communication · Rapsodo data collection · Translating technical feedback · Cross-cultural teamwork
+   - Skills: English–Mandarin communication · Technical & performance feedback translation · Cross-cultural teamwork
 3. **Basketball Instructor** · UBC Active Kids · Vancouver, BC · Sep 2021 to Apr 2023
-   - Skills: Leading groups of up to 20 · Program design · Parent communication · Conflict resolution
+   - Skills: Pedagogy · Leadership · Communication · Conflict resolution
 4. **Teaching Assistant and Material Translator** · CodingBar (Airabbi Inc.) · Taipei, Taiwan · May 2020 to Aug 2020
-   - Skills: Teaching programming fundamentals · Python curriculum translation (Mandarin → English) · Explaining technical ideas simply
+   - Skills: Programming fundamentals teaching · Curriculum translation (Mandarin → English)
 
 **Education** (small line at the bottom of Experience): University of Toronto, Master of Information (2024 to 2026); University of British Columbia, Bachelor of Kinesiology (2019 to 2024).
 
@@ -213,6 +214,7 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 - [x] ML-MLB report, re-exported without emails -> `files/reports/ml-mlb.pdf` (2026-12-09)
 - [x] Fruit Freshness report, re-exported without student numbers or emails -> `files/reports/fruit-freshness.pdf` (2026-12-09)
 - [ ] (Deferred) Cleaned mean-reversion notebook -> `files/notebooks/mean-reversion.html`
+- [ ] When the MLB lockout ends: remove the headshot note from the Player Lookup card
 - [ ] Player Lookup screenshot -> `images/projects/mlb-player-lookup.png`
 - [ ] (Optional) one figure per ready project -> `images/projects/<project-id>.png`
 - [x] TFSA Planner: deployed to Streamlit Community Cloud; card is `ready`
@@ -221,13 +223,16 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 - [ ] Write repo READMEs (what, why, how to use), then set `links.readme` to `<repo>#readme`: ML-MLB, Mean-Reversion, Fruit Freshness (overview), SigmaSpend (rewrite for the demo)
 
 ## 9. Decision log
+- 2026-12-12: Player Lookup card note now explains the missing active-player headshots (MLB lockout) instead of the wake-up time. Temporary.
+- 2026-12-12: Sports analytics track color softened to a muted baseball-seam red (`--red`, #c4625c).
+- 2026-12-12: GitHub link removed from the Contact section; email and LinkedIn only.
 - 2026-12-12: A project may show as an In progress card when a real component is done. SigmaSpend qualifies (classification model done, UI not built); its card says so and has no links.
 - 2026-12-12: Prep Baseball work is described at a high level only: no EDA notebooks, demos, or screenshots. Arsenal Analyzer is a project name and fine to mention.
 - 2026-12-12: TFSA Planner uses historical prices only, no live market data.
 - 2026-12-12: Blackjack is a one-line "Building next" mention only.
 - 2026-12-12: Positioning reworded from "baseball to finance" to "sports to finance" (headline, meta description, og/twitter descriptions).
 - 2026-12-12: Bio reworded: schools spelled out, "ML models" added to the Prep Baseball work.
-- 2026-12-12: Prep Baseball entry gains the chip "Arsenal Analyzer: unsupervised clustering (GMM)" to support the "ML models" claim; the resume already describes it.
+- 2026-12-12: Experience chips shortened for all four roles; Prep Baseball keeps "Unsupervised clustering (GMM)" to support the "ML models" claim, and the resume has the detail.
 - 2026-12-12: `projects.js` gets a `?v=` cache-busting string like `style.css` and `main.js`.
 - 2026-12-12: ROADMAP brought in line with the current site (sections 2 to 6).
 - 2026-12-12: SigmaSpend card shows no Code button; `links.code` removed until the repo README and contents match the demo.
