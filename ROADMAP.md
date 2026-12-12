@@ -14,25 +14,25 @@ Kanban board (status tracking): https://claude.ai/artifact/GYiRYndKwcNYVRb4vKpzZ
 - **Principles:**
   - Show only real work. No placeholder projects, no stock photos, no claims the projects can't back up.
   - Content over design. Simple and clean beats clever.
-  - Ship what is ready. Unfinished work appears as a one-line "Building next" list, never as an empty card.
+  - Ship what is ready. Unfinished work may show as an `In progress` card once a real component is done, and the card says what is done and what is not. Everything else is a one-line "Building next" mention.
 
 ## 2. Positioning
 
 - **Name:** Hung-Yi (Steven) Tsai
-- **Headline:** Data scientist building models, pipelines, and tools, from baseball to finance.
-- **Short bio (2 sentences max):** Master of Information graduate (University of Toronto, specializing in data science) with a Bachelor of Kinesiology from UBC. Most recently an Operations Engineering Intern at Prep Baseball, building production data pipelines and data-quality systems.
+- **Headline:** Data scientist building models, pipelines, and tools, from sports to finance.
+- **Short bio (2 sentences max):** Master of Information graduate from University of Toronto with a Bachelor of Kinesiology from University of British Columbia. Most recently interned as an Operations Engineer at Prep Baseball, building ML models, production data pipelines, and data-quality systems.
 - **Contact (public):**
   - Email: hy.steven.tsai@gmail.com
   - LinkedIn: https://www.linkedin.com/in/hysteventsai/
   - GitHub: https://github.com/Stevey8
 - **Never publish:** phone number, home address, company code or internal data.
-- **Skill chips:** Python, SQL, AWS (Athena), PostgreSQL, Docker, scikit-learn, XGBoost, PyTorch, Git
+- **Skill chips:** Python, SQL/PostgreSQL, AWS, scikit-learn, PyTorch, Docker, Git
 
 ## 3. Site structure (single page)
 
-1. **Header:** name + nav (Projects, Experience, Resume, Contact), mobile menu. Resume stays hidden until `resume.pdf` exists.
-2. **Hero:** photo, eyebrow ("Toronto · Open to data roles"), headline, short bio, skill chips, buttons: Resume, GitHub, LinkedIn, Email.
-3. **Projects, by track** (each track: cards for `ready` then `wip` projects, plus a "Building next" line for `next` projects). Three side-by-side columns at 1200 px and wider; stacked below.
+1. **Header:** name + nav (Projects, Experience, Resume, Contact), mobile menu. Resume links to `resume.pdf` (hidden only if `PROFILE.resume` is empty).
+2. **Hero:** photo, eyebrow ("Toronto · Open to data roles"), headline, short bio, skill chips, buttons: Resume, GitHub, LinkedIn, and the email address itself (a mailto link).
+3. **Projects, by track** (each track: cards for `ready` projects, newest date first, then `wip` projects, plus a "Building next" line for `next` projects). Three side-by-side columns at 1200 px and wider; stacked below.
    - Sports analytics
    - Finance and quant
    - Deep learning and computer vision
@@ -65,6 +65,7 @@ Later (Phase 3, optional): a separate `/archive` page for past coursework, linke
   ```
 - **File names:** lowercase, hyphens, no spaces. GitHub Pages is case-sensitive; macOS is not.
 - **Data, not markup:** every project and experience entry lives in `projects.js` as a plain global (no `fetch`, no ES modules, so it also works when opened directly).
+- **Cache busting:** `style.css`, `projects.js`, and `main.js` load with `?v=YYYYMMDD` in `index.html`; bump the date when they change.
 - **Missing links/files:** an empty string means "not ready".
   - Public view: the button or image is simply not rendered.
   - Preview view: open the site with `?preview` (e.g. `http://127.0.0.1:5500/?preview`) to show every missing item as a dashed "missing: report" chip, so Steven can see what still needs uploading.
@@ -75,7 +76,7 @@ Later (Phase 3, optional): a separate `/archive` page for past coursework, linke
 
 ## 5. Project inventory and briefs
 
-Status values: `ready` (card on site), `wip` (card with an `In progress` badge, shown after `ready` cards), `next` (listed under "Building next"), `later` (not on site yet), `archived` (kept out).
+Status values: `ready` (card on site), `wip` (a real component is done; card with an `In progress` badge, shown after `ready` cards), `next` (listed under "Building next"), `later` (not on site yet), `archived` (kept out).
 
 ### Sports analytics
 
@@ -121,25 +122,23 @@ Status values: `ready` (card on site), `wip` (card with an `In progress` badge, 
 - Summary: XGBoost model for swing-trade entries on OHLCV features; backtested across 50 tickers at a 1.66 Sharpe ratio and 66% win rate.
 - Always describe performance as backtested.
 
-**TFSA Planner** (`tfsa-planner`): `ready`, badge Live tool
-- Code: https://github.com/Stevey8/tfsa-planner. Stack: Streamlit, pandas, Plotly; 83 pytest tests and GitHub Actions CI. Price data bundled for SPY, QQQ, NVDA, XIU.TO, RY.TO (other tickers fall back to live Yahoo Finance, which often rate-limits cloud servers).
+**TFSA Planner** (`tfsa-planner`): `ready`
+- Badge: Live tool. Date: Dec 2026.
+- Code: https://github.com/Stevey8/tfsa-planner. Stack: Streamlit, pandas, Plotly; 83 pytest tests and GitHub Actions CI. Historical prices only, no live market data: bundled for SPY, QQQ, NVDA, XIU.TO, RY.TO; price history for other tickers is downloaded from Yahoo Finance, which often rate-limits cloud servers.
 - Demo: https://tfsa-planner.streamlit.app (Streamlit Community Cloud). Card note explains the wake-up button.
 - README: linked. Covers modes, assumptions, price data and privacy; still worth adding a short "why" and a demo link at the top.
 - Summary: Replays a Canadian TFSA: invest each year's contribution room in one ticker from the year you became eligible, then measure what starting late costs.
 - Tags: Python, Streamlit, pandas, Plotly, pytest, GitHub Actions CI.
-- Badge `Live tool` is preset; it shows once `status` becomes `ready` with the demo URL.
 - Brief:
   - Goal: a small, genuinely useful tool for Canadians planning TFSA contributions.
-  - In scope: define the core question it answers (e.g. contribution room over time, projected balance under contribution/return scenarios), clean inputs with sensible defaults, one clear output chart, a short "how to use" note, input validation.
   - Out of scope: accounts, saving data, live market data, tax advice.
-  - Deploy: Streamlit Community Cloud (keeps Python, free; app sleeps when idle).
-  - Done when: deployed with a public URL, README explains purpose + assumptions, card switched from `wip` to `ready` with badge `Live tool` (or `Prototype` if still rough).
 
-**SigmaSpend: NLP Expense Categorizer** (`sigma-spend`): `wip`, shown as an In progress card (Phase 2, second)
-- Code: https://github.com/Stevey8/sigma-spend
+**SigmaSpend: NLP Expense Categorizer** (`sigma-spend`): `wip`, shown as an In progress card with no links (Phase 2, second)
+- Status: the classification model (fine-tuned SBERT embeddings + logistic regression) is done; Bayesian updating is a notebook prototype; the UI is not built.
+- Code: https://github.com/Stevey8/sigma-spend (not linked on the card: `links.code` is removed until the repo README and contents match the demo)
 - Demo: pending (live demo URL).
 - README: pending (current README describes the full app; rewrite for the one-page demo).
-- Summary (draft): Classifies free-text transactions (e.g. "Loblaws" → groceries) using SBERT embeddings and a Bayesian Dirichlet prior that adapts to each user's corrections.
+- Summary (draft): Fine-tuned SBERT, a BERT-based language model, that sorts free-text transactions into spending categories (e.g. "Loblaws" → groceries), with a Bayesian (Dirichlet prior) prototype for learning from user corrections. The classification model is done; the UI is not built yet.
 - Tags: NLP, SBERT, Bayesian inference.
 - Brief (keep it small):
   - Goal: a one-page demo of the categorization model, not the full app.
@@ -148,10 +147,8 @@ Status values: `ready` (card on site), `wip` (card with an `In progress` badge, 
   - Open decision: hosting. Either a small backend (Render, like Player Lookup) or a small embedding model running in the browser. Decide at scoping.
   - Done when: live demo URL, README, card switched from `wip` to `ready` with badge `Live tool`.
 
-**Blackjack odds simulator (Monte Carlo / MCMC)** (`blackjack`): `next` (Phase 2, third)
-- Listed in Finance's "Building next" line (moved from Experiments on 2026-12-02).
-- Local repo `blackjack calculator` (not public yet; no links on the site). Stats / MCMC focus.
-- Brief: TBD. Done when: public repo and a short write-up of the method; then promote to a `wip` or `ready` card.
+**Blackjack odds simulator (Monte Carlo / MCMC)** (`blackjack`): `next`
+- One-line mention in Finance's "Building next" line only.
 
 **Trading strategy v2** (`trading-v2`): `later`
 - Rework or refine the mean-reversion strategy (related repo: `ml-trading-2026`). Large effort; keep open, no date.
@@ -176,8 +173,8 @@ Status values: `ready` (card on site), `wip` (card with an `In progress` badge, 
 Newest first. On the site each role is one line (Role · Organization · Location · Dates) plus skill chips; no description sentences.
 
 1. **Operations Engineering Intern** · Prep Baseball · Remote (U.S.) · May 2026 to Aug 2026
-   - Skills: SQL (AWS Athena, PostgreSQL) · Data pipelines · Data quality checks · Python automation · Code review · AI-assisted development
-   - No company code or data on the site. Case study page only after checking offboarding terms (Phase 3).
+   - Skills: Arsenal Analyzer: unsupervised clustering (GMM) · SQL (AWS Athena, PostgreSQL) · Data pipelines · Data quality checks · Python automation · Code review · AI-assisted development
+   - High-level description only: no company code or data, EDA notebooks, demos, or screenshots. Project names such as Arsenal Analyzer are fine to mention.
 2. **Player and Coach Liaison** · TSG Hawks (CPBL) · Kaohsiung, Taiwan · Feb 2026 to Mar 2026
    - Skills: English–Mandarin communication · Rapsodo data collection · Translating technical feedback · Cross-cultural teamwork
 3. **Basketball Instructor** · UBC Active Kids · Vancouver, BC · Sep 2021 to Apr 2023
@@ -202,12 +199,11 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 
 **Phase 2: Tools**
 1. ~~TFSA Planner: define purpose, polish, deploy, switch card from In progress to ready.~~ Done 2026-12-10.
-2. SigmaSpend demo: scope, build, deploy, switch card from In progress to ready.
-3. Blackjack odds simulator: finish, publish, promote from Finance's "Building next" line to a card.
+2. SigmaSpend demo: build the UI around the finished model, deploy, switch card from In progress to ready.
 
 **Phase 3: Content and new projects**
 - Project pages for ML-MLB, Fruit Freshness, Mean-Reversion (problem, data, approach, one result figure, links).
-- Prep Baseball case study (after checking terms).
+- Prep Baseball write-up (high-level description only, see section 6).
 - Pitcher Bayesian model, new DL/CV project, trading strategy v2.
 - Optional `/archive` coursework page.
 
@@ -219,17 +215,29 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 - [ ] (Deferred) Cleaned mean-reversion notebook -> `files/notebooks/mean-reversion.html`
 - [ ] Player Lookup screenshot -> `images/projects/mlb-player-lookup.png`
 - [ ] (Optional) one figure per ready project -> `images/projects/<project-id>.png`
-- [ ] Check Prep Baseball offboarding terms before any case study
 - [x] TFSA Planner: deployed to Streamlit Community Cloud; card is `ready`
 - [ ] SigmaSpend: live demo URL -> `links.demo`
+- [ ] SigmaSpend: restore links.code once the repo README and contents match the demo
 - [ ] Write repo READMEs (what, why, how to use), then set `links.readme` to `<repo>#readme`: ML-MLB, Mean-Reversion, Fruit Freshness (overview), SigmaSpend (rewrite for the demo)
 
 ## 9. Decision log
+- 2026-12-12: A project may show as an In progress card when a real component is done. SigmaSpend qualifies (classification model done, UI not built); its card says so and has no links.
+- 2026-12-12: Prep Baseball work is described at a high level only: no EDA notebooks, demos, or screenshots. Arsenal Analyzer is a project name and fine to mention.
+- 2026-12-12: TFSA Planner uses historical prices only, no live market data.
+- 2026-12-12: Blackjack is a one-line "Building next" mention only.
+- 2026-12-12: Positioning reworded from "baseball to finance" to "sports to finance" (headline, meta description, og/twitter descriptions).
+- 2026-12-12: Bio reworded: schools spelled out, "ML models" added to the Prep Baseball work.
+- 2026-12-12: Prep Baseball entry gains the chip "Arsenal Analyzer: unsupervised clustering (GMM)" to support the "ML models" claim; the resume already describes it.
+- 2026-12-12: `projects.js` gets a `?v=` cache-busting string like `style.css` and `main.js`.
+- 2026-12-12: ROADMAP brought in line with the current site (sections 2 to 6).
+- 2026-12-12: SigmaSpend card shows no Code button; `links.code` removed until the repo README and contents match the demo.
+- 2026-12-12: Hero Email button shows the address itself instead of "Email", matching the footer.
+- 2026-12-12: Hero skill chips trimmed and reordered: Python, SQL/PostgreSQL, AWS, scikit-learn, PyTorch, Docker, Git (Athena and XGBoost dropped, SQL and PostgreSQL merged).
 - 2026-12-10: TFSA Planner demo live on Streamlit Community Cloud; card switched from In progress to ready, badge Live tool.
 - 2026-12-10: TFSA Planner card rewritten from the real app (Baseline, late start, compare); README linked. Demo stays on Streamlit Community Cloud: visitors only click a link, nothing to install. Browser-only hosting (stlite on GitHub Pages, no sleep) kept as a later option.
 
 - 2026-12-01: Rebuild the existing template; keep plain HTML/CSS/JS on GitHub Pages.
-- 2026-12-01: Three tracks (sports, finance, DL/CV) + Experiments line; unfinished work shown as "Building next" text, not cards.
+- 2026-12-01: Three tracks (sports, finance, DL/CV).
 - 2026-12-01: MNIST kept off the main site; coursework archive is optional and footer-only.
 - 2026-12-01: SigmaSpend becomes a one-page model demo, not the full app.
 - 2026-12-01: TFSA Planner stays on Streamlit, deployed to Streamlit Community Cloud.
@@ -237,7 +245,6 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 - 2026-12-02: Headline broadened to cover DS, DE, and DA roles.
 - 2026-12-02: Hero text (name, headline, bio, skill chips) stays static in `index.html` so it shows without JS and for crawlers; `projects.js` holds links, experience, education, and projects.
 - 2026-12-02: In `projects.js`, a project lists only the link keys that apply; `""` = pending (shown in `?preview`), absent = not expected. Optional figures are `image: ""`, so they show as missing in preview too.
-- 2026-12-02: Nav "Resume" link and hero Resume button stay hidden until `resume.pdf` exists.
 - 2026-12-02: `dlcv-next` shows publicly as "Pose estimation on pitching and swing video (exploring)" instead of "New DL/CV project". Revisit if the idea changes.
 - 2026-12-02: Small coral text uses a darker `--coral-text` (#b4472d) for WCAG AA contrast; `--coral` itself unchanged.
 - 2026-12-02: `.gitignore` now ignores only OS/editor clutter (`.DS_Store`, `.vscode/`); `images/` and `files/` are tracked.
@@ -246,7 +253,7 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 - 2026-12-02: Projects moved above Experience (page order: Hero, Projects, Experience, Contact; nav follows).
 - 2026-12-02: Experience made skills-focused: one line per role plus skill chips, no descriptions; added UBC Active Kids and CodingBar.
 - 2026-12-02: Blackjack moved from Experiments to Finance ("Building next"); Experiments section removed.
-- 2026-12-02: TFSA Planner and SigmaSpend shown as In progress cards (new `wip` status) instead of "Building next" text.
+- 2026-12-02: New `wip` status: In progress cards, shown after `ready` cards.
 - 2026-12-02: Three-column track layout starts at 1200 px (was 1024 px); columns were too narrow at 1024.
 - 2026-12-09: "Try it" button renamed "Demo".
 - 2026-12-09: New README button (`links.readme`) pointing to the repo README, so visitors who don't code get the motivation and how-to without browsing a repo. Linked only when the README is written for that purpose; one source of truth (the repo), no duplicate pages on this site.

@@ -49,6 +49,7 @@ const EXPERIENCE = [
     location: "Remote (U.S.)",
     dates: "May 2026 to Aug 2026",
     skills: [
+      "Arsenal Analyzer: unsupervised clustering (GMM)",
       "SQL (AWS Athena, PostgreSQL)",
       "Data pipelines",
       "Data quality checks",
@@ -210,12 +211,12 @@ const PROJECTS = [
     featured: false,
     // Draft copy; Steven will refine.
     summary:
-      'Classifies free-text transactions (e.g. "Loblaws" → groceries) using SBERT embeddings and a Bayesian Dirichlet prior that adapts to each user\'s corrections.',
+      'Fine-tuned SBERT, a BERT-based language model, that sorts free-text transactions into spending categories (e.g. "Loblaws" → groceries), with a Bayesian (Dirichlet prior) prototype for learning from user corrections. The classification model is done; the UI is not built yet.',
     tags: ["NLP", "SBERT", "Bayesian inference"],
     links: {
       demo: "", // TODO: live demo URL
       readme: "", // TODO: README describes the full app; rewrite for the one-page demo, then set to "https://github.com/Stevey8/sigma-spend#readme"
-      code: "https://github.com/Stevey8/sigma-spend",
+      // code link held back until the demo repo matches the card
     },
   },
   {
@@ -223,7 +224,6 @@ const PROJECTS = [
     title: "Blackjack odds simulator (Monte Carlo / MCMC)",
     track: "finance",
     status: "next",
-    // No links yet. TODO: repo not created yet
   },
   {
     id: "trading-v2",

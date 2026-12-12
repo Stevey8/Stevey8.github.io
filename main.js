@@ -142,13 +142,13 @@
   }
 
   function renderProfileLinks() {
-    // Hero buttons: Resume, GitHub, LinkedIn, Email.
+    // Hero buttons: Resume, GitHub, LinkedIn, and the email address itself (same text as the footer).
     const hero = document.getElementById("hero-actions");
     [
       linkOrMissing("resume", PROFILE.resume, "Resume", null, "button primary"),
       linkOrMissing("github", PROFILE.github, "GitHub", null),
       linkOrMissing("linkedin", PROFILE.linkedin, "LinkedIn", null),
-      PROFILE.email ? el("a", { className: "button secondary", href: "mailto:" + PROFILE.email, text: "Email" }) : null,
+      PROFILE.email ? el("a", { className: "button secondary", href: "mailto:" + PROFILE.email, text: PROFILE.email }) : null,
     ].forEach(function (node) {
       if (node) hero.appendChild(node);
     });
