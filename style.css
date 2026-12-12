@@ -244,16 +244,6 @@ h4 {
   box-shadow: var(--shadow);
 }
 
-.intro-image::before {
-  content: "";
-  position: absolute;
-  inset: 1rem auto auto 1rem;
-  width: 34%;
-  height: 10px;
-  background: var(--green);
-  z-index: 1;
-}
-
 .intro-image img {
   width: 100%;
   height: 100%;
@@ -810,11 +800,6 @@ h4 {
 
   .intro-image {
     max-width: 120px;
-  }
-
-  .intro-image::before {
-    inset: 0.65rem auto auto 0.65rem;
-    height: 6px;
   }
 
   .hero-name {
