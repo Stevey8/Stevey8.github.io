@@ -190,7 +190,7 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 
 1. **Master of Information** · University of Toronto · Sep 2024 to Oct 2026
    - Coursework: Machine Learning · Deep Generative Models · Computer Vision · AI in Finance · Data Modeling & Database Design · Data Governance · MLOps · DevOps · Project Management
-   - Note under the chips: Deep Generative Models covered LLMs, transformers, RAG, GANs, VAEs, and diffusion models.
+   - Note under the chips: Deep Generative Models: LLMs · Transformers · RAG · GANs · VAEs · Diffusion Models
 2. **Bachelor of Kinesiology** · University of British Columbia · Sep 2019 to May 2024
    - Coursework: Bayesian Modeling for Sensorimotor Learning · Neuroanatomy · Exercise Physiology · Injury Prevention
 

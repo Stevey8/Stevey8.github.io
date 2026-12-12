@@ -107,7 +107,7 @@ const EDUCATION = [
       "DevOps",
       "Project Management",
     ],
-    note: "Deep Generative Models covered LLMs, transformers, RAG, GANs, VAEs, and diffusion models.",
+    note: "Deep Generative Models: LLMs · Transformers · RAG · GANs · VAEs · Diffusion Models",
   },
   {
     degree: "Bachelor of Kinesiology",
