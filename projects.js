@@ -58,7 +58,8 @@ const DISCIPLINES = [
 
 // Kinds of work, shown as colored pills under a project title. Each has its
 // own color in style.css (.label-<slug>), the same in every track. A card
-// lists them in this order.
+// lists them in this order. A new label also needs a .label-<slug> color in
+// style.css and a discipline in LABEL_DISCIPLINE in main.js.
 const LABELS = [
   "Machine learning",
   "Deep learning",
