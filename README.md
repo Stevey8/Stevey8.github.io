@@ -45,5 +45,5 @@ Hero text (headline, bio, skill chips) is in `index.html`.
 
 ## Plan
 
-`ROADMAP.md` is the source of truth for content, conventions, project status,
-and the decision log. Read it before changing anything.
+Planning notes (roadmap, conventions, project status, decision log) are kept
+locally in `docs/ROADMAP.md`, which is not in the repo.

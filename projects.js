@@ -1,6 +1,6 @@
 /*
  * Site data. Edit this file to update the portfolio; main.js renders it.
- * Source of truth for content: ROADMAP.md (sections 2, 5, 6).
+ * Source of truth for content: docs/ROADMAP.md (sections 2, 5, 6; local only).
  *
  * Conventions
  * - An empty string ("") means "not ready yet". Public view hides it;
