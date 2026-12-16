@@ -12,10 +12,11 @@
     readme: "README",
     code: "Code",
     report: "Report (PDF)",
+    slides: "Slides",
     notebook: "Notebook",
   };
   // Visitor-friendly first (try it, read about it), source code last.
-  const LINK_ORDER = ["demo", "readme", "report", "notebook", "code"];
+  const LINK_ORDER = ["demo", "readme", "report", "slides", "notebook", "code"];
 
   // Where a missing item is expected to go (ROADMAP section 4 naming).
   function expectedPath(kind, id) {
@@ -32,6 +33,8 @@
         return "live demo URL";
       case "code":
         return "public repo URL";
+      case "slides":
+        return "slide deck URL";
       case "readme":
         return "repo README (what it is, why, how to use)";
       default:

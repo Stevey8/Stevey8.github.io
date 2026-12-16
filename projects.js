@@ -12,10 +12,11 @@
  *     report   -> files/reports/<id>.pdf
  *     notebook -> files/notebooks/<id>.html
  *
- * Link keys (buttons, shown in this order): demo, readme, report, notebook, code
+ * Link keys (buttons, shown in this order): demo, readme, report, slides, notebook, code
  *   demo:   live app URL (Render, Streamlit Community Cloud, ...)
- *   readme: the repo README for non-coders ("<repo URL>#readme"); set it only
- *           once the README explains what the project is, why, and how to use it
+ *   readme: the repo README for non-coders ("<repo URL>#readme"); none set for
+ *           now, add one by hand once a README is written for visitors
+ *   slides: a talk or presentation deck (e.g. Google Slides)
  *   code:   the GitHub repo
  *
  * Project fields
@@ -32,7 +33,7 @@
  *              summary does not need to
  *   featured: reserved for a future Featured section; currently not rendered,
  *           so a featured project still shows as a normal card in its track.
- *   badge:  Live tool | Report | Notebook | Prototype | Code
+ *   badge:  Live tool | Report | Slides | Notebook | Prototype | Code
  */
 
 const PROFILE = {
@@ -171,7 +172,6 @@ const PROJECTS = [
     image: "", // TODO: upload screenshot to images/projects/mlb-player-lookup.png
     links: {
       demo: "https://mlb-player-lookup.onrender.com",
-      readme: "https://github.com/Stevey8/mlb-player-lookup#readme",
       code: "https://github.com/Stevey8/mlb-player-lookup",
     },
   },
@@ -191,7 +191,6 @@ const PROJECTS = [
     tags: ["Statcast", "MLB API", "XGBoost", "SVM", "Logistic regression", "Neural network"],
     image: "", // TODO (optional): add a result figure at images/projects/ml-mlb.png
     links: {
-      readme: "", // TODO: README is only a title; write it, then set to "https://github.com/Stevey8/ML-MLB-Win-Loss-Prediction#readme"
       report: "files/reports/ml-mlb.pdf",
       code: "https://github.com/Stevey8/ML-MLB-Win-Loss-Prediction",
     },
@@ -203,7 +202,7 @@ const PROJECTS = [
     discipline: "ds",
     status: "ready",
     featured: false,
-    badge: "Code", // switch to "Report" and add links.report if a write-up is uploaded
+    badge: "Slides",
     date: "Apr 2024",
     labels: ["Probabilistic modeling"],
     summary:
@@ -211,7 +210,7 @@ const PROJECTS = [
     tags: ["Bayesian modeling", "Sensorimotor learning", "NumPy", "Matplotlib", "Seaborn"],
     image: "", // TODO (optional): add a figure at images/projects/bayesball.png
     links: {
-      readme: "https://github.com/Stevey8/Bayesball#readme",
+      slides: "https://docs.google.com/presentation/d/1jtaHKKG0b7Hn-kyGy6vj9gK6jn6yI7PAgAn8NiYXU9U/edit?slide=id.g2ca659998b9_0_317#slide=id.g2ca659998b9_0_317",
       code: "https://github.com/Stevey8/Bayesball",
     },
   },
@@ -229,7 +228,6 @@ const PROJECTS = [
       "Backend for a workout tracker on Supabase: a Postgres schema for an exercise library, versioned training plans and set-by-set logs, with per-user row level security and pgTAP tests.",
     tags: ["PostgreSQL", "Supabase", "Row level security", "pgTAP", "Snowflake schema"],
     links: {
-      readme: "", // TODO: README is developer docs; add a short plain-language overview (what, why, how to use), then set to "https://github.com/Stevey8/workout-tracker#readme"
       code: "https://github.com/Stevey8/workout-tracker",
     },
   },
@@ -265,7 +263,6 @@ const PROJECTS = [
     tags: ["XGBoost", "scikit-learn", "Technical analysis", "Backtesting"],
     image: "", // TODO (optional): add a figure at images/projects/mean-reversion.png
     links: {
-      readme: "", // TODO: README is only a title; write it, then set to "https://github.com/Stevey8/mean-reversion#readme"
       code: "https://github.com/Stevey8/mean-reversion",
     },
   },
@@ -286,7 +283,6 @@ const PROJECTS = [
     note: "Free hosting: if the app has been asleep, click its wake-up button and give it about 30 seconds.",
     links: {
       demo: "https://tfsa-planner.streamlit.app",
-      readme: "https://github.com/Stevey8/tfsa-planner#readme",
       code: "https://github.com/Stevey8/tfsa-planner",
     },
   },
@@ -306,7 +302,6 @@ const PROJECTS = [
     tags: ["SBERT", "Bayesian inference"], // "NLP" is now a label
     links: {
       demo: "", // TODO: live demo URL
-      readme: "", // TODO: README describes the full app; rewrite for the one-page demo, then set to "https://github.com/Stevey8/sigma-spend#readme"
       // code link held back until the demo repo matches the card
     },
   },
@@ -341,7 +336,6 @@ const PROJECTS = [
     tags: ["YOLO", "RepVGG", "Swin-T"], // "Computer vision" is now a label
     image: "", // TODO (optional): add a figure at images/projects/fruit-freshness.png
     links: {
-      readme: "", // TODO: README has setup notes only; add a plain-language overview, then set to "https://github.com/Stevey8/fruit_freshness_classification#readme"
       report: "files/reports/fruit-freshness.pdf",
       code: "https://github.com/Stevey8/fruit_freshness_classification",
     },
