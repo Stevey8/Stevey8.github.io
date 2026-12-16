@@ -14,7 +14,7 @@ Kanban board (status tracking): https://claude.ai/artifact/GYiRYndKwcNYVRb4vKpzZ
 - **Principles:**
   - Show only real work. No placeholder projects, no stock photos, no claims the projects can't back up.
   - Content over design. Simple and clean beats clever.
-  - Ship what is ready. Unfinished work may show as an `In progress` card once a real component is done, and the card says what is done and what is not. Everything else is a one-line "Building next" mention.
+  - Ship what is ready. Unfinished work may show as an `In progress` card once a real component is done. Its dashed labels show what is not done yet, so the summary describes the work without a "done / not built" sentence. Everything else is a one-line "Building next" mention.
 
 ## 2. Positioning
 
@@ -32,10 +32,10 @@ Kanban board (status tracking): https://claude.ai/artifact/GYiRYndKwcNYVRb4vKpzZ
 
 1. **Header:** name + nav (Projects, Experience, Education, Beyond the code, Resume, Contact), mobile menu. Resume links to `resume.pdf` (hidden only if `PROFILE.resume` is empty).
 2. **Hero:** photo, eyebrow ("Toronto · Open to data scientist roles"), headline, short bio, skill chips, buttons: Resume, GitHub, LinkedIn, and the email address itself (a mailto link). On phones the first three share one row and the email sits on its own row.
-3. **Projects, by track** (each track: cards for `ready` and `wip` projects together, newest date first, plus a "Building next" line for `next` projects). Three side-by-side columns at 1200 px and wider; stacked below. All tracks share one neutral accent color; color on cards comes from the labels (see section 4).
-   - Sports analytics and tools
-   - Finance and quant
-   - Misc.
+3. **Projects** in three columns, with a switch above them between two views of the same cards. Each column: cards for `ready` and `wip` projects together, newest date first, plus a "Building next" line for `next` projects. Three side-by-side columns at 1200 px and wider; stacked below. All columns share one neutral accent color; color on cards comes from the labels (see section 4).
+   - **By domain** (default; `track` field): Sports analytics and tools, Finance and quant, Misc.
+   - **By discipline** (`discipline` field: `ds`, `de`, `swe`): Data science, Data engineering, Software engineering. Each project has one primary discipline, set by hand, not derived from its labels (a project keeps its discipline when a dashed label becomes solid). The page warns in the console if none of a project's labels, solid or dashed, matches its discipline.
+   - The view is kept in the URL (`?view=discipline`), so a shared link opens in that view. The heading reads "Projects by domain" or "Projects by discipline".
 4. **Experience:** compact list, one line per role (Role · Organization · Location · Dates) plus small skill chips (see section 6).
 5. **Education:** same row layout as Experience (Degree · School · Dates) with coursework chips (see section 6).
 6. **Beyond the code:** small heading plus a plain bulleted list (softball, baseball, Rapsodo pitching certificate); no cards or images, kept lighter than Projects and Experience. Static in `index.html`.
@@ -75,7 +75,7 @@ Later (Phase 3, optional): a separate `/archive` page for past coursework, linke
   - Every empty field carries a `// TODO:` comment saying exactly which file goes where.
 - **Card buttons** (link keys, in this order): `demo` → "Demo" (live app), `readme` → "README" (the repo README via `<repo>#readme`, for visitors who won't open a repo), `report` → "Report (PDF)", `notebook` → "Notebook", `code` → "Code" (repo). A README link is set only once that README explains what the project is, why it exists, and how to use it.
 - **Card badges** describe what a click gives the visitor: `Live tool`, `Report`, `Notebook`, `Prototype`, `Code`. Only `Live tool` gets the green fill; the rest are neutral grey. `wip` cards always show `In progress` (neutral grey, dashed top border).
-- **Card labels** (colored pills under the title) say what kind of work a project contains, across tracks: Machine learning, Deep learning, Computer vision, NLP, Probabilistic modeling, Data modeling, Data engineering, Apps/APIs (`LABELS` in `projects.js`). Each label keeps one color everywhere; none is green (green means Live tool). Color families: ML work runs red to yellow (Machine learning in wine, the darkest; Deep learning coral red; Computer vision orange; NLP gold), Probabilistic modeling is purple, backend work is blue (Data modeling cyan, Data engineering blue, Apps/APIs steel blue). `labels` are done; `labelsWip` are planned or under construction and show with a dashed border and no fill, with no extra note. Finished labels come first. The grey chips at the bottom of a card stay for tools and methods.
+- **Card labels** (colored pills under the title) say what kind of work a project contains, across tracks: Machine learning, Deep learning, Computer vision, NLP, Probabilistic modeling, Data modeling, Data engineering, Apps/APIs (`LABELS` in `projects.js`). Each label keeps one color everywhere; none is green (green means Live tool). Color families: ML work runs red to yellow (Machine learning in wine, the darkest; Deep learning coral red; Computer vision orange; NLP gold), Probabilistic modeling is purple, backend work is blue (Data modeling cyan, Data engineering blue, Apps/APIs steel blue). `labels` are done; `labelsWip` are planned or under construction and show with a dashed border and no fill, with no extra note: on an In progress card they carry what is not done yet. Finished labels come first. The grey chips at the bottom of a card stay for tools and methods.
 - **Size limits:** files < 100 MB, repo < ~1 GB. No datasets or model weights in this repo.
 
 ## 5. Project inventory and briefs
@@ -86,15 +86,15 @@ Status values: `ready` (card on site), `wip` (a real component is done; card wit
 
 **Workout Tracker** (`workout-tracker`): `wip`, shown as an In progress card
 - Status: the Supabase backend is live (Postgres schema, row level security, pgTAP tests); no app or data pipeline yet.
-- Date: Dec 2026. Labels: Data modeling; under construction: Data engineering (pipeline), Apps/APIs (app).
+- Date: Dec 2026. Discipline: Data engineering. Labels: Data modeling; under construction: Data engineering (pipeline), Apps/APIs (app).
 - Code: https://github.com/Stevey8/workout-tracker
 - README: pending for the card (current README is developer docs; add a short plain-language overview first).
-- Summary: Backend for a workout tracker on Supabase: a Postgres schema for an exercise library, versioned training plans and set-by-set logs, with per-user row level security and pgTAP tests. The database is live; the app is not built yet.
+- Summary: Backend for a workout tracker on Supabase: a Postgres schema for an exercise library, versioned training plans and set-by-set logs, with per-user row level security and pgTAP tests.
 - Tags: PostgreSQL, Supabase, Row level security, pgTAP, Snowflake schema.
 - Done when: app live, README overview written, labels moved from `labelsWip` to `labels`, card switched to `ready`.
 
 **MLB Player Lookup Tool** (`mlb-player-lookup`): `ready` (was featured until 2026-12-02)
-- Badge: Live tool. Date: Apr 2026 (when most of the work was done). Labels: Apps/APIs.
+- Badge: Live tool. Date: Apr 2026 (when most of the work was done). Discipline: Software engineering. Labels: Apps/APIs.
 - Code: https://github.com/Stevey8/mlb-player-lookup
 - Demo: https://mlb-player-lookup.onrender.com
 - README: linked (intro + how to use the web app).
@@ -106,7 +106,7 @@ Status values: `ready` (card on site), `wip` (a real component is done; card wit
 - Pending: screenshot at `images/projects/mlb-player-lookup.png`.
 
 **ML-MLB: Win/Loss Prediction of an MLB Game** (`ml-mlb`): `ready`
-- Badge: Report. Date: Nov 2024. Team project. Labels: Machine learning, Deep learning.
+- Badge: Report. Date: Nov 2024. Team project. Discipline: Data science. Labels: Machine learning, Deep learning.
 - Code: https://github.com/Stevey8/ML-MLB-Win-Loss-Prediction
 - README: pending (repo README is only a title).
 - Team project (with Marcus Uhthoff).
@@ -114,12 +114,12 @@ Status values: `ready` (card on site), `wip` (a real component is done; card wit
 - Summary: Predicted MLB game outcomes from 7M+ Statcast pitches and 20k+ games, comparing logistic regression, SVM, XGBoost, and a neural network.
 
 **Bayesball: Bayesian Modeling of Batters' Swing Decisions** (`bayesball`): `ready`
-- Badge: Code (switch to Report if a write-up is uploaded). Date: Apr 2024. Labels: Probabilistic modeling.
+- Badge: Code (switch to Report if a write-up is uploaded). Date: Apr 2024. Discipline: Data science (probabilistic modeling counts as data science). Labels: Probabilistic modeling.
 - Code: https://github.com/Stevey8/Bayesball
 - README: linked (overview, notebook, presentation slides).
 - Summary: Bayesian model of a batter's swing decision across the strike zone, combining pitch-type priors with observed trajectories.
 
-**Pitcher-focused Bayesian model** (`bayesball-pitcher`): `next`
+**Pitcher-focused Bayesian model** (`bayesball-pitcher`): `next`, discipline Data science
 - In progress, local repo `bayesball2026` (not public). Not on the resume yet.
 - Brief: TBD when it nears completion. Uses the Player Lookup Tool for player IDs.
 
@@ -129,7 +129,7 @@ Status values: `ready` (card on site), `wip` (a real component is done; card wit
 ### Finance and quant
 
 **Mean-Reversion ML Trading Strategy** (`mean-reversion`): `ready`
-- Badge: Code. Date: Jul 2025. Labels: Machine learning.
+- Badge: Code. Date: Jul 2025. Discipline: Data science. Labels: Machine learning.
 - Code: https://github.com/Stevey8/mean-reversion
 - README: pending (repo README is only a title).
 - Notebook: held back for now (weaker than the two reports). If it returns: `files/notebooks/mean-reversion.html`, cleaned first (results visible, no dead cells, short summary at the top), and the badge goes back to Notebook.
@@ -137,7 +137,7 @@ Status values: `ready` (card on site), `wip` (a real component is done; card wit
 - Always describe performance as backtested.
 
 **TFSA Planner** (`tfsa-planner`): `ready`
-- Badge: Live tool. Date: Dec 2026. Labels: Apps/APIs; under construction: Probabilistic modeling (planned probabilistic projections).
+- Badge: Live tool. Date: Dec 2026. Discipline: Software engineering. Labels: Apps/APIs; under construction: Probabilistic modeling (planned probabilistic projections).
 - Code: https://github.com/Stevey8/tfsa-planner. Stack: Streamlit, pandas, Plotly; 83 pytest tests and GitHub Actions CI. Historical prices only, no live market data: bundled for SPY, QQQ, NVDA, XIU.TO, RY.TO; price history for other tickers is downloaded from Yahoo Finance, which often rate-limits cloud servers.
 - Demo: https://tfsa-planner.streamlit.app (Streamlit Community Cloud). Card note explains the wake-up button.
 - README: linked. Covers modes, assumptions, price data and privacy; still worth adding a short "why" and a demo link at the top.
@@ -148,21 +148,21 @@ Status values: `ready` (card on site), `wip` (a real component is done; card wit
   - Out of scope: accounts, saving data, live market data, tax advice.
 
 **SigmaSpend: NLP Expense Categorizer** (`sigma-spend`): `wip`, shown as an In progress card with no links (Phase 2, second)
-- Date: May 2025. Labels: NLP.
+- Date: May 2025. Discipline: Data science (stays there when the app ships). Labels: NLP; under construction: Apps/APIs (it was designed as an app).
 - Status: the classification model (fine-tuned SBERT embeddings + logistic regression) is done; Bayesian updating is a notebook prototype; the UI is not built.
 - Code: https://github.com/Stevey8/sigma-spend (not linked on the card: `links.code` is removed until the repo README and contents match the demo)
 - Demo: pending (live demo URL).
 - README: pending (current README describes the full app; rewrite for the one-page demo).
-- Summary (draft): Fine-tuned SBERT, a BERT-based language model, that sorts free-text transactions into spending categories (e.g. "Loblaws" → groceries), with a Bayesian (Dirichlet prior) prototype for learning from user corrections. The classification model is done; the UI is not built yet.
+- Summary (draft): Fine-tuned SBERT, a BERT-based language model, that sorts free-text transactions into spending categories (e.g. "Loblaws" → groceries), with a Bayesian (Dirichlet prior) prototype for learning from user corrections.
 - Tags: SBERT, Bayesian inference ("NLP" moved to a label).
 - Brief (keep it small):
   - Goal: a one-page demo of the categorization model, not the full app.
   - In scope: type a transaction name (e.g. "Loblaws", "Subway") and see the predicted category with confidence; correct a prediction and see the per-user Bayesian (Dirichlet prior) update change future predictions; short explanation of SBERT embeddings + Bayesian personalization.
   - Out of scope: React Native app, Node/Express backend, MySQL schema, budgeting, travel tracking, accounts.
   - Open decision: hosting. Either a small backend (Render, like Player Lookup) or a small embedding model running in the browser. Decide at scoping.
-  - Done when: live demo URL, README, card switched from `wip` to `ready` with badge `Live tool`.
+  - Done when: live demo URL, README, Apps/APIs moved from `labelsWip` to `labels`, card switched from `wip` to `ready` with badge `Live tool`.
 
-**Blackjack odds simulator (Monte Carlo / MCMC)** (`blackjack`): `next`
+**Blackjack odds simulator (Monte Carlo / MCMC)** (`blackjack`): `next`, discipline Data science
 - One-line mention in Finance's "Building next" line only.
 
 **Trading strategy v2** (`trading-v2`): `later`
@@ -171,14 +171,14 @@ Status values: `ready` (card on site), `wip` (a real component is done; card wit
 ### Misc.
 
 **Computer Vision for Fruit Freshness Detection** (`fruit-freshness`): `ready`
-- Badge: Report. Date: Dec 2025. Labels: Deep learning, Computer vision. Tags: YOLO, RepVGG, Swin-T ("Computer vision" moved to a label).
+- Badge: Report. Date: Dec 2025. Team project. Discipline: Data science. Labels: Deep learning, Computer vision. Tags: YOLO, RepVGG, Swin-T ("Computer vision" moved to a label).
 - Code: https://github.com/Stevey8/fruit_freshness_classification
 - README: pending (current README is developer setup notes; add a plain-language overview and results).
 - Team project (with Cole Ryski).
 - Report: `files/reports/fruit-freshness.pdf` (live; student numbers and emails removed).
 - Summary: Benchmarked YOLO, RepVGG, and Swin-T for detecting spoiled fruit, reaching 99% recall in-distribution and 88% out-of-distribution.
 
-**New DL/CV project** (`dlcv-next`): `next`
+**New DL/CV project** (`dlcv-next`): `next`, discipline Data science
 - To brainstorm. Leading idea: pose estimation on pitching or swing video (ties together kinesiology, computer vision, and baseball). Related local repo: `pitch-identifier`.
 
 **MNIST walkthrough**: dropped from the main site. May go in the `/archive` coursework page later.
@@ -243,6 +243,8 @@ Newest first. On the site each role is one line (Role · Organization · Locatio
 - [ ] Write repo READMEs (what, why, how to use), then set `links.readme` to `<repo>#readme`: ML-MLB, Mean-Reversion, Fruit Freshness (overview), SigmaSpend (rewrite for the demo), Workout Tracker (plain-language overview)
 
 ## 9. Decision log
+- 2026-12-15: Projects get a second view, "By discipline" (Data science, Data engineering, Software engineering), behind a switch above the columns; "By domain" (the tracks) stays the default. Discipline is its own field per project, not derived from labels. "Building next" shows in both views.
+- 2026-12-15: In progress cards no longer end with a "done / not built" sentence; dashed labels carry what is unfinished. Removed from SigmaSpend and Workout Tracker. SigmaSpend gets a dashed Apps/APIs label.
 - 2026-12-15: Label colors regrouped into families: ML work red to yellow with Machine learning in wine (darkest, so it stays apart from Deep learning on the ML-MLB card), Probabilistic modeling purple, backend work blue.
 - 2026-12-15: Tracks renamed: "Sports analytics" to "Sports analytics and tools", "Deep learning and computer vision" to "Misc." (track id `dlcv` to `misc`).
 - 2026-12-15: New colored label pills under each project title for the kind of work (section 4), so the same skill can be spotted across tracks. Dashed label = under construction. Track colors (red, green, blue) replaced by one neutral accent so color on cards means labels only; green stays for Live tool and buttons. Compared side by side: with track colors kept, the red, green and blue card borders competed with the label colors and the green Live tool badge.

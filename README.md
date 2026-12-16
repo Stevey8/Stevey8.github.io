@@ -23,7 +23,11 @@ Edit `projects.js`; `main.js` renders everything from it.
   track are sorted by `date`, newest first.
 - `labels` are the colored pills under the title (kinds of work, names from
   `LABELS`); `labelsWip` lists ones still under construction, shown dashed.
-  A new label also needs a `.label-<slug>` color in `style.css`.
+  A new label also needs a `.label-<slug>` color in `style.css`, and a
+  discipline in `LABEL_DISCIPLINE` in `main.js`.
+- `track` places a project in the "By domain" view (the default);
+  `discipline` (`ds`, `de` or `swe`) places it in the "By discipline" view.
+  Set both for every ready, wip and next project.
 - `featured` is reserved for a future Featured section and currently has no
   effect: every ready project shows as a card in its track.
 - Card buttons, in order: `demo` (Demo), `readme` (README), `report`,

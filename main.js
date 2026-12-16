@@ -301,91 +301,170 @@
     return Number(m[2]) * 12 + (month < 0 ? 0 : month);
   }
 
-  function renderTracks() {
+  // Two ways to group the same cards: by domain (TRACKS, the default) or by
+  // discipline (DISCIPLINES). Each group renders as one column/track.
+  const VIEWS = {
+    domain: { label: "By domain", heading: "Projects by domain", groups: TRACKS, key: "track" },
+    discipline: { label: "By discipline", heading: "Projects by discipline", groups: DISCIPLINES, key: "discipline" },
+  };
+
+  // Which discipline each label belongs to; used only to catch a project
+  // whose discipline none of its labels (solid or dashed) backs up.
+  const LABEL_DISCIPLINE = {
+    "Machine learning": "ds",
+    "Deep learning": "ds",
+    "Computer vision": "ds",
+    NLP: "ds",
+    "Probabilistic modeling": "ds",
+    "Data modeling": "de",
+    "Data engineering": "de",
+    "Apps/APIs": "swe",
+  };
+
+  function checkDisciplines() {
+    PROJECTS.forEach(function (p) {
+      if (["ready", "wip", "next"].indexOf(p.status) < 0) return;
+      if (!p.discipline) {
+        console.warn("No discipline on " + p.id);
+        return;
+      }
+      const labels = (p.labels || []).concat(p.labelsWip || []);
+      if (!labels.length) return; // "next" projects have no labels yet
+      const backed = labels.some(function (name) {
+        return LABEL_DISCIPLINE[name] === p.discipline;
+      });
+      if (!backed) console.warn("Discipline of " + p.id + " (" + p.discipline + ") matches none of its labels");
+    });
+  }
+
+  function renderGroups(viewName) {
+    const view = VIEWS[viewName];
     const container = document.getElementById("tracks");
-    TRACKS.forEach(function (track) {
-      const inTrack = PROJECTS.filter(function (p) {
-        return p.track === track.id;
+    container.textContent = "";
+    document.getElementById("projects-heading").textContent = view.heading;
+    view.groups.forEach(function (group) {
+      const inGroup = PROJECTS.filter(function (p) {
+        return p[view.key] === group.id;
       });
       // Cards: ready and in-progress (wip) together, newest date first.
-      const cards = inTrack
+      const cards = inGroup
         .filter(function (p) {
           return p.status === "ready" || p.status === "wip";
         })
         .sort(function (a, b) {
           return dateValue(b.date) - dateValue(a.date);
         });
-      const next = inTrack.filter(function (p) {
+      const next = inGroup.filter(function (p) {
         return p.status === "next";
       });
       if (!cards.length && !next.length) return;
 
-      const headingId = "track-" + track.id;
+      const headingId = "track-" + group.id;
       // On desktop the card area is a capped, scrollable column (see style.css);
       // on smaller screens it is a plain grid and never scrolls.
       const cardArea = cards.length
         ? el("div", { className: "track-cards-wrap" }, [
             el(
               "div",
-              { className: "track-cards", role: "region", "aria-label": track.title + " projects" },
+              { className: "track-cards", role: "region", "aria-label": group.title + " projects" },
               cards.map(projectCard)
             ),
             el("p", { className: "scroll-hint", "aria-hidden": "true", text: "Scroll for more ↓" }),
           ])
         : null;
       container.appendChild(
-        el("section", { className: "track track-" + track.id, "aria-labelledby": headingId }, [
-          el("h3", { className: "track-title", id: headingId, text: track.title }),
+        el("section", { className: "track track-" + group.id, "aria-labelledby": headingId }, [
+          el("h3", { className: "track-title", id: headingId, text: group.title }),
           cardArea,
           buildingNextLine(next),
         ])
       );
     });
+    watchTrackScroll();
+  }
+
+  // Switch above the columns; the choice is kept in the URL (?view=discipline)
+  // so a shared link opens in the same view. No JS, no switch.
+  function initViewSwitch() {
+    const params = new URLSearchParams(window.location.search);
+    let current = params.get("view") === "discipline" ? "discipline" : "domain";
+    const buttons = {};
+    const bar = el(
+      "div",
+      { className: "view-switch", role: "group", "aria-label": "Group projects" },
+      Object.keys(VIEWS).map(function (name) {
+        const button = el("button", { type: "button", className: "view-switch-button", text: VIEWS[name].label });
+        button.addEventListener("click", function () {
+          if (name === current) return;
+          current = name;
+          update();
+          const url = new URLSearchParams(window.location.search);
+          if (name === "domain") url.delete("view");
+          else url.set("view", name);
+          // Keep bare flags bare: "?preview", not "?preview=".
+          const query = url.toString().replace(/=(?=&|$)/g, "");
+          window.history.replaceState(null, "", window.location.pathname + (query ? "?" + query : "") + window.location.hash);
+        });
+        buttons[name] = button;
+        return button;
+      })
+    );
+    function update() {
+      Object.keys(buttons).forEach(function (name) {
+        buttons[name].setAttribute("aria-pressed", String(name === current));
+      });
+      renderGroups(current);
+    }
+    const tracks = document.getElementById("tracks");
+    tracks.parentNode.insertBefore(bar, tracks);
+    update();
   }
 
   // Inner scroll areas are easy to miss: when (and only when) a track's card
   // area overflows, show a fade + "Scroll for more" hint until the bottom.
-  function initTrackScroll() {
-    const areas = Array.prototype.slice.call(document.querySelectorAll(".track-cards"));
-    if (!areas.length) return;
+  // Called after every render; window listeners are added once.
+  function updateTrackScroll(area) {
+    const wrap = area.parentNode;
+    const overflowing = area.scrollHeight - area.clientHeight > 1;
+    const atEnd = area.scrollTop + area.clientHeight >= area.scrollHeight - 4;
+    wrap.classList.toggle("is-overflowing", overflowing);
+    wrap.classList.toggle("at-end", !overflowing || atEnd);
+    // Only a scrollable area needs to be a keyboard tab stop.
+    if (overflowing) area.setAttribute("tabindex", "0");
+    else area.removeAttribute("tabindex");
+  }
 
-    function update(area) {
-      const wrap = area.parentNode;
-      const overflowing = area.scrollHeight - area.clientHeight > 1;
-      const atEnd = area.scrollTop + area.clientHeight >= area.scrollHeight - 4;
-      wrap.classList.toggle("is-overflowing", overflowing);
-      wrap.classList.toggle("at-end", !overflowing || atEnd);
-      // Only a scrollable area needs to be a keyboard tab stop.
-      if (overflowing) area.setAttribute("tabindex", "0");
-      else area.removeAttribute("tabindex");
-    }
+  let scrollPending = false;
+  function updateAllTrackScroll() {
+    if (scrollPending) return;
+    scrollPending = true;
+    window.requestAnimationFrame(function () {
+      scrollPending = false;
+      document.querySelectorAll(".track-cards").forEach(updateTrackScroll);
+    });
+  }
 
-    let pending = false;
-    function updateAll() {
-      if (pending) return;
-      pending = true;
-      window.requestAnimationFrame(function () {
-        pending = false;
-        areas.forEach(update);
-      });
-    }
-
-    areas.forEach(function (area) {
+  let scrollWindowListeners = false;
+  function watchTrackScroll() {
+    document.querySelectorAll(".track-cards").forEach(function (area) {
       area.addEventListener(
         "scroll",
         function () {
-          update(area);
+          updateTrackScroll(area);
         },
         { passive: true }
       );
       // Late-loading images change the content height.
       area.querySelectorAll("img").forEach(function (img) {
-        img.addEventListener("load", updateAll);
+        img.addEventListener("load", updateAllTrackScroll);
       });
     });
-    window.addEventListener("resize", updateAll);
-    window.addEventListener("load", updateAll);
-    updateAll();
+    if (!scrollWindowListeners) {
+      scrollWindowListeners = true;
+      window.addEventListener("resize", updateAllTrackScroll);
+      window.addEventListener("load", updateAllTrackScroll);
+    }
+    updateAllTrackScroll();
   }
 
   // -------------------------------------------------------------------- nav
@@ -420,8 +499,8 @@
   renderProfileLinks();
   renderExperience();
   renderEducation();
-  renderTracks();
+  checkDisciplines();
+  initViewSwitch();
   initNav();
-  initTrackScroll();
   document.getElementById("year").textContent = new Date().getFullYear();
 })();

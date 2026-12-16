@@ -19,13 +19,17 @@
  *   code:   the GitHub repo
  *
  * Project fields
- *   track:  sports | finance | misc | experiments
+ *   track:  sports | finance | misc | experiments  (the "By domain" view)
+ *   discipline: ds | de | swe  (the "By discipline" view; set it for every
+ *           ready, wip and next project; one primary per project)
  *   status: ready (card) | wip (card with an "In progress" badge and a dashed
  *           top border) | next ("Building next" line) | later | archived (hidden)
  *           Cards in a track are sorted by date, newest first, wip included.
  *   labels:    colored pills under the title for the kinds of work done
  *              (names from LABELS below, shown in LABELS order)
- *   labelsWip: same, for work still under construction (dashed pill)
+ *   labelsWip: same, for work still under construction (dashed pill); on an
+ *              In progress card these say what is not done yet, so the
+ *              summary does not need to
  *   featured: reserved for a future Featured section; currently not rendered,
  *           so a featured project still shows as a normal card in its track.
  *   badge:  Live tool | Report | Notebook | Prototype | Code
@@ -43,6 +47,13 @@ const TRACKS = [
   { id: "sports", title: "Sports analytics and tools" },
   { id: "finance", title: "Finance and quant" },
   { id: "misc", title: "Misc." },
+];
+
+// The other way to group the same cards (view switch above the projects).
+const DISCIPLINES = [
+  { id: "ds", title: "Data science" },
+  { id: "de", title: "Data engineering" },
+  { id: "swe", title: "Software engineering" },
 ];
 
 // Kinds of work, shown as colored pills under a project title. Each has its
@@ -145,6 +156,7 @@ const PROJECTS = [
     id: "mlb-player-lookup",
     title: "MLB Player Lookup Tool",
     track: "sports",
+    discipline: "swe",
     status: "ready",
     featured: false, // no Featured section for now; see ROADMAP decision log
     badge: "Live tool",
@@ -166,6 +178,7 @@ const PROJECTS = [
     id: "ml-mlb",
     title: "ML-MLB: Win/Loss Prediction of an MLB Game",
     track: "sports",
+    discipline: "ds",
     status: "ready",
     featured: false,
     badge: "Report",
@@ -186,6 +199,7 @@ const PROJECTS = [
     id: "bayesball",
     title: "Bayesball: Bayesian Modeling of Batters' Swing Decisions",
     track: "sports",
+    discipline: "ds",
     status: "ready",
     featured: false,
     badge: "Code", // switch to "Report" and add links.report if a write-up is uploaded
@@ -204,13 +218,14 @@ const PROJECTS = [
     id: "workout-tracker",
     title: "Workout Tracker",
     track: "sports",
+    discipline: "de",
     status: "wip", // database live, app not built; set badge when the app ships
     featured: false,
     date: "Dec 2026",
     labels: ["Data modeling"],
     labelsWip: ["Data engineering", "Apps/APIs"], // pipeline and app come later
     summary:
-      "Backend for a workout tracker on Supabase: a Postgres schema for an exercise library, versioned training plans and set-by-set logs, with per-user row level security and pgTAP tests. The database is live; the app is not built yet.",
+      "Backend for a workout tracker on Supabase: a Postgres schema for an exercise library, versioned training plans and set-by-set logs, with per-user row level security and pgTAP tests.",
     tags: ["PostgreSQL", "Supabase", "Row level security", "pgTAP", "Snowflake schema"],
     links: {
       readme: "", // TODO: README is developer docs; add a short plain-language overview (what, why, how to use), then set to "https://github.com/Stevey8/workout-tracker#readme"
@@ -221,6 +236,7 @@ const PROJECTS = [
     id: "bayesball-pitcher",
     title: "Pitcher-focused Bayesian model",
     track: "sports",
+    discipline: "ds",
     status: "next",
   },
   {
@@ -237,6 +253,7 @@ const PROJECTS = [
     id: "mean-reversion",
     title: "Mean-Reversion ML Trading Strategy",
     track: "finance",
+    discipline: "ds",
     status: "ready",
     featured: false,
     badge: "Code", // notebook held back for now (weaker than the reports); repo only
@@ -255,6 +272,7 @@ const PROJECTS = [
     id: "tfsa-planner",
     title: "TFSA Planner",
     track: "finance",
+    discipline: "swe",
     status: "ready",
     featured: false,
     badge: "Live tool",
@@ -275,13 +293,15 @@ const PROJECTS = [
     id: "sigma-spend",
     title: "SigmaSpend: NLP Expense Categorizer",
     track: "finance",
+    discipline: "ds",
     status: "wip", // badge shows "In progress"; set badge to "Live tool" when ready
     featured: false,
     date: "May 2025",
     labels: ["NLP"],
+    labelsWip: ["Apps/APIs"], // the app around the model
     // Draft copy; Steven will refine.
     summary:
-      'Fine-tuned SBERT, a BERT-based language model, that sorts free-text transactions into spending categories (e.g. "Loblaws" → groceries), with a Bayesian (Dirichlet prior) prototype for learning from user corrections. The classification model is done; the UI is not built yet.',
+      'Fine-tuned SBERT, a BERT-based language model, that sorts free-text transactions into spending categories (e.g. "Loblaws" → groceries), with a Bayesian (Dirichlet prior) prototype for learning from user corrections.',
     tags: ["SBERT", "Bayesian inference"], // "NLP" is now a label
     links: {
       demo: "", // TODO: live demo URL
@@ -293,6 +313,7 @@ const PROJECTS = [
     id: "blackjack",
     title: "Blackjack odds simulator (Monte Carlo / MCMC)",
     track: "finance",
+    discipline: "ds",
     status: "next",
   },
   {
@@ -307,6 +328,7 @@ const PROJECTS = [
     id: "fruit-freshness",
     title: "Computer Vision for Fruit Freshness Detection",
     track: "misc",
+    discipline: "ds",
     status: "ready",
     featured: false,
     badge: "Report",
@@ -328,6 +350,7 @@ const PROJECTS = [
     // ROADMAP lists this as "New DL/CV project"; the public title uses the leading idea.
     title: "Pose estimation on pitching and swing video (exploring)",
     track: "misc",
+    discipline: "ds",
     status: "next",
   },
 ];
