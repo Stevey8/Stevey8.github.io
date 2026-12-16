@@ -374,7 +374,10 @@ h4 {
 
 /* Kind-of-work labels: rounded, tinted pills under the title (the grey tag
    chips below the summary are square-cornered tools and methods). Each label
-   keeps its color in every track; none is green, which marks Live tool. */
+   keeps its color in every track; none is green, which marks Live tool.
+   Families: ML work runs red to yellow (Machine learning, the darkest, then
+   Deep learning, Computer vision, NLP); Probabilistic modeling is purple;
+   backend work is blue (Data modeling, Data engineering, Apps/APIs). */
 .label-list {
   display: flex;
   flex-wrap: wrap;
@@ -405,28 +408,28 @@ h4 {
 }
 
 .label-machine-learning {
-  --label-fill: #e1eafb;
-  --label-ink: #1f4a8f;
+  --label-fill: #f4dfe6;
+  --label-ink: #74193a;
 }
 
 .label-deep-learning {
-  --label-fill: #e8e3fa;
-  --label-ink: #4a3a99;
+  --label-fill: #fde1da;
+  --label-ink: #9a2f17;
 }
 
 .label-computer-vision {
-  --label-fill: #f6e0f1;
-  --label-ink: #842d70;
+  --label-fill: #fde7d3;
+  --label-ink: #8a420c;
 }
 
 .label-nlp {
-  --label-fill: #fbe2e4;
-  --label-ink: #972c3c;
+  --label-fill: #fbefcc;
+  --label-ink: #6b4c00;
 }
 
 .label-probabilistic-modeling {
-  --label-fill: #fbeecf;
-  --label-ink: #6f4d00;
+  --label-fill: #eee1f8;
+  --label-ink: #5e2f94;
 }
 
 .label-data-modeling {
@@ -435,13 +438,13 @@ h4 {
 }
 
 .label-data-engineering {
-  --label-fill: #fde6d6;
-  --label-ink: #8f3f14;
+  --label-fill: #e1eafb;
+  --label-ink: #1f4a8f;
 }
 
 .label-apps-apis {
-  --label-fill: #e3e8ef;
-  --label-ink: #33445a;
+  --label-fill: #e3ebf2;
+  --label-ink: #2b4a66;
 }
 
 .project-links {
