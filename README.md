@@ -18,8 +18,12 @@ simply hides them.
 Edit `projects.js`; `main.js` renders everything from it.
 
 - `status: "ready"` shows a card; `"wip"` shows a card badged "In progress"
-  (after the ready ones); `"next"` adds the title to the track's
-  "Building next" line; `"later"` and `"archived"` are hidden.
+  with a dashed top border; `"next"` adds the title to the track's
+  "Building next" line; `"later"` and `"archived"` are hidden. Cards in a
+  track are sorted by `date`, newest first.
+- `labels` are the colored pills under the title (kinds of work, names from
+  `LABELS`); `labelsWip` lists ones still under construction, shown dashed.
+  A new label also needs a `.label-<slug>` color in `style.css`.
 - `featured` is reserved for a future Featured section and currently has no
   effect: every ready project shows as a card in its track.
 - Card buttons, in order: `demo` (Demo), `readme` (README), `report`,

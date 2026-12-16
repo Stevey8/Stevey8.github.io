@@ -19,9 +19,13 @@
  *   code:   the GitHub repo
  *
  * Project fields
- *   track:  sports | finance | dlcv | experiments
- *   status: ready (card) | wip (card with an "In progress" badge, after ready
- *           cards) | next ("Building next" line) | later | archived (hidden)
+ *   track:  sports | finance | misc | experiments
+ *   status: ready (card) | wip (card with an "In progress" badge and a dashed
+ *           top border) | next ("Building next" line) | later | archived (hidden)
+ *           Cards in a track are sorted by date, newest first, wip included.
+ *   labels:    colored pills under the title for the kinds of work done
+ *              (names from LABELS below, shown in LABELS order)
+ *   labelsWip: same, for work still under construction (dashed pill)
  *   featured: reserved for a future Featured section; currently not rendered,
  *           so a featured project still shows as a normal card in its track.
  *   badge:  Live tool | Report | Notebook | Prototype | Code
@@ -36,9 +40,23 @@ const PROFILE = {
 };
 
 const TRACKS = [
-  { id: "sports", title: "Sports analytics" },
+  { id: "sports", title: "Sports analytics and tools" },
   { id: "finance", title: "Finance and quant" },
-  { id: "dlcv", title: "Deep learning and computer vision" },
+  { id: "misc", title: "Misc." },
+];
+
+// Kinds of work, shown as colored pills under a project title. Each has its
+// own color in style.css (.label-<slug>), the same in every track. A card
+// lists them in this order.
+const LABELS = [
+  "Machine learning",
+  "Deep learning",
+  "Computer vision",
+  "NLP",
+  "Probabilistic modeling",
+  "Data modeling",
+  "Data engineering",
+  "Apps/APIs",
 ];
 
 // Newest first. One line per role plus skill chips; no description sentences.
@@ -130,7 +148,8 @@ const PROJECTS = [
     status: "ready",
     featured: false, // no Featured section for now; see ROADMAP decision log
     badge: "Live tool",
-    date: "Nov 2026",
+    date: "Apr 2026",
+    labels: ["Apps/APIs"],
     summary:
       "Looks up any MLB player by name or MLBAM ID in one query, with name disambiguation, via web UI, CLI, and JSON API.",
     tags: ["Docker", "Render", "pytest", "GitHub Actions CI", "Umami analytics"],
@@ -152,6 +171,7 @@ const PROJECTS = [
     badge: "Report",
     date: "Nov 2024",
     team: true,
+    labels: ["Machine learning", "Deep learning"],
     summary:
       "Predicted MLB game outcomes from 7M+ Statcast pitches and 20k+ games, comparing logistic regression, SVM, XGBoost, and a neural network.",
     tags: ["Statcast", "MLB API", "XGBoost", "SVM", "Logistic regression", "Neural network"],
@@ -170,6 +190,7 @@ const PROJECTS = [
     featured: false,
     badge: "Code", // switch to "Report" and add links.report if a write-up is uploaded
     date: "Apr 2024",
+    labels: ["Probabilistic modeling"],
     summary:
       "Bayesian model of a batter's swing decision across the strike zone, combining pitch-type priors with observed trajectories.",
     tags: ["Bayesian modeling", "Sensorimotor learning", "NumPy", "Matplotlib", "Seaborn"],
@@ -177,6 +198,23 @@ const PROJECTS = [
     links: {
       readme: "https://github.com/Stevey8/Bayesball#readme",
       code: "https://github.com/Stevey8/Bayesball",
+    },
+  },
+  {
+    id: "workout-tracker",
+    title: "Workout Tracker",
+    track: "sports",
+    status: "wip", // database live, app not built; set badge when the app ships
+    featured: false,
+    date: "Dec 2026",
+    labels: ["Data modeling"],
+    labelsWip: ["Data engineering", "Apps/APIs"], // pipeline and app come later
+    summary:
+      "Backend for a workout tracker on Supabase: a Postgres schema for an exercise library, versioned training plans and set-by-set logs, with per-user row level security and pgTAP tests. The database is live; the app is not built yet.",
+    tags: ["PostgreSQL", "Supabase", "Row level security", "pgTAP", "Snowflake schema"],
+    links: {
+      readme: "", // TODO: README is developer docs; add a short plain-language overview (what, why, how to use), then set to "https://github.com/Stevey8/workout-tracker#readme"
+      code: "https://github.com/Stevey8/workout-tracker",
     },
   },
   {
@@ -203,6 +241,7 @@ const PROJECTS = [
     featured: false,
     badge: "Code", // notebook held back for now (weaker than the reports); repo only
     date: "Jul 2025",
+    labels: ["Machine learning"],
     summary:
       "XGBoost model for swing-trade entries on OHLCV features; backtested across 50 tickers at a 1.66 Sharpe ratio and 66% win rate.",
     tags: ["XGBoost", "scikit-learn", "Technical analysis", "Backtesting"],
@@ -220,6 +259,8 @@ const PROJECTS = [
     featured: false,
     badge: "Live tool",
     date: "Dec 2026",
+    labels: ["Apps/APIs"],
+    labelsWip: ["Probabilistic modeling"], // planned: probabilistic projections
     summary:
       "Replays a Canadian TFSA: invest each year's contribution room in one ticker from the year you became eligible, then measure what starting late costs.",
     tags: ["Python", "Streamlit", "pandas", "Plotly", "pytest", "GitHub Actions CI"],
@@ -236,10 +277,12 @@ const PROJECTS = [
     track: "finance",
     status: "wip", // badge shows "In progress"; set badge to "Live tool" when ready
     featured: false,
+    date: "May 2025",
+    labels: ["NLP"],
     // Draft copy; Steven will refine.
     summary:
       'Fine-tuned SBERT, a BERT-based language model, that sorts free-text transactions into spending categories (e.g. "Loblaws" → groceries), with a Bayesian (Dirichlet prior) prototype for learning from user corrections. The classification model is done; the UI is not built yet.',
-    tags: ["NLP", "SBERT", "Bayesian inference"],
+    tags: ["SBERT", "Bayesian inference"], // "NLP" is now a label
     links: {
       demo: "", // TODO: live demo URL
       readme: "", // TODO: README describes the full app; rewrite for the one-page demo, then set to "https://github.com/Stevey8/sigma-spend#readme"
@@ -259,19 +302,20 @@ const PROJECTS = [
     status: "later",
   },
 
-  // ----------------------------------------------------------------- DL/CV
+  // ------------------------------------------------------------------ Misc
   {
     id: "fruit-freshness",
     title: "Computer Vision for Fruit Freshness Detection",
-    track: "dlcv",
+    track: "misc",
     status: "ready",
     featured: false,
     badge: "Report",
     date: "Dec 2025",
     team: true,
+    labels: ["Deep learning", "Computer vision"],
     summary:
       "Benchmarked YOLO, RepVGG, and Swin-T for detecting spoiled fruit, reaching 99% recall in-distribution and 88% out-of-distribution.",
-    tags: ["YOLO", "RepVGG", "Swin-T", "Computer vision"],
+    tags: ["YOLO", "RepVGG", "Swin-T"], // "Computer vision" is now a label
     image: "", // TODO (optional): add a figure at images/projects/fruit-freshness.png
     links: {
       readme: "", // TODO: README has setup notes only; add a plain-language overview, then set to "https://github.com/Stevey8/fruit_freshness_classification#readme"
@@ -283,7 +327,7 @@ const PROJECTS = [
     id: "dlcv-next",
     // ROADMAP lists this as "New DL/CV project"; the public title uses the leading idea.
     title: "Pose estimation on pitching and swing video (exploring)",
-    track: "dlcv",
+    track: "misc",
     status: "next",
   },
 ];

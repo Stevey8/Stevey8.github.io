@@ -10,8 +10,7 @@
   --coral: #d85f42;
   --coral-text: #b4472d; /* coral darkened for small text (WCAG AA on white) */
   --yellow: #f3c64e;
-  --blue: #4a6cb3; /* Deep learning track; kept clearly apart from --green */
-  --red: #c4625c; /* muted baseball-seam red (Sports analytics track) */
+  --track: #a9b5b0; /* one neutral accent for every track: color on cards belongs to the labels */
   --shadow: 0 18px 50px rgba(30, 37, 40, 0.12);
   --pad-x: clamp(1rem, 4vw, 4rem);
 }
@@ -373,6 +372,78 @@ h4 {
   font-weight: 700;
 }
 
+/* Kind-of-work labels: rounded, tinted pills under the title (the grey tag
+   chips below the summary are square-cornered tools and methods). Each label
+   keeps its color in every track; none is green, which marks Live tool. */
+.label-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding: 0;
+  margin: 0.6rem 0 0;
+  list-style: none;
+}
+
+.label {
+  --label-fill: #eef1f0;
+  --label-ink: var(--ink);
+  padding: 0.12rem 0.6rem;
+  border: 1.5px solid color-mix(in srgb, var(--label-ink) 30%, transparent);
+  border-radius: 999px;
+  background: var(--label-fill);
+  color: var(--label-ink);
+  font-size: 0.78rem;
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+/* Under construction: dashed outline and no fill. */
+.label.is-wip {
+  border-style: dashed;
+  border-color: color-mix(in srgb, var(--label-ink) 65%, transparent);
+  background: transparent;
+}
+
+.label-machine-learning {
+  --label-fill: #e1eafb;
+  --label-ink: #1f4a8f;
+}
+
+.label-deep-learning {
+  --label-fill: #e8e3fa;
+  --label-ink: #4a3a99;
+}
+
+.label-computer-vision {
+  --label-fill: #f6e0f1;
+  --label-ink: #842d70;
+}
+
+.label-nlp {
+  --label-fill: #fbe2e4;
+  --label-ink: #972c3c;
+}
+
+.label-probabilistic-modeling {
+  --label-fill: #fbeecf;
+  --label-ink: #6f4d00;
+}
+
+.label-data-modeling {
+  --label-fill: #daf0f5;
+  --label-ink: #0c5b6e;
+}
+
+.label-data-engineering {
+  --label-fill: #fde6d6;
+  --label-ink: #8f3f14;
+}
+
+.label-apps-apis {
+  --label-fill: #e3e8ef;
+  --label-ink: #33445a;
+}
+
 .project-links {
   display: flex;
   flex-wrap: wrap;
@@ -493,22 +564,6 @@ h4 {
   gap: clamp(2rem, 4vw, 3rem);
 }
 
-.track {
-  --track-color: var(--green);
-}
-
-.track-sports {
-  --track-color: var(--red);
-}
-
-.track-finance {
-  --track-color: var(--green);
-}
-
-.track-dlcv {
-  --track-color: var(--blue);
-}
-
 .track-title {
   display: flex;
   align-items: center;
@@ -522,7 +577,7 @@ h4 {
   width: 6px;
   height: 1.2em;
   border-radius: 3px;
-  background: var(--track-color);
+  background: var(--track);
 }
 
 /* Mobile first: tracks stack, cards in one column, no inner scrolling. */
@@ -541,7 +596,7 @@ h4 {
   flex-direction: column;
   overflow: hidden;
   border: 1px solid var(--line);
-  border-top: 4px solid var(--track-color);
+  border-top: 4px solid var(--track);
   border-radius: 8px;
   background: var(--surface);
   box-shadow: 0 10px 28px rgba(30, 37, 40, 0.06);

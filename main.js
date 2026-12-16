@@ -122,6 +122,34 @@
     return el("div", { className: "project-meta" }, items);
   }
 
+  // "Apps/APIs" -> "apps-apis"; matches the .label-<slug> colors in style.css.
+  function slug(text) {
+    return text.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+  }
+
+  // Colored pills for the kinds of work in a project: finished ones first,
+  // then labelsWip (still under construction: dashed pill, no extra text),
+  // each group in LABELS order.
+  function labelList(project) {
+    const done = project.labels || [];
+    const wip = project.labelsWip || [];
+    done.concat(wip).forEach(function (name) {
+      if (LABELS.indexOf(name) < 0) console.warn("Unknown label on " + project.id + ": " + name);
+    });
+    function pills(names, isWip) {
+      return LABELS.filter(function (name) {
+        return names.indexOf(name) >= 0;
+      }).map(function (name) {
+        return el("li", { className: "label label-" + slug(name) + (isWip ? " is-wip" : "") }, [
+          name,
+          isWip ? el("span", { className: "sr-only", text: " (in progress)" }) : null,
+        ]);
+      });
+    }
+    const items = pills(done, false).concat(pills(wip, true));
+    return items.length ? el("ul", { className: "label-list", "aria-label": "Kinds of work" }, items) : null;
+  }
+
   function tagList(tags) {
     if (!tags || !tags.length) return null;
     return el(
@@ -240,6 +268,7 @@
       el("div", { className: "project-body" }, [
         projectMeta(project),
         el("h4", { text: project.title }),
+        labelList(project),
         el("p", { className: "project-summary", text: project.summary }),
         tagList(project.tags),
         projectLinks(project),
@@ -278,19 +307,14 @@
       const inTrack = PROJECTS.filter(function (p) {
         return p.track === track.id;
       });
-      // Cards: ready first, newest date first; then in-progress (wip), in data order.
+      // Cards: ready and in-progress (wip) together, newest date first.
       const cards = inTrack
         .filter(function (p) {
-          return p.status === "ready";
+          return p.status === "ready" || p.status === "wip";
         })
         .sort(function (a, b) {
           return dateValue(b.date) - dateValue(a.date);
-        })
-        .concat(
-          inTrack.filter(function (p) {
-            return p.status === "wip";
-          })
-        );
+        });
       const next = inTrack.filter(function (p) {
         return p.status === "next";
       });

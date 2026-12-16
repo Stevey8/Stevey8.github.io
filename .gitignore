@@ -2,3 +2,6 @@
 .DS_Store
 Thumbs.db
 .vscode/
+
+# Personal to-do list, kept local
+docs/TODO.md
