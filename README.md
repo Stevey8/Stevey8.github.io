@@ -42,8 +42,3 @@ Edit `projects.js`; `main.js` renders everything from it.
 - The resume goes at `resume.pdf`; set `PROFILE.resume` to `"resume.pdf"`.
 
 Hero text (headline, bio, skill chips) is in `index.html`.
-
-## Plan
-
-Planning notes (roadmap, conventions, project status, decision log) are kept
-locally in `docs/ROADMAP.md`, which is not in the repo.
