@@ -31,6 +31,36 @@
     <meta name="twitter:image" content="https://stevey8.github.io/images/avatar.jpg" />
 
     <link rel="stylesheet" href="style.css?v=20261216b" />
+
+    <!--
+      Umami analytics (cookieless). Only counts visits on stevey8.github.io, so
+      local previews on localhost are never tracked.
+      To stop counting your own visits on a device, open the site once with
+      ?notrack (stored in this browser for this site); ?track turns it back on.
+    -->
+    <script>
+      (function () {
+        try {
+          var params = new URLSearchParams(window.location.search);
+          if (params.has("notrack")) localStorage.setItem("umami.disabled", "1");
+          if (params.has("track")) localStorage.removeItem("umami.disabled");
+          if (params.has("notrack") || params.has("track")) {
+            params.delete("notrack");
+            params.delete("track");
+            var query = params.toString().replace(/=(?=&|$)/g, "");
+            window.history.replaceState(null, "", window.location.pathname + (query ? "?" + query : "") + window.location.hash);
+          }
+        } catch (e) {
+          /* storage blocked (e.g. some private modes): nothing to do */
+        }
+      })();
+    </script>
+    <script
+      defer
+      src="https://cloud.umami.is/script.js"
+      data-website-id="2f07e592-20bf-4ec7-90bd-4be50b84dbe5"
+      data-domains="stevey8.github.io"
+    ></script>
   </head>
   <body>
     <a class="skip-link" href="#main">Skip to content</a>
