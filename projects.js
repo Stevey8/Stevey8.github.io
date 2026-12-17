@@ -336,7 +336,7 @@ const PROJECTS = [
     image: "", // TODO (optional): add a screenshot at images/projects/night-market.png
     links: {
       demo: "", // TODO: set to "https://stevey8.github.io/night-market/" once GitHub Pages is on
-      code: "", // TODO: set to "https://github.com/Stevey8/night-market" after the first push
+      code: "https://github.com/Stevey8/night-market",
     },
   },
   {
