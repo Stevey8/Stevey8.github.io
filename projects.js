@@ -321,6 +321,25 @@ const PROJECTS = [
 
   // ------------------------------------------------------------------ Misc
   {
+    id: "night-market",
+    title: "Steven's Night Market: A Home-Kitchen Menu Site",
+    track: "misc",
+    discipline: "swe",
+    status: "wip", // nothing pushed yet; set "ready" once the repo and site are live
+    featured: false,
+    badge: "Live tool",
+    date: "Dec 2026",
+    labelsWip: ["Apps/APIs"], // move to labels when it ships
+    summary:
+      "A home-kitchen menu site rendered in the browser from JSON: a night-market food cart landing page, a menu by cuisine, a photo gallery and a dish request form.",
+    tags: ["JavaScript", "JSON data", "Web3Forms", "GitHub Pages"],
+    image: "", // TODO (optional): add a screenshot at images/projects/night-market.png
+    links: {
+      demo: "", // TODO: set to "https://stevey8.github.io/night-market/" once GitHub Pages is on
+      code: "", // TODO: set to "https://github.com/Stevey8/night-market" after the first push
+    },
+  },
+  {
     id: "fruit-freshness",
     title: "Computer Vision for Fruit Freshness Detection",
     track: "misc",
