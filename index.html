@@ -37,6 +37,9 @@
       local previews on localhost are never tracked.
       To stop counting your own visits on a device, open the site once with
       ?notrack (stored in this browser for this site); ?track turns it back on.
+      Auto-tracking is off so the view switch (which rewrites the URL) does not
+      count as extra page views: one page view is sent on load, and main.js
+      sends a "Switch view" event instead.
     -->
     <script>
       (function () {
@@ -60,6 +63,8 @@
       src="https://cloud.umami.is/script.js"
       data-website-id="2f07e592-20bf-4ec7-90bd-4be50b84dbe5"
       data-domains="stevey8.github.io"
+      data-auto-track="false"
+      onload="window.umami && umami.track()"
     ></script>
   </head>
   <body>
@@ -158,7 +163,7 @@
       </p>
     </footer>
 
-    <script src="projects.js?v=20261216e"></script>
-    <script src="main.js?v=20261216b"></script>
+    <script src="projects.js?v=20261217"></script>
+    <script src="main.js?v=20261217"></script>
   </body>
 </html>

@@ -408,6 +408,10 @@
           // Keep bare flags bare: "?preview", not "?preview=".
           const query = url.toString().replace(/=(?=&|$)/g, "");
           window.history.replaceState(null, "", window.location.pathname + (query ? "?" + query : "") + window.location.hash);
+          // Analytics event, not a page view (see the Umami note in index.html).
+          if (window.umami && typeof window.umami.track === "function") {
+            window.umami.track("Switch view", { view: name });
+          }
         });
         buttons[name] = button;
         return button;

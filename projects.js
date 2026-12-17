@@ -216,7 +216,7 @@ const PROJECTS = [
     tags: ["Bayesian modeling", "Sensorimotor learning", "NumPy", "Matplotlib", "Seaborn"],
     image: "", // TODO (optional): add a figure at images/projects/bayesball.png
     links: {
-      slides: "https://docs.google.com/presentation/d/1jtaHKKG0b7Hn-kyGy6vj9gK6jn6yI7PAgAn8NiYXU9U/edit?slide=id.g2ca659998b9_0_317#slide=id.g2ca659998b9_0_317",
+      slides: "https://docs.google.com/presentation/d/1jtaHKKG0b7Hn-kyGy6vj9gK6jn6yI7PAgAn8NiYXU9U/edit?slide=id.p#slide=id.p",
       code: "https://github.com/Stevey8/Bayesball",
     },
   },
