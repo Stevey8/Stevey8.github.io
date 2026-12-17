@@ -210,14 +210,15 @@
   // (location, dates), then chips and an optional small note.
   function timelineRow(row) {
     const meta = [];
-    row.details.forEach(function (detail) {
-      // Location and dates never break internally (e.g. "Mar / 2026").
-      meta.push(" · ", el("span", { className: "nowrap", text: detail }));
+    row.details.filter(Boolean).forEach(function (detail) {
+      // Location and dates never break internally (e.g. "Mar / 2026"), and the
+      // dot stays with the detail it introduces, so a line never ends in "·".
+      meta.push(" ", el("span", { className: "nowrap", text: "· " + detail }));
     });
     return el("li", { className: "experience-row" }, [
       el("h3", { className: "experience-line" }, [
         el("span", { className: "experience-role", text: row.title }),
-        " · " + row.place,
+        row.place ? " · " + row.place : null,
         el("span", { className: "experience-meta" }, meta),
       ]),
       row.chips && row.chips.length

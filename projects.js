@@ -73,6 +73,7 @@ const LABELS = [
 ];
 
 // Newest first. One line per role plus skill chips; no description sentences.
+// org and location may be left out (e.g. private tutoring).
 const EXPERIENCE = [
   {
     role: "Operations Engineering Intern",
@@ -108,6 +109,11 @@ const EXPERIENCE = [
     location: "Vancouver, BC",
     dates: "Sep 2021 to Apr 2023",
     skills: ["Coaching", "Program design", "Communication"],
+  },
+  {
+    role: "Private High School Tutor", // no org or location; both are optional
+    dates: "Sep 2020 to Jan 2021",
+    skills: ["Teaching", "Chemistry", "English"],
   },
   {
     role: "Teaching Assistant and Material Translator",
@@ -322,7 +328,7 @@ const PROJECTS = [
   // ------------------------------------------------------------------ Misc
   {
     id: "night-market",
-    title: "Steven's Night Market: A Home-Kitchen Menu Site",
+    title: "Steven's Night Market: Menu and Dinner Services",
     track: "misc",
     discipline: "swe",
     status: "wip", // nothing pushed yet; set "ready" once the repo and site are live
@@ -332,7 +338,7 @@ const PROJECTS = [
     labelsWip: ["Apps/APIs"], // move to labels when it ships
     summary:
       "A home-kitchen menu site rendered in the browser from JSON: a night-market food cart landing page, a menu by cuisine, a photo gallery and a dish request form.",
-    tags: ["JavaScript", "JSON data", "Web3Forms", "GitHub Pages"],
+    tags: ["JavaScript", "JSON", "Web3Forms"],
     image: "", // TODO (optional): add a screenshot at images/projects/night-market.png
     links: {
       demo: "", // TODO: set to "https://stevey8.github.io/night-market/" once GitHub Pages is on
